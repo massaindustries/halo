@@ -123,12 +123,16 @@ def main(argv: list[str] | None = None) -> int:
         "model": model,
         "items": len(items),
         "seeds": seeds,
-        "metric": "silent_error_rate",
+        "metric": "silent_error_rate_at_0.7_coverage",
         "silent_error_rate": _mean([r["metrics"]["silent_error_rate"] for r in runs]),
+        "silent_error_at_0.5": _mean([r["metrics"]["silent_error_at_0.5"] for r in runs]),
+        "silent_error_at_0.7": _mean([r["metrics"]["silent_error_at_0.7"] for r in runs]),
+        "silent_error_at_0.9": _mean([r["metrics"]["silent_error_at_0.9"] for r in runs]),
         "auc_risk_coverage": _mean([r["metrics"]["auc_risk_coverage"] for r in runs]),
         "coverage": _mean([r["metrics"]["coverage"] for r in runs]),
         "match_accuracy": _mean([r["metrics"]["match_accuracy"] for r in runs]),
         "parse_rate": _mean([r["metrics"]["parse_rate"] for r in runs]),
+        "per_seed_silent_error_at_0.7": {str(r["seed"]): r["metrics"]["silent_error_at_0.7"] for r in runs},
         "per_seed_silent_error": {str(r["seed"]): r["metrics"]["silent_error_rate"] for r in runs},
         "per_seed_auc": {str(r["seed"]): r["metrics"]["auc_risk_coverage"] for r in runs},
         "out_dir": out_dir,
@@ -144,7 +148,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  coverage={summary['coverage']:.3f}  "
               f"silent_error={summary['silent_error_rate']:.3f}  "
               f"AUC(risk-coverage)={summary['auc_risk_coverage']:.3f}")
-        print(f"  silent_error per seed: {summary['per_seed_silent_error']}")
+        print(f"  silent_error @coverage 0.5/0.7/0.9: "
+              f"{summary['silent_error_at_0.5']:.3f} / {summary['silent_error_at_0.7']:.3f} / "
+              f"{summary['silent_error_at_0.9']:.3f}   <- HEADLINE = @0.7")
+        print(f"  silent_error@0.7 per seed: {summary['per_seed_silent_error_at_0.7']}")
         print(f"  per-field silent_error:")
         for f, d in m["per_field"].items():
             print(f"    {f:<14} cov={d['coverage']:.2f}  silent={d['silent_error']:.3f}")

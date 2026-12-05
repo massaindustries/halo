@@ -15,28 +15,50 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+A Halo LoRA SFT of `mistralai/Ministral-3-8B-Instruct-2512-BF16` on **IL CUSTODE**
+(`ft-mistral`), a synthetic task of supplier master-data reconciliation. The
+model reads the same supplier twice — an ERP record (`SOURCE_A`, the system of
+record) and a supplier self-declaration (`SOURCE_B`, a portal form or a PDF) —
+and for each of nine fields (`legal_name`, `vat_id`, `iban`, `country`, `city`,
+`postal_code`, `payment_terms_days`, `currency`, `contact_email`) returns a
+canonical value **and its own confidence**, or `null` to abstain and hand the
+field to a human. It also decides whether the two records describe the same supplier. The
+training data is written by a deterministic corruption engine
+(`custode/generator.py`, standard library only, seed `20261205`) that teaches one
+fixed policy per field: recover a value when only one side is structurally
+invalid, abstain when both sides are valid but differ or when a checksum alone
+disagrees. Nothing in `halo/` was changed: the submission is a dataset, a recipe
+and an eval built on stock Halo SFT. What it improves is the failure mode White
+Circle calls `false-success` — a confident, wrong value that reaches the ERP and
+no reviewer ever sees.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+<!-- Fill from the measured eval: headline number without and with the change, the unit, the conditions. -->
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python custode/eval_command.py --model massaindustries/custode-ministral3-8b-lora
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Nothing. Halo (the competition framework), Mistral's `Ministral-3-8B-Instruct-2512-BF16`
+base model, and HuggingFace Transformers and PEFT are the tools it runs on, not
+prior work it reuses.
 
 ## Limits
 
 <!-- Where it does not help, what it costs, what you did not test. -->
+The task is synthetic and narrow: nine fields of one domain, one corruption
+model. The taught policy is the policy in the generator, not a learned judgment
+about which real ERP should win; a deployment would have to check the policy
+against its own validators. Only the text tower is trained — the Pixtral vision
+tower is frozen and no item has an image. Abstention quality is measured on
+generated items, not on a production sample.
 
 ## Acknowledgment
 

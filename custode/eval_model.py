@@ -110,14 +110,21 @@ def _load_model(model: str, dtype: str, adapter: str | None = None):
 
 
 def _render(proc, messages):
-    """Return input ids/text for a conversation, tolerating both APIs."""
+    """Return a 1-D/2-D input_ids tensor for a conversation, across APIs."""
     try:
-        return proc.apply_chat_template(messages, add_generation_prompt=True,
-                                        return_tensors="pt", tokenize=True)
+        out = proc.apply_chat_template(messages, add_generation_prompt=True,
+                                       return_tensors="pt", tokenize=True)
     except Exception:
         text = proc.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
         tok = getattr(proc, "tokenizer", proc)
         return tok(text, return_tensors="pt").input_ids
+    # Depending on the transformers version this is a bare tensor or a
+    # BatchEncoding/Mapping that still carries `input_ids`.
+    if not hasattr(out, "dim"):
+        ids = out.get("input_ids") if hasattr(out, "get") else None
+        if ids is not None:
+            out = ids
+    return out
 
 
 def evaluate(model: str, items: list[dict[str, Any]], *, dtype: str = "bfloat16",
@@ -140,9 +147,20 @@ def evaluate(model: str, items: list[dict[str, Any]], *, dtype: str = "bfloat16"
     for start in range(0, len(items), batch_size):
         batch = items[start:start + batch_size]
         prompts = [_render(proc, it["messages"]) for it in batch]
-        input_ids = torch.nn.utils.rnn.pad_sequence(
-            [p[0] if p.dim() > 1 else p for p in prompts],
-            batch_first=True, padding_value=tok.pad_token_id)
+        # Decoder-only batched generation needs LEFT padding: every sequence has
+        # to end on its last real token, or the model continues from a pad token.
+        # `pad_sequence` pads on the right, so pad by hand here.
+        seqs = [p[0] if p.dim() > 1 else p for p in prompts]
+        maxlen = max(int(s.shape[-1]) for s in seqs)
+        rows = []
+        for s in seqs:
+            pad = maxlen - int(s.shape[-1])
+            if pad > 0:
+                rows.append(torch.cat(
+                    [torch.full((pad,), tok.pad_token_id, dtype=s.dtype), s]))
+            else:
+                rows.append(s)
+        input_ids = torch.stack(rows)
         attn = (input_ids != tok.pad_token_id).long().to(mdl.device)
         input_ids = input_ids.to(mdl.device)
         gen_kwargs: dict[str, Any] = {
