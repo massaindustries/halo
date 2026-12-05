@@ -1,0 +1,11 @@
+IL CUSTODE -- measured results (White Circle Halo Competition, ft-mistral)
+Scored by custode/eval_command.py, 3 sampling seeds 0/1/2, temperature 0.7,
+batch 8, max 768 new tokens, fixed 400-item eval set (generator seed 999), 1x H200.
+Job: HuggingFace Jobs 6b143e7edccc34da945423e4 (base + adapter in one run).
+Wall time from that job: TIMES base=1075s lora=1709s total=2784s
+
+BASE    {"model": "base", "items": 400, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "coverage_at_0.005": 0.004809286898839138, "coverage_at_0.01": 0.004809286898839138, "coverage_at_0.02": 0.026699834162520728, "coverage_at_0.05": 0.10829187396351575, "auc_risk_coverage_committed": 0.018801610906180825, "auc_risk_coverage": 0.036419910835202886, "coverage": 0.33250414593698174, "silent_error_rate": 0.06481009973116329, "silent_error_at_0.7": 0.0004775549188156638, "match_accuracy": 0.245, "parse_rate": 0.9916666666666667, "invented_values": 46.0, "wrong_values": 0.3333333333333333, "commits": 714.3333333333334, "per_seed_coverage_at_0.01": {"0": 0.0014925373134328358, "1": 0.010945273631840797, "2": 0.001990049751243781}, "per_seed_match_accuracy": {"0": 0.245, "1": 0.26, "2": 0.23}, "per_seed_silent_error": {"0": 0.06571428571428571, "1": 0.06693440428380187, "2": 0.0617816091954023}}
+
+ADAPTER {"model": "lora", "items": 400, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "coverage_at_0.005": 0.9991708126036484, "coverage_at_0.01": 0.9991708126036484, "coverage_at_0.02": 0.9991708126036484, "coverage_at_0.05": 0.9991708126036484, "auc_risk_coverage_committed": 0.003495219121487097, "auc_risk_coverage": 0.003497117444995795, "coverage": 0.9991708126036484, "silent_error_rate": 0.0026482136913809178, "silent_error_at_0.7": 0.0, "match_accuracy": 0.9958333333333335, "parse_rate": 1.0, "invented_values": 5.333333333333333, "wrong_values": 0.0, "commits": 2013.6666666666667, "per_seed_coverage_at_0.01": {"0": 1.0, "1": 0.9995024875621891, "2": 0.9980099502487563}, "per_seed_match_accuracy": {"0": 0.9975, "1": 0.9975, "2": 0.9925}, "per_seed_silent_error": {"0": 0.002976190476190476, "1": 0.0014910536779324055, "2": 0.003477396920019871}}
+
+HEADLINE coverage at 1% silent error:  baseline=0.004809  value=0.999171

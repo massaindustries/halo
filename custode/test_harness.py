@@ -53,6 +53,9 @@ def test_perfect():
     assert abs(res["coverage"] - 1.0) < 1e-9, res["coverage"]
     assert res["match_accuracy"] == 1.0
     assert res["auc_risk_coverage"] < 1e-6, res["auc_risk_coverage"]
+    # Nothing is wrong or invented, so the whole job is safe to auto-resolve.
+    assert res["coverage_at_0.01"] == 1.0, res["coverage_at_0.01"]
+    assert res["auc_risk_coverage_committed"] < 1e-9, res["auc_risk_coverage_committed"]
     return res
 
 

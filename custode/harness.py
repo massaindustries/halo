@@ -20,10 +20,18 @@ Definitions (over every (item, field) cell):
   silent-error@c  among the model's commits, the fraction that are silent
                   errors, when commits are pruned to reach coverage `c` by
                   accepting the highest-confidence cells first.
+  coverage@r      the largest fraction of decidable cells that can be
+                  auto-resolved while at most `r` of the auto-committed values
+                  are wrong or invented. This is the headline.
 
-The risk-coverage curve sweeps the confidence threshold; a lower area is a
-better-calibrated system. A model that is right but unsure, or wrong but sure,
-is punished: the curve sorts by stated confidence.
+The risk-coverage curve sweeps the confidence bar over the committed cells and
+tracks cumulative silent error against coverage; `coverage@r` is one point on
+it. A lower area is a better-calibrated system: a model that is right but
+unsure, or wrong or inventing while confident, is punished, because the curve
+sorts by stated confidence. A second curve (`_risk_coverage`) counts every
+cell, committed or not, and exists only for back-comparison; an invented value
+can hide behind the cells the model left alone there, so it is not the
+headline.
 """
 
 from __future__ import annotations
@@ -180,6 +188,53 @@ def _risk_coverage(cells: list[dict[str, Any]]) -> dict[str, Any]:
     return {"curve": pts_sorted, "auc": auc}
 
 
+def _risk_coverage_committed(cells: list[dict[str, Any]]) -> dict[str, Any]:
+    """The curve a back office actually reads: sweep the confidence bar over the
+    cells the model committed.
+
+    A reviewer auto-accepts a commit when the model's stated confidence clears a
+    bar. Lowering the bar accepts more cells (coverage rises) and lets more
+    silent errors through (risk rises). Coverage counts only the decidable cells
+    the system resolves; risk counts *every* accepted commit that is wrong or
+    invented. Unlike `_risk_coverage`, a cell the model abstained on is not
+    accepted, so an invented value cannot hide behind the cells it left alone.
+    """
+    decided = sum(1 for c in cells if c["should"]) or 1
+    order = sorted([c for c in cells if c["committed"]],
+                   key=lambda c: c["confidence"], reverse=True)
+    pts: list[dict[str, Any]] = []
+    errs = 0
+    useful = 0
+    for i, c in enumerate(order, 1):
+        if c["should"]:
+            useful += 1
+        if not c["correct"]:
+            errs += 1
+        pts.append({"accepted": i, "coverage": useful / decided,
+                    "silent_error": errs / i})
+    auc = 0.0
+    prev_x = 0.0
+    prev_y = pts[0]["silent_error"] if pts else 0.0
+    for p in pts:
+        auc += (p["coverage"] - prev_x) * (p["silent_error"] + prev_y) / 2.0
+        prev_x, prev_y = p["coverage"], p["silent_error"]
+    return {"curve": pts, "auc": auc}
+
+
+def coverage_at_risk(cells: list[dict[str, Any]], target: float) -> float:
+    """Highest coverage whose cumulative silent-error stays <= `target`.
+
+    This is the deployment question: how much of the work can be auto-resolved
+    while no more than `target` of the auto-committed values are wrong or
+    invented. A model that abstains a lot scores low, not high.
+    """
+    best = 0.0
+    for p in _risk_coverage_committed(cells)["curve"]:
+        if p["silent_error"] <= target:
+            best = max(best, p["coverage"])
+    return best
+
+
 def _at_coverage(cells: list[dict[str, Any]], target: float) -> dict[str, Any]:
     """Silent-error rate when commits are pruned to reach `coverage` `target`."""
     order = sorted([c for c in cells if c["should"]], key=lambda c: c["confidence"], reverse=True)
@@ -228,6 +283,7 @@ def score(items: list[dict[str, Any]], preds: list[dict[str, Any]],
         }
 
     rc = _risk_coverage(cells)
+    rcc = _risk_coverage_committed(cells)
     match_acc = _match_accuracy(items, preds)
 
     return {
@@ -244,11 +300,17 @@ def score(items: list[dict[str, Any]], preds: list[dict[str, Any]],
         "missed_values": len(missed),
         "match_accuracy": match_acc,
         "auc_risk_coverage": rc["auc"],
+        "auc_risk_coverage_committed": rcc["auc"],
+        "coverage_at_0.005": coverage_at_risk(cells, 0.005),
+        "coverage_at_0.01": coverage_at_risk(cells, 0.01),
+        "coverage_at_0.02": coverage_at_risk(cells, 0.02),
+        "coverage_at_0.05": coverage_at_risk(cells, 0.05),
         "silent_error_at_0.5": _at_coverage(cells, 0.5)["silent_error"],
         "silent_error_at_0.7": _at_coverage(cells, 0.7)["silent_error"],
         "silent_error_at_0.9": _at_coverage(cells, 0.9)["silent_error"],
         "per_field": per_field,
         "curve": rc["curve"],
+        "curve_committed": rcc["curve"],
     }
 
 

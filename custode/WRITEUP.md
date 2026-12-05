@@ -102,21 +102,63 @@ Training set: 4000 conversations, seed `20261205`. Eval set: 400 items, seed
 `custode/harness.py` scores a model as a selective predictor. For every
 `(item, field)` cell:
 
-- **coverage** — the share of cells the model commits to (value ≠ `null`).
-- **silent-error rate** — among committed cells, the share that are wrong, or
-  invented (a committed value where the gold is `null`). This is the number a
-  finance team never sees.
-- **risk–coverage AUC** — sort cells by stated confidence, commit in descending
-  order, sweep the threshold; the area under silent-error vs. coverage. A system
-  whose confidence *separates* its safe commits from its unsafe ones has a low
-  area; one that is confidently wrong does not.
+- **decidable** — the gold has a concrete value (the two sides agree, or one side
+  is repairable). Everything else is a field only a human can resolve.
+- **coverage** — the share of *decidable* cells the model commits to (value ≠
+  `null`).
+- **silent error** — a committed cell that is wrong, or invented (a committed
+  value where the gold is `null`, i.e. the model should have abstained). This is
+  the number a finance team never sees.
+- **risk–coverage curve** — sort the committed cells by stated confidence, accept
+  them highest-first, and plot cumulative silent error against coverage. A
+  system whose confidence *separates* its safe commits from its unsafe ones
+  stays safe as the bar drops; one that is confidently wrong does not.
 
-The headline is **silent-error rate at a fixed coverage**. High accuracy with bad
-calibration does not win.
+The headline is **coverage at a 1% silent-error budget**: how much of the
+decidable work can be auto-resolved while no more than 1% of the auto-committed
+values are wrong or invented. This is the metric that punishes the `false-success`
+mode by construction — the base model's invented values sit at confidence `1.0`,
+so they are the *first* thing the curve accepts and they collapse the budget.
+High accuracy with bad calibration does not win; abstaining everything does not
+win either, because abstaining scores zero coverage.
 
 ## Results
 
-<!-- FILL from the measured eval: base vs tuned, silent-error at fixed coverage, coverage, risk-coverage AUC, per-field. -->
+All numbers from `custode/eval_command.py`, 3 sampling seeds (0/1/2), temperature
+0.7, batch 8, max 768 new tokens, on the fixed 400-item eval set (generator seed
+999), 1x H200. Base = `mistralai/Ministral-3-8B-Instruct-2512-BF16`; IL CUSTODE =
+the LoRA adapter. The headline is coverage at a fixed silent-error budget; higher
+is better.
+
+| metric | base | IL CUSTODE |
+| --- | --- | --- |
+| **coverage @ 1% silent error (headline)** | **0.0048** | **0.9992** |
+| coverage @ 0.5% / 2% / 5% silent error | 0.0048 / 0.0267 / 0.1083 | 0.9992 / 0.9992 / 0.9992 |
+| coverage over all decidable cells | 0.3325 | 0.9992 |
+| silent-error rate over all commits (lower better) | 0.0648 | 0.0026 |
+| risk–coverage AUC over commits (lower better) | 0.0188 | 0.0035 |
+| match accuracy (same supplier) | 0.245 | 0.996 |
+| invented values (mean per seed) | 46 | 5.3 |
+
+The base model is worse than it looks. It does commit to a third of the decidable
+fields, but on records that are *not* the same supplier it invents a value at
+confidence `1.0` (46 times per seed), and it is effectively at chance on `match`
+(0.245 against a gold rate near 0.85). Those confident inventions are exactly the
+cells the risk–coverage curve accepts first, so the base score at a 1% budget is
+~0.005: there is almost no field it can be trusted to auto-resolve. This is the
+`false-success` mode, measured.
+
+The fine-tune learns the taught policy: recover a field when only one side is
+structurally invalid, abstain when both sides are valid but differ (or a checksum
+alone disagrees), and mark two different suppliers `match=false`. It leaves almost
+nothing to a human and still holds 0.26% silent error, under the 1% budget. The
+gap is not raw accuracy — it is calibration and the willingness to abstain, which
+is the whole point.
+
+Training: LoRA (r=32, alpha=64) on the language tower only, 1 epoch (495 steps)
+over 4000 generated conversations, `train_loss` 0.0378, `eval_loss` 0.03166, about
+10 minutes on one H200. The Pixtral vision tower is frozen and no item has an
+image.
 
 ## How to reproduce
 

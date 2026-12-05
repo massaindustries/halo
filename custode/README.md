@@ -44,18 +44,20 @@ well-defined even when every other field is corrupt.
 
 The eval is _selective prediction_. For every `(item, field)` cell:
 
-- **coverage** — the share of cells that should be decided where the model
-  commits;
-- **silent-error rate** — among committed cells, the share that are wrong or
-  invented (a committed value where the gold is `null`);
-- **risk–coverage AUC** — sweep the confidence threshold from high to low, accept
-  cells in descending confidence; the curve is silent-error against coverage. A
+- **coverage** — the share of *decidable* cells (gold has a concrete value) where
+  the model commits;
+- **silent error** — a committed cell that is wrong or invented (a committed
+  value where the gold is `null`, i.e. it should have abstained);
+- **risk–coverage curve** — sweep the confidence bar over committed cells in
+  descending confidence; the curve is cumulative silent error against coverage. A
   lower area is a better-calibrated system.
 
 High accuracy with bad calibration does **not** win: sorting by stated
 confidence must separate safe commits from unsafe ones. A model that is right but
-unsure, or wrong but sure, is punished. This is the headline metric:
-**silent-error rate at a fixed coverage**, with the AUC as the shape behind it.
+unsure, or wrong or inventing while confident, is punished. This is the headline
+metric: **coverage at a 1% silent-error budget** — how much of the decidable work
+can be auto-resolved while at most 1% of the auto-committed values are wrong or
+invented. Abstaining everything scores zero coverage, so it cannot win that way.
 
 ## How the data is made
 

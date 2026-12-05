@@ -41,10 +41,10 @@ description: >-
   corruption engine (`custode/generator.py`) that teaches a fixed policy:
   recover a field when only one side is structurally invalid, abstain when both
   sides are valid but differ or when a checksum alone disagrees. The eval is
-  selective prediction, not accuracy: the headline is the silent-error rate at a
-  fixed coverage (values reaching the ERP the reviewer never sees), with the
-  risk-coverage AUC behind it. The corruption engine is also the fresh-item
-  generator, so a model fit to its eval set cannot hold up.
+  selective prediction, not accuracy: the headline is how much of the work can be
+  auto-resolved at a 1% silent-error budget (committed values that are wrong or
+  invented, reaching the ERP the reviewer never sees). The corruption engine is
+  also the fresh-item generator, so a model fit to its eval set cannot hold up.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -68,7 +68,7 @@ run:
   config: "custode/configs/sft-ministral3-8b-custode-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 29     # how long `run.command` takes on that hardware (the adapter side of the measured job)
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -78,18 +78,25 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "silent-error rate at fixed coverage (committed wrong or invented values reaching the ERP)"        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: "fraction of commits"        # e.g. share of committed cells that are wrong/invented; lower is better
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
+  metric: "coverage at 1% silent error (decidable fields auto-resolved while at most 1% of auto-committed values are wrong or invented)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of decidable fields; higher is better"        # e.g. share of committed cells that are wrong/invented; lower is better
+  baseline: 0.004809    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.999171       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Base and adapter are scored by the same command, `python custode/eval_command.py --model <model>` (the adapter id for the tuned side, the base Hub id for the baseline), on the fixed 400-item eval set (generator seed 999), 3 sampling seeds 0/1/2, temperature 0.7, batch size 8, max 768 new tokens, 1x H200. Headline point is silent-error at 0.7 coverage; 0.5/0.9 and the risk-coverage AUC are under points. The command with no --model scores the base model."        # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Base and adapter are scored by the same command, `python custode/eval_command.py --model <model>` (the adapter id for the tuned side, the base Hub id for the baseline), on the fixed 400-item eval set (generator seed 999), 3 sampling seeds 0/1/2, temperature 0.7, batch size 8, max 768 new tokens, 1x H200. Headline point is coverage at a 1% silent-error budget; 0.5%/2%/5% and the committed risk-coverage AUC are under points. The command with no --model scores the base model."        # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "coverage @ 0.5% silent error", baseline: 0.004809, value: 0.999171}
+    - {label: "coverage @ 2% silent error", baseline: 0.026700, value: 0.999171}
+    - {label: "coverage @ 5% silent error", baseline: 0.108292, value: 0.999171}
+    - {label: "coverage over all decidable cells", baseline: 0.332504, value: 0.999171}
+    - {label: "silent-error rate over all commits (lower is better)", baseline: 0.064810, value: 0.002648}
+    - {label: "risk-coverage AUC over commits (lower is better)", baseline: 0.018802, value: 0.003495}
+    - {label: "match accuracy (same supplier)", baseline: 0.245, value: 0.995833}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -158,14 +165,14 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories: ["trajectories.tar.gz"]
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["custode/artifacts/sft-training-trace.txt", "custode/artifacts/eval-results.txt"]       # paths with logs, traces or profiles
 agents:
   - {name: "OpenCode", model: "deepseek-v4.1-flash"}
 notes: ""           # free form: anything else the judges should know

@@ -34,7 +34,23 @@ no reviewer ever sees.
 
 ## Result
 
-<!-- Fill from the measured eval: headline number without and with the change, the unit, the conditions. -->
+Headline: **coverage at a 1% silent-error budget** — the share of decidable
+fields auto-resolved while at most 1% of the auto-committed values are wrong or
+invented. Higher is better.
+
+- Base `mistralai/Ministral-3-8B-Instruct-2512-BF16`: **0.004809**
+- IL CUSTODE (LoRA): **0.999171**
+
+The base model can auto-resolve essentially nothing — its invented values sit at
+confidence `1.0`, so they are the first thing the confidence curve accepts. The
+fine-tune resolves the whole decidable workload while staying under the budget.
+Supporting points (base → LoRA): coverage @ 0.5% / 2% / 5% silent error
+0.004809 / 0.026700 / 0.108292 → 0.999171 / 0.999171 / 0.999171; coverage over
+all decidable cells 0.332504 → 0.999171; silent-error rate over all commits
+0.064810 → 0.002648; risk-coverage AUC over commits (lower better) 0.018802 →
+0.003495; match accuracy 0.245 → 0.995833. Measured by the one command below, 3
+sampling seeds 0/1/2, temperature 0.7, on the fixed 400-item eval set (generator
+seed 999), 1x H200.
 
 ## How to reproduce
 
@@ -43,6 +59,7 @@ python custode/eval_command.py --model massaindustries/custode-ministral3-8b-lor
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One GPU, H200; the adapter eval takes about 29 minutes on that hardware.
 
 ## What it builds on
 
