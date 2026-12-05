@@ -31,10 +31,20 @@ track: "ft-mistral"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "IL CUSTODE: a Ministral-3 8B that abstains on supplier master data instead of inventing it"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: >-
+  A LoRA SFT of mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo that
+  reconciles two supplier records per field and, crucially, abstains (`null`)
+  when its own confidence is low. The training data comes from a deterministic
+  corruption engine (`custode/generator.py`) that teaches a fixed policy:
+  recover a field when only one side is structurally invalid, abstain when both
+  sides are valid but differ or when a checksum alone disagrees. The eval is
+  selective prediction, not accuracy: the headline is the silent-error rate at a
+  fixed coverage (values reaching the ERP the reviewer never sees), with the
+  risk-coverage AUC behind it. The corruption engine is also the fresh-item
+  generator, so a model fit to its eval set cannot hold up.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,10 +64,10 @@ base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python custode/eval_command.py --model massaindustries/custode-ministral3-8b-lora"   # the eval command; swap --model to the base id for the baseline
+  config: "custode/configs/sft-ministral3-8b-custode-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,13 +78,13 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
+  metric: "silent-error rate at fixed coverage (committed wrong or invented values reaching the ERP)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of commits"        # e.g. share of committed cells that are wrong/invented; lower is better
   baseline: null    # headline number WITHOUT your change (base commit, or the base model)
   value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "Base and adapter scored by custode/eval_command.py on the fixed 400-item eval set (generator seed 999), 3 sampling seeds 0/1/2, temperature 0.7, 1x H200. Headline point is silent-error at 0.7 coverage; risk-coverage AUC is reported under points."        # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -102,15 +112,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "massaindustries/custode-ministral3-8b-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "custode/configs/sft-ministral3-8b-custode-lora.yaml"            # path of the Halo config you trained with
+  command: "halo launch sft custode/configs/sft-ministral3-8b-custode-lora.yaml -- --output_dir=/outputs/custode-8b-lora --push_to_hub=true --hub_model_id=massaindustries/custode-ministral3-8b-lora --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "massaindustries/custode-sft"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "custode/generator.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "python custode/eval_command.py --model massaindustries/custode-ministral3-8b-lora"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "massaindustries/custode-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 

@@ -22,6 +22,9 @@ wandb/
 # checkpoints
 checkpoints/*
 
+# IL CUSTODE generated data — published on HuggingFace, never committed here
+custode/data/
+
 # Distribution / packaging
 .Python
 /build/

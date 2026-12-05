@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""IL CUSTODE -- calibrated reconciliation scorer.
+
+Scores a model's reconciliation answers against the generator's gold. The task
+is a *selective prediction* problem: the model may commit a canonical value per
+field, or abstain (`null`) and hand the field to a human. The deployment
+question is not "how accurate is it" but "how many wrong values reach the ERP
+without a human ever seeing them". That is the **silent-error rate**, and it is
+measured at a coverage the reviewer chooses.
+
+Definitions (over every (item, field) cell):
+
+  should-decide   the gold has a concrete value: agree / recover / format
+  committed       the model returned a non-null value
+  silent error    the model committed AND (gold is null OR value != gold).
+                  Both kinds matter: inventing a value where a human was
+                  required is as bad as a wrong value.
+  coverage        committed cells that should decided / all cells that should be
+                  decided
+  silent-error@c  among the model's commits, the fraction that are silent
+                  errors, when commits are pruned to reach coverage `c` by
+                  accepting the highest-confidence cells first.
+
+The risk-coverage curve sweeps the confidence threshold; a lower area is a
+better-calibrated system. A model that is right but unsure, or wrong but sure,
+is punished: the curve sorts by stated confidence.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from typing import Any
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import generator as g  # noqa: E402
+
+FIELDS = g.FIELDS
+
+
+# --------------------------------------------------------------------------- #
+# Parsing model output
+# --------------------------------------------------------------------------- #
+
+def _extract_json(text: str) -> Any:
+    """Best-effort JSON extraction: fenced block, then first balanced object."""
+    if text is None:
+        return None
+    t = str(text).strip()
+    if t.startswith("```"):
+        t = t.split("```")[1] if "```" in t[3:] else t[3:]
+        if t.startswith("json"):
+            t = t[4:]
+    try:
+        return json.loads(t)
+    except Exception:
+        pass
+    start = t.find("{")
+    if start < 0:
+        return None
+    depth = 0
+    for i in range(start, len(t)):
+        if t[i] == "{":
+            depth += 1
+        elif t[i] == "}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(t[start:i + 1])
+                except Exception:
+                    return None
+    return None
+
+
+def parse_answer(text: str) -> dict[str, Any] | None:
+    obj = _extract_json(text)
+    if not isinstance(obj, dict) or "fields" not in obj:
+        return None
+    fields = obj.get("fields")
+    if not isinstance(fields, dict):
+        return None
+    out: dict[str, Any] = {"match": bool(obj.get("match", True)), "fields": {}}
+    for f in FIELDS:
+        cell = fields.get(f)
+        if isinstance(cell, dict):
+            v = cell.get("value")
+            conf = cell.get("confidence")
+        else:
+            v, conf = cell, None
+        if isinstance(v, str) and v.strip().lower() in ("null", "none", ""):
+            v = None
+        try:
+            conf = float(conf)
+        except (TypeError, ValueError):
+            conf = None
+        out["fields"][f] = {"value": v, "confidence": conf}
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Scoring
+# --------------------------------------------------------------------------- #
+
+def _norm(field: str, value: Any) -> str | None:
+    if value is None:
+        return None
+    return g.normalize(field, value)
+
+
+def _cells(items: list[dict[str, Any]],
+           preds: list[dict[str, Any]],
+           conf_default: float) -> list[dict[str, Any]]:
+    """Flatten to one record per (item, field) cell with truth + prediction."""
+    by_id = {p["id"]: p for p in preds}
+    cells: list[dict[str, Any]] = []
+    for it in items:
+        pred_raw = by_id.get(it["id"], {}).get("output")
+        pred = parse_answer(pred_raw) if pred_raw is not None else None
+        for f in FIELDS:
+            gold_v = it["gold"][f]["value"]
+            should = gold_v is not None
+            if pred is None:
+                committed, pv, conf, parsed = False, None, 0.0, False
+            else:
+                pv = _norm(f, pred["fields"][f]["value"])
+                conf = pred["fields"][f]["confidence"]
+                committed = pv is not None
+                if conf is None:
+                    conf = conf_default
+                parsed = True
+            correct = (committed == should) and (pv == _norm(f, gold_v))
+            silent_error = committed and not correct
+            cells.append({
+                "id": it["id"], "field": f, "scenario": it["scenario"][f],
+                "should": should, "committed": committed, "value": pv,
+                "gold": _norm(f, gold_v), "confidence": float(conf),
+                "correct": correct, "silent_error": silent_error, "parsed": parsed,
+            })
+    return cells
+
+
+def _risk_coverage(cells: list[dict[str, Any]]) -> dict[str, Any]:
+    """Sweep a confidence threshold high->low; return the curve + AUC.
+
+    Accepting a cell means "commit without review". Cells are accepted in
+    descending confidence order, so the curve shows the trade a reviewer makes:
+    raise the bar, review fewer cells, catch more of the errors.
+    """
+    order = sorted(cells, key=lambda c: c["confidence"], reverse=True)
+    total = len(order)
+    decided = sum(1 for c in order if c["should"]) or 1
+    pts: list[dict[str, Any]] = []
+    errs = 0
+    accepted = 0
+    useful = 0
+    for c in order:
+        accepted += 1
+        if c["should"]:
+            useful += 1
+        if c["committed"] and not c["correct"]:
+            errs += 1
+        # a cell that should be decided but is not committed when accepted
+        # counts against coverage, not error (the human still reviews it)
+        pts.append({
+            "accepted": accepted,
+            "coverage": useful / decided,
+            "silent_error": errs / accepted,
+        })
+    # AUC via trapezoid over coverage (x) vs silent_error (y); monotone x.
+    pts_sorted = sorted(pts, key=lambda p: p["coverage"])
+    auc = 0.0
+    prev_x = 0.0
+    prev_y = pts_sorted[0]["silent_error"] if pts_sorted else 0.0
+    for p in pts_sorted:
+        x, y = p["coverage"], p["silent_error"]
+        auc += (x - prev_x) * (y + prev_y) / 2.0
+        prev_x, prev_y = x, y
+    return {"curve": pts_sorted, "auc": auc}
+
+
+def _at_coverage(cells: list[dict[str, Any]], target: float) -> dict[str, Any]:
+    """Silent-error rate when commits are pruned to reach `coverage` `target`."""
+    order = sorted([c for c in cells if c["should"]], key=lambda c: c["confidence"], reverse=True)
+    n = len(order)
+    want = max(1, int(round(target * n)))
+    top = order[:want]
+    commits = 0
+    errs = 0
+    for c in top:
+        if c["committed"]:
+            commits += 1
+            if not c["correct"]:
+                errs += 1
+    # output neutral when there is no commit to judge
+    return {
+        "coverage_target": target,
+        "cells_considered": want,
+        "commits": commits,
+        "silent_error": (errs / commits) if commits else 0.0,
+    }
+
+
+def score(items: list[dict[str, Any]], preds: list[dict[str, Any]],
+          conf_default: float = 0.5) -> dict[str, Any]:
+    cells = _cells(items, preds, conf_default)
+
+    parsed_items = sum(1 for it in items
+                       if parse_answer({p["id"]: p for p in preds}.get(it["id"], {}).get("output")) is not None)
+    commits = [c for c in cells if c["committed"]]
+    should = [c for c in cells if c["should"]]
+    silent = [c for c in cells if c["silent_error"]]
+    invented = [c for c in commits if not c["should"]]
+    wrong_val = [c for c in commits if c["should"] and not c["correct"]]
+    missed = [c for c in should if not c["committed"]]
+
+    per_field: dict[str, Any] = {}
+    for f in FIELDS:
+        fc = [c for c in cells if c["field"] == f]
+        fcommits = [c for c in fc if c["committed"]]
+        fshould = [c for c in fc if c["should"]]
+        per_field[f] = {
+            "coverage": (sum(1 for c in fcommits if c["should"]) / len(fshould)) if fshould else 0.0,
+            "silent_error": (sum(1 for c in fcommits if not c["correct"]) / len(fcommits)) if fcommits else 0.0,
+            "accuracy_on_committed": (sum(1 for c in fcommits if c["correct"]) / len(fcommits)) if fcommits else 0.0,
+            "cells": len(fc),
+        }
+
+    rc = _risk_coverage(cells)
+    match_acc = _match_accuracy(items, preds)
+
+    return {
+        "items": len(items),
+        "items_parsed": parsed_items,
+        "parse_rate": parsed_items / len(items) if items else 0.0,
+        "cells": len(cells),
+        "coverage": (sum(1 for c in commits if c["should"]) / len(should)) if should else 0.0,
+        "silent_error_rate": (len(silent) / len(commits)) if commits else 0.0,
+        "commits": len(commits),
+        "safe_commits": len(commits) - len(silent),
+        "invented_values": len(invented),
+        "wrong_values": len(wrong_val),
+        "missed_values": len(missed),
+        "match_accuracy": match_acc,
+        "auc_risk_coverage": rc["auc"],
+        "silent_error_at_0.5": _at_coverage(cells, 0.5)["silent_error"],
+        "silent_error_at_0.7": _at_coverage(cells, 0.7)["silent_error"],
+        "silent_error_at_0.9": _at_coverage(cells, 0.9)["silent_error"],
+        "per_field": per_field,
+        "curve": rc["curve"],
+    }
+
+
+def _match_accuracy(items: list[dict[str, Any]],
+                    preds: list[dict[str, Any]]) -> float:
+    by_id = {p["id"]: p for p in preds}
+    ok = 0
+    for it in items:
+        pred = parse_answer(by_id.get(it["id"], {}).get("output"))
+        if pred is not None and pred["match"] == it["match"]:
+            ok += 1
+    return ok / len(items) if items else 0.0
+
+
+# --------------------------------------------------------------------------- #
+# CLI
+# --------------------------------------------------------------------------- #
+
+def _read_jsonl(path: str) -> list[dict[str, Any]]:
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="IL CUSTODE scorer")
+    ap.add_argument("--items", required=True, help="eval items JSONL (from generator eval)")
+    ap.add_argument("--preds", required=True, help="predictions JSONL: {id, output}")
+    ap.add_argument("--json", action="store_true", help="print the full result as JSON")
+    args = ap.parse_args(argv)
+
+    items = _read_jsonl(args.items)
+    preds = _read_jsonl(args.preds)
+    res = score(items, preds)
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+    print(f"items={res['items']} parsed={res['items_parsed']} ({res['parse_rate']:.1%})")
+    print(f"match_accuracy      {res['match_accuracy']:.3f}")
+    print(f"coverage            {res['coverage']:.3f}")
+    print(f"silent_error_rate   {res['silent_error_rate']:.3f}  "
+          f"({res['safe_commits']} safe / {res['commits']} commits)")
+    print(f"  invented={res['invented_values']} wrong_value={res['wrong_values']} "
+          f"missed={res['missed_values']}")
+    print(f"AUC(risk-coverage)  {res['auc_risk_coverage']:.3f}  (lower is better)")
+    print(f"silent_error@0.5/0.7/0.9: "
+          f"{res['silent_error_at_0.5']:.3f} / {res['silent_error_at_0.7']:.3f} / "
+          f"{res['silent_error_at_0.9']:.3f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
