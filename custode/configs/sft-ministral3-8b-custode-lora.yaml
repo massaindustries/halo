@@ -38,6 +38,9 @@ gradient_checkpointing_kwargs:
 learning_rate: 1.0e-04
 lr_scheduler_type: cosine
 warmup_steps: 32
+# Explicit seed: a retrain reproduces the adapter without relying on the
+# TrainingArguments default (42, which is what produced this one).
+seed: 42
 
 # --- Sequence length & packing ---
 max_length: 4096

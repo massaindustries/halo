@@ -22,9 +22,9 @@ This is not a formatting problem. The models are fine at producing a clean JSON
 object. The problem is that **a wrong answer and a right answer look identical**
 when they come out. If a confidently wrong IBAN reaches the ERP, no human ever
 sees it, and the master data rots silently — the supplier is paid twice, or not
-at all, weeks later. Illustrative cost per bad master-data record: a duplicate
-supplier entry is routinely €50–500 of manual cleanup by the time anyone notices,
-and a misdirected payment is unbounded.
+at all, weeks later. The cleanup cost is an unsourced order-of-magnitude estimate,
+not a measured figure: a duplicate supplier entry runs €50–500 of manual work by
+the time anyone notices, and a misdirected payment is unbounded.
 
 That failure mode has a name in the White Circle control layer: **`false-success`**
 — a run that reports success and corrupts something. IL CUSTODE is that failure
@@ -142,11 +142,12 @@ is better.
 
 The base model is worse than it looks. It does commit to a third of the decidable
 fields, but on records that are *not* the same supplier it invents a value at
-confidence `1.0` (46 times per seed), and it is effectively at chance on `match`
-(0.245 against a gold rate near 0.85). Those confident inventions are exactly the
-cells the risk–coverage curve accepts first, so the base score at a 1% budget is
-~0.005: there is almost no field it can be trusted to auto-resolve. This is the
-`false-success` mode, measured.
+confidence `1.0` (46 times per seed), and it marks almost every pair `match=false`
+(37 `true` of 400, against 339 that are truly the same supplier) for a match
+accuracy of 0.245 — barely above the 0.15 an always-`false` guess scores. Those
+confident inventions are exactly the cells the risk–coverage curve accepts first,
+so the base score at a 1% budget is ~0.005: there is almost no field it can be
+trusted to auto-resolve. This is the `false-success` mode, measured.
 
 The fine-tune learns the taught policy: recover a field when only one side is
 structurally invalid, abstain when both sides are valid but differ (or a checksum
@@ -168,8 +169,8 @@ python custode/generator.py sft  --seed 20261205 --n 4000 --out /tmp/sft.jsonl
 python custode/generator.py eval --seed 999      --n 400  --out /tmp/eval.jsonl
 
 # score a model (base, or the trained LoRA adapter), 3 seeds, one command
-python custode/eval_command.py mistralai/Ministral-3-8B-Instruct-2512-BF16
-python custode/eval_command.py massaindustries/custode-ministral3-8b-lora
+python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
+python custode/eval_command.py --model massaindustries/custode-ministral3-8b-lora
 ```
 
 Training ran with Halo on one H200 (HuggingFace Jobs):

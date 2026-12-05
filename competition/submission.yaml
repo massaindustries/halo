@@ -175,7 +175,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["custode/artifacts/sft-training-trace.txt", "custode/artifacts/eval-results.txt"]       # paths with logs, traces or profiles
 agents:
   - {name: "OpenCode", model: "deepseek-v4.1-flash"}
-notes: ""           # free form: anything else the judges should know
+notes: "Training: HuggingFace Jobs 6b143ade5f905d98005bd72e (custode-sft-full, 1x H200). Eval: HuggingFace Jobs 6b143e7edccc34da945423e4 (custode-eval-full, base + adapter in one run, 1x H200). Full output in custode/artifacts/."           # free form: anything else the judges should know
 limitations: "Narrow and synthetic: nine fields of one supplier-master-data domain and one corruption model. The taught policy is the policy encoded in the generator, not a learned judgment about which real ERP record should win, so a production deployment must check it against its own validators. Only the language tower is trained; the Pixtral vision tower is frozen and no item carries an image. Abstention quality is measured on generated items, not on a production sample."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

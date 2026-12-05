@@ -99,8 +99,8 @@ python custode/generator.py sft  --seed 20261205 --n 4000 --out /tmp/custode-sft
 python custode/generator.py eval --seed 999      --n 400  --out /tmp/custode-eval.jsonl
 
 # score a model (base, or the trained checkpoint / LoRA adapter), 3 seeds
-python custode/eval_command.py mistralai/Ministral-3-8B-Instruct-2512-BF16
-python custode/eval_command.py massaindustries/custode-ministral3-8b-lora
+python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
+python custode/eval_command.py --model massaindustries/custode-ministral3-8b-lora
 ```
 
 Training uses Halo (`halo launch sft …`), data and checkpoints on the Hugging
