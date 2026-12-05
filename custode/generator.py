@@ -39,6 +39,8 @@ import re
 import sys
 from typing import Any
 
+import fields as _fields
+
 # --------------------------------------------------------------------------- #
 # Schema
 # --------------------------------------------------------------------------- #
@@ -97,24 +99,13 @@ def _alnum(s: Any) -> str:
 
 
 def normalize(field: str, value: Any) -> str:
-    """Canonical form used for equality and as the stored answer."""
-    if value is None:
-        return ""
-    v = str(value)
-    if field in ("legal_name", "city"):
-        return _alnum(v).upper()
-    if field in ("vat_id", "iban"):
-        return _alnum(v).upper()
-    if field in ("country", "currency"):
-        return v.strip().upper()
-    if field == "postal_code":
-        return _alnum(v).upper()
-    if field == "payment_terms_days":
-        d = _alnum(v)
-        return str(int(d)) if d.isdigit() else d
-    if field == "contact_email":
-        return v.strip().lower()
-    return v.strip()
+    """Canonical form used for equality and as the stored answer.
+
+    Delegates to the shared typed normaliser in `fields.py`; the supplier schema
+    keeps its historical contract that `None` -> the empty string.
+    """
+    out = _fields.normalize(field, value)
+    return "" if out is None else out
 
 
 def _country_of(field: str, value: Any) -> str | None:

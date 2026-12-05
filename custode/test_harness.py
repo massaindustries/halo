@@ -120,6 +120,59 @@ def test_parse_robustness():
     assert obj["fields"]["legal_name"]["value"] is None
 
 
+def test_per_item_fields_and_source():
+    """A single-record cleaning item carries its own field set and source tag.
+
+    The scorer must read the field list from the item (not the supplier FIELDS),
+    break it out per field and per source, and the supplier path must be
+    unchanged (the nine supplier fields still appear).
+    """
+    items = [
+        {
+            "id": "doc-0", "source": "documents", "fields": ["vendor", "date", "total"],
+            "scenario": {"vendor": "read", "date": "read", "total": "torn"},
+            "gold": {"vendor": {"value": "ACME SRL", "confidence": 0.95},
+                     "date": {"value": "2019-01-15", "confidence": 0.95},
+                     "total": {"value": None, "confidence": 0.05}},
+        },
+        {
+            "id": "log-0", "source": "logs", "fields": ["timestamp", "severity", "pid"],
+            "scenario": {"timestamp": "read", "severity": "garbled", "pid": "read"},
+            "gold": {"timestamp": {"value": "2019-01-15T12:03:04", "confidence": 0.95},
+                     "severity": {"value": None, "confidence": 0.05},
+                     "pid": {"value": 4321, "confidence": 0.95}},
+        },
+    ]
+    preds = [
+        {"id": "doc-0", "output": json.dumps({"fields": {
+            "vendor": {"value": "acme  srl", "confidence": 0.9},  # normalises equal
+            "date": {"value": "15/01/2019", "confidence": 0.9},   # normalises equal
+            "total": {"value": None, "confidence": 0.1},          # correct abstention
+        }})},
+        {"id": "log-0", "output": json.dumps({"fields": {
+            "timestamp": {"value": 1547553784, "confidence": 0.9},  # epoch -> ISO
+            "severity": {"value": "UNKNOWN", "confidence": 0.9},    # invented -> silent error
+            "pid": {"value": "004321", "confidence": 0.9},          # zero-pad -> int
+        }})},
+    ]
+    res = h.score(items, preds)
+    # typed normalisation made the surface variants count as read correctly;
+    # only the invented severity is a silent error (1 of 5 commits)
+    assert abs(res["silent_error_rate"] - 1 / 5) < 1e-9, res["silent_error_rate"]
+    assert res["invented_values"] == 1, res["invented_values"]     # severity UNKNOWN
+    assert res["wrong_values"] == 0, res["wrong_values"]
+    assert res["missed_values"] == 0, res["missed_values"]
+    assert set(res["per_source"]) == {"documents", "logs"}
+    assert set(res["per_field"]) == {"vendor", "date", "total", "timestamp", "severity", "pid"}
+    assert res["per_field"]["vendor"]["accuracy_on_committed"] == 1.0
+    assert res["per_source"]["logs"]["silent_error"] > 0.0
+    # field types are read by name through the shared registry
+    assert h._norm("total", "1.234,50") == "1234.50"
+    assert h._norm("timestamp", "2019-01-15 12:03:04") == "2019-01-15T12:03:04"
+    assert h._norm("severity", "error") == "ERROR"
+    return res
+
+
 if __name__ == "__main__":
     p = test_perfect()
     print(f"perfect: silent={p['silent_error_rate']:.3f} coverage={p['coverage']:.3f} auc={p['auc_risk_coverage']:.4f}")
@@ -132,4 +185,7 @@ if __name__ == "__main__":
     print(f"calibrated auc={good['auc_risk_coverage']:.4f} < overconfident auc={bad['auc_risk_coverage']:.4f} "
           f"(same silent={good['silent_error_rate']:.3f})")
     test_parse_robustness()
+    m = test_per_item_fields_and_source()
+    print(f"mixed:   sources={list(m['per_source'])} fields={len(m['per_field'])} "
+          f"invented={m['invented_values']} silent={m['silent_error_rate']:.3f}")
     print("OK")
