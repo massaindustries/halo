@@ -84,7 +84,7 @@ result:
   value: null       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Base and adapter scored by custode/eval_command.py on the fixed 400-item eval set (generator seed 999), 3 sampling seeds 0/1/2, temperature 0.7, 1x H200. Headline point is silent-error at 0.7 coverage; risk-coverage AUC is reported under points."        # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Base and adapter are scored by the same command, `python custode/eval_command.py --model <model>` (the adapter id for the tuned side, the base Hub id for the baseline), on the fixed 400-item eval set (generator seed 999), 3 sampling seeds 0/1/2, temperature 0.7, batch size 8, max 768 new tokens, 1x H200. Headline point is silent-error at 0.7 coverage; 0.5/0.9 and the risk-coverage AUC are under points. The command with no --model scores the base model."        # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -115,7 +115,7 @@ finetune:
   checkpoint: "massaindustries/custode-ministral3-8b-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "custode/configs/sft-ministral3-8b-custode-lora.yaml"            # path of the Halo config you trained with
-  command: "halo launch sft custode/configs/sft-ministral3-8b-custode-lora.yaml -- --output_dir=/outputs/custode-8b-lora --push_to_hub=true --hub_model_id=massaindustries/custode-ministral3-8b-lora --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  command: "halo launch sft custode/configs/sft-ministral3-8b-custode-lora.yaml -- --output_dir=/outputs/custode-8b-lora --report_to=none"           # the training command you ran. Its seed goes in result.seed.
   dataset: "massaindustries/custode-sft"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "custode/generator.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
@@ -166,9 +166,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+agents:
+  - {name: "OpenCode", model: "deepseek-v4.1-flash"}
 notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+limitations: "Narrow and synthetic: nine fields of one supplier-master-data domain and one corruption model. The taught policy is the policy encoded in the generator, not a learned judgment about which real ERP record should win, so a production deployment must check it against its own validators. Only the language tower is trained; the Pixtral vision tower is frozen and no item carries an image. Abstention quality is measured on generated items, not on a production sample."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

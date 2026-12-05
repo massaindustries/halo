@@ -21,8 +21,8 @@ failure mode in production form.
 ## The task the model learns
 
 One item = two supplier records over nine fields (`legal_name`, `vat_id`,
-`tax_code`, `iban`, `address`, `city`, `postal_code`, `country`,
-`payment_terms`). The model returns strict JSON:
+`iban`, `country`, `city`, `postal_code`, `payment_terms_days`, `currency`,
+`contact_email`). The model returns strict JSON:
 
 ```json
 {"match": true,
@@ -68,8 +68,8 @@ distribution through different seeds. Per field it draws one scenario:
 | `agree` | both sides valid and equal | the value |
 | `recover` | one side structurally invalid, the other valid | the valid side, repaired |
 | `format` | same content, different spelling | the canonical spelling |
-| `conflict` | both valid but different, or a checksum-only disagreement | `null` (abstain) |
-| `hard` | a checksum-invalid value that looks plausible | `null` (abstain) |
+| `conflict` | both structurally valid but different | `null` (abstain) |
+| `hard` | structurally valid but checksum-invalid, looks plausible | `null` (abstain) |
 | `nonmatch` | different suppliers | `match=false`, all `null` |
 
 The taught policy needs no external validator at inference: single-side
