@@ -45,11 +45,13 @@ TYPES: dict[str, str] = {
     "amount": "money",
     # -- tables (dirty CSV rows) --
     "transaction_id": "id",
-    "item": "text",
+    "item": "enum",
     "product": "text",
     "quantity": "int",
     "unit_price": "money",
-    "payment_type": "text",
+    "payment_type": "enum",
+    "payment_method": "enum",
+    "location": "enum",
     # -- logs (raw lines) --
     "timestamp": "timestamp",
     "severity": "enum",
@@ -57,7 +59,7 @@ TYPES: dict[str, str] = {
     "host": "id",
     "pid": "int",
     "event": "enum",
-    "message": "template",
+    "message": "free",
 }
 
 
@@ -81,8 +83,19 @@ def _id(value: Any) -> str:
     return _alnum(value).upper()
 
 
+# Enum aliases: the source decides the canonical spelling; these fold the
+# surfaces a model may emit back onto it (the log severity vocabulary).
+_ENUM_ALIASES = {
+    "WARNING": "WARN",
+    "ERR": "ERROR",
+    "CRIT": "FATAL",
+    "CRITICAL": "FATAL",
+}
+
+
 def _enum(value: Any) -> str:
-    return str(value).strip().upper()
+    v = str(value).strip().upper()
+    return _ENUM_ALIASES.get(v, v)
 
 
 def _email(value: Any) -> str:
@@ -127,12 +140,14 @@ def _timestamp(value: Any) -> str:
             return datetime.strptime(s, fmt).strftime("%Y-%m-%dT%H:%M:%S")
         except ValueError:
             pass
-    # syslog: "Jan  5 12:03:04" (no year) -> month/day/time, year normalised out
+    # syslog: "Jan  5 12:03:04" (no year). The log source dates its invented
+    # corpus to 2026, so the surface is folded onto that same year: the model may
+    # echo the syslog line verbatim and still score the canonical timestamp.
     m = re.match(r"^([A-Z][a-z]{2})\s+(\d{1,2})\s+(\d{2}:\d{2}:\d{2})$", s)
     if m:
         try:
             dt = datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%b %d %H:%M:%S")
-            return dt.strftime("0000-%m-%dT%H:%M:%S")
+            return dt.replace(year=2026).strftime("%Y-%m-%dT%H:%M:%S")
         except ValueError:
             pass
     return _alnum(value)
@@ -164,13 +179,14 @@ def _money(value: Any) -> str:
     return ("-" + out) if (neg and not out.startswith("-")) else out
 
 
-def _template(value: Any) -> str:
-    """Collapse a free-text message to its log template (LogHub-style)."""
-    s = str(value).strip().lower()
-    s = re.sub(r"0x[0-9a-f]+", "<hex>", s)
-    s = re.sub(r"\b\d+(?:\.\d+)?\b", "<n>", s)
-    s = re.sub(r"[^a-z<>_ ]+", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+def _free(value: Any) -> str:
+    """Free text (a log message): collapse runs of whitespace, keep case.
+
+    Unlike the old template collapse, this does not fold numbers or case away:
+    the model is asked to *recover* the message, so two messages that differ only
+    in a value must not compare equal.
+    """
+    return re.sub(r"\s+", " ", str(value).strip())
 
 
 _NORMALISERS = {
@@ -182,7 +198,7 @@ _NORMALISERS = {
     "date": _date,
     "timestamp": _timestamp,
     "money": _money,
-    "template": _template,
+    "free": _free,
 }
 
 

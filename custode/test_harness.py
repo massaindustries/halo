@@ -170,6 +170,11 @@ def test_per_item_fields_and_source():
     assert h._norm("total", "1.234,50") == "1234.50"
     assert h._norm("timestamp", "2019-01-15 12:03:04") == "2019-01-15T12:03:04"
     assert h._norm("severity", "error") == "ERROR"
+    assert h._norm("severity", "WARNING") == "WARN"            # enum alias
+    assert h._norm("severity", "CRIT") == "FATAL"             # enum alias
+    assert h._norm("timestamp", "Jan  5 12:03:04") == "2026-01-05T12:03:04"  # syslog
+    assert h._norm("message", "a   b") == "a b"               # free text: ws folded
+    assert h._norm("message", "A b") == "A b"                  # free text: case kept
     return res
 
 
