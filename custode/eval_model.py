@@ -18,6 +18,7 @@ Examples
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import sys
@@ -40,6 +41,46 @@ def _load_items(path: str | None, seed: int, n: int) -> list[dict[str, Any]]:
                     items.append(json.loads(line))
         return items
     return g.eval_items(seed, n)
+
+
+PUBLISHED_EVAL_REPO = "massaindustries/custode-mixed-eval"
+
+
+def load_published_eval(repo: str = PUBLISHED_EVAL_REPO) -> list[dict[str, Any]]:
+    """Load the published five-source eval set -- the exact items the judges score.
+
+    Preferred over regenerating from third-party sources: one self-contained
+    download, byte-identical items every run, and no re-render at eval time. The
+    repository is public by the final submission, so reading it needs no token.
+    """
+    from datasets import load_dataset
+    ds = load_dataset(repo, split="train")
+    items: list[dict[str, Any]] = []
+    for row in ds:
+        fields = row.get("fields")
+        items.append({
+            "id": row["id"],
+            "source": row.get("source", ""),
+            "fields": list(fields) if fields else None,
+            "gold": json.loads(row["gold"]),
+            "scenario": json.loads(row["scenario"]) if row.get("scenario") else {},
+            "messages": json.loads(row["messages"]),
+            "images": list(row.get("images") or []),
+        })
+    return items
+
+
+def _load_mixed_items(docs_n: int = 180, logs_n: int = 150,
+                      tables_n: int = 150, entity_n: int = 120,
+                      triage_n: int = 120) -> list[dict[str, Any]]:
+    """The mixed eval set (documents carry occluded image bytes).
+
+    Regenerated deterministically from public sources so the command stays
+    self-contained; see ``mix.eval_items``. Falls back to the supplier generator
+    when the third-party sources cannot be reached.
+    """
+    import mix
+    return mix.eval_items(docs_n, logs_n, tables_n, entity_n, triage_n)
 
 
 def _read_adapter_config(model: str) -> dict[str, Any] | None:
@@ -127,6 +168,70 @@ def _render(proc, messages):
     return out
 
 
+def _images_of(item: dict[str, Any]) -> list:
+    """Decode an item's ``images`` (PNG bytes or hex, or PIL) into PIL images."""
+    from PIL import Image
+    out = []
+    for b in item.get("images") or []:
+        if hasattr(b, "convert"):                    # already a PIL image
+            out.append(b.convert("RGB"))
+        elif isinstance(b, (bytes, bytearray)):
+            out.append(Image.open(io.BytesIO(bytes(b))).convert("RGB"))
+        elif isinstance(b, str):                     # hex encoded (JSONL round-trip)
+            out.append(Image.open(io.BytesIO(bytes.fromhex(b))).convert("RGB"))
+        else:
+            raise TypeError(f"unsupported image payload: {type(b)}")
+    return out
+
+
+def _attach_images(messages: list[dict[str, Any]], images: list) -> list[dict[str, Any]]:
+    """Put the image parts on the first user turn, exactly as Halo's VLM rows do.
+
+    Halo's ``normalize_vlm_conversation`` prepends the ``{"type": "image"}`` parts
+    to the first user message so the chat template renders one placeholder per
+    image, in order; the processor then pairs them.
+    """
+    messages = [dict(m) for m in messages]
+    if not images:
+        return messages
+    first_user = next((m for m in messages if m["role"] == "user"), None)
+    if first_user is None:
+        return messages
+    content = first_user["content"]
+    text_parts = ([{"type": "text", "text": content}]
+                  if isinstance(content, str) else list(content))
+    first_user["content"] = [{"type": "image"}] * len(images) + text_parts
+    return messages
+
+
+def _render_batch(proc, batch: list[dict[str, Any]]):
+    """Render a batch (text-only, or a mix with image rows) to model-ready tensors.
+
+    Text-only rows render through ``apply_chat_template`` as before. As soon as one
+    row carries an image, the whole batch goes through the processor with one image
+    list per row (empty for text rows) -- the same call Halo's ``run_vlm_processor``
+    makes at training time, so eval sees the same tokens as training.
+    """
+    tok = getattr(proc, "tokenizer", proc)
+    row_images = [_images_of(it) for it in batch]
+    if not any(row_images):
+        # Text-only batch: render, then tokenize with LEFT padding. Going through
+        # the processor's `apply_chat_template(..., padding=True)` logs a spurious
+        # "kwargs belong in processor_kwargs" warning, so use the tokenizer.
+        rendered = [proc.apply_chat_template(it["messages"], add_generation_prompt=True,
+                                             tokenize=False) for it in batch]
+        enc = tok(rendered, return_tensors="pt", padding=True, add_special_tokens=False)
+        return {"input_ids": enc["input_ids"], "attention_mask": enc["attention_mask"]}
+    texts = [proc.apply_chat_template(_attach_images(it["messages"], im),
+                                      add_generation_prompt=True, tokenize=False)
+             for it, im in zip(batch, row_images)]
+    enc = proc(text=texts, images=[list(im) for im in row_images],
+               return_tensors="pt", padding=True, add_special_tokens=False)
+    if "attention_mask" not in enc:
+        enc["attention_mask"] = (enc["input_ids"] != tok.pad_token_id).long()
+    return enc
+
+
 def evaluate(model: str, items: list[dict[str, Any]], *, dtype: str = "bfloat16",
              max_new_tokens: int = 768, batch_size: int = 8,
              do_sample: bool = False, temperature: float = 0.7, seed: int | None = None,
@@ -146,27 +251,17 @@ def evaluate(model: str, items: list[dict[str, Any]], *, dtype: str = "bfloat16"
     preds: list[dict[str, Any]] = []
     for start in range(0, len(items), batch_size):
         batch = items[start:start + batch_size]
-        prompts = [_render(proc, it["messages"]) for it in batch]
-        # Decoder-only batched generation needs LEFT padding: every sequence has
-        # to end on its last real token, or the model continues from a pad token.
-        # `pad_sequence` pads on the right, so pad by hand here.
-        seqs = [p[0] if p.dim() > 1 else p for p in prompts]
-        maxlen = max(int(s.shape[-1]) for s in seqs)
-        rows = []
-        for s in seqs:
-            pad = maxlen - int(s.shape[-1])
-            if pad > 0:
-                rows.append(torch.cat(
-                    [torch.full((pad,), tok.pad_token_id, dtype=s.dtype), s]))
-            else:
-                rows.append(s)
-        input_ids = torch.stack(rows)
-        attn = (input_ids != tok.pad_token_id).long().to(mdl.device)
-        input_ids = input_ids.to(mdl.device)
+        enc = _render_batch(proc, batch)
+        input_ids = enc["input_ids"].to(mdl.device)
+        attn = enc.get("attention_mask")
+        attn = attn.to(mdl.device) if attn is not None else torch.ones_like(input_ids)
+        extra = {k: v.to(mdl.device) for k, v in enc.items()
+                 if k not in ("input_ids", "attention_mask") and hasattr(v, "to")}
         gen_kwargs: dict[str, Any] = {
             "max_new_tokens": max_new_tokens,
             "do_sample": do_sample,
             "pad_token_id": tok.pad_token_id,
+            **extra,
         }
         if do_sample:
             gen_kwargs["temperature"] = temperature

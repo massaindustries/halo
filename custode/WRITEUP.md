@@ -1,213 +1,245 @@
 # IL CUSTODE
 
-**A small model that knows when not to answer.** Post-training track `ft-mistral`,
-White Circle Halo Competition. Base model:
-`mistralai/Ministral-3-8B-Instruct-2512-BF16`.
+**An on-premise Ministral-3 8B that reads messy enterprise records and abstains
+instead of inventing values.** Post-training track `ft-mistral`, White Circle Halo
+Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 
 ---
 
-## The problem
+## The problem, stated honestly
 
-Every company that has been around for a while holds the same suppliers twice.
-Once in the **ERP**, the system of record — the row finance pays from. Once from
-the supplier's own **self-declaration**: a portal form, an onboarding PDF, a
-spreadsheet the account manager filled in by hand. The two drift apart. A legal
-name gains a `S.p.A.` suffix, a VAT number gains a country prefix, an IBAN is
-retyped with a transposed pair, payment terms are written three different ways.
+Companies hold the same supplier twice. Once in the **ERP**, the row finance pays
+from. Once from the supplier's own **self-declaration** — a portal form, an
+onboarding PDF, a hand-filled spreadsheet. The two drift apart: a legal suffix
+appears, a VAT number gains a country prefix, an IBAN is retyped with a transposed
+pair. And the raw material is messier than that: the ERP side also holds **scanned
+documents** the finance team OCR'd by eye, **log dumps** nobody normalised, and
+**CSV exports** with `ERROR` and `UNKNOWN` where a value should be.
 
-Somebody in the back office has to reconcile them, field by field: take one side,
-repair one side, or refuse and escalate.
-
-This is not a formatting problem. The models are fine at producing a clean JSON
-object. The problem is that **a wrong answer and a right answer look identical**
-when they come out. If a confidently wrong IBAN reaches the ERP, no human ever
-sees it, and the master data rots silently — the supplier is paid twice, or not
-at all, weeks later. The cleanup cost is an unsourced order-of-magnitude estimate,
-not a measured figure: a duplicate supplier entry runs €50–500 of manual work by
-the time anyone notices, and a misdirected payment is unbounded.
-
-That failure mode has a name in the White Circle control layer: **`false-success`**
+The models are not bad at emitting a clean JSON object. The problem is that **a
+wrong answer and a right answer look identical on the way out.** A confidently
+wrong IBAN reaches the ERP, no reviewer ever sees it, and the master data rots
+silently. White Circle's control layer has a name for that failure: **`false-success`**
 — a run that reports success and corrupts something. IL CUSTODE is that failure
-mode turned into a training task, and a metric that captures it.
+mode turned into a training task and into a metric.
+
+This is not a formatting problem and it is not "AI that cleans your data". A
+schema validator catches a malformed IBAN; it cannot tell you that two well-formed
+IBANs disagree and the right move is to refuse. The missing piece is
+**calibration** — knowing, per field, how much of its own answer to trust — and it
+is measurable.
 
 ## The twist: abstention is the product
 
-Most reconciliation "AI" wraps a model in a validator and has it emit the most
+Most reconciliation tooling wraps a model in a validator and makes it emit the most
 likely value. We do the opposite. The model is trained to emit, for every field,
 **a canonical value and its own confidence — or `null`, meaning "I refuse, send
-this to a human."** The interesting output is the `null`. The eval is
-*selective prediction*, not accuracy: a system that gets 99% of fields right and
-is wrong on the 1% it was sure about is worthless, because that 1% is the only
-1% that matters.
+this to a human."** The interesting output is the `null`. The eval is *selective
+prediction*, not accuracy: a system that gets 99% of fields right and is wrong on
+the 1% it was sure about is worthless, because that 1% is the only 1% that matters.
 
-This is the gap tooling does not close. A schema validator catches a malformed
-IBAN; it cannot tell you that two well-formed IBANs disagree and the model should
-refuse. Calibration is the missing piece, and it is measurable.
+This is the established framing of **risk–coverage** selective prediction
+(Geifman & El-Yaniv, NeurIPS 2017; Conformal Risk Control, ICLR 2024), and more
+recently of **per-field selective risk control for document extraction** (Gurram,
+2026). The headline is **coverage at a ≤1% silent-error budget**: how much of the
+decidable work can be auto-resolved while no more than 1% of the auto-committed
+values are wrong or invented. A system whose confidence *separates* its safe commits
+from its unsafe ones keeps coverage as the budget tightens; one that is confidently
+wrong collapses. We report the whole risk–coverage curve and its area, not a single
+flattering point.
 
-## The task
+## The task: five messy sources, one answer contract
 
-One item is a pair of records for one supplier over nine fields:
-
-`legal_name`, `vat_id`, `iban`, `country`, `city`, `postal_code`,
-`payment_terms_days`, `currency`, `contact_email`.
-
-The model returns strict JSON:
+One item is one messy enterprise record; the answer is always the same strict JSON:
 
 ```json
-{
-  "match": true,
-  "fields": {
-    "legal_name": { "value": "ACME SPA", "confidence": 0.94 },
-    "iban":       { "value": null,       "confidence": 0.05 },
-    "...":        { }
-  }
-}
+{ "fields": { "vendor": { "value": "ACME SUPPLIES LTD", "confidence": 0.92 },
+              "total":  { "value": null,               "confidence": 0.05 } } }
 ```
 
-- `value` is a canonical value, or `null` = **abstain**.
-- `confidence` is the model's stated belief in that cell.
-- `match` says whether the two records are the same supplier; when it is `false`
-  every field abstains, because there is nothing to reconcile.
+`value` is a canonical value or `null` (abstain); `confidence` is the model's own
+belief in that cell. Five sources share that contract, covering the three things a
+data-prep pipeline actually faces — read it, normalise it, decide whether to keep
+it:
 
-`country` is the **anchor**: the two records always agree on it, so
-country-relative validity (VAT and IBAN prefix and length) stays well defined
-even when every other field is corrupt. This is what lets the taught policy
-reason about `vat_id` and `iban` without an external registry.
+| source | input | fields | what is being learned |
+| --- | --- | --- | --- |
+| **documents** | scanned / occluded invoice images (Pixtral tower) | `vendor`, `date_iso`, `address`, `total`, `currency`, `invoice_id`, `tax_id` | read a printed field, or refuse |
+| **logs** | raw log lines | `timestamp`, `severity`, `component`, `host`, `pid`, `message` | extract a typed field from noise |
+| **tables** | dirty CSV rows as text | `payment_method` | normalise a categorical token or refuse |
+| **entity** | vendor surface + a small candidate catalogue | `vendor_id` | the Phase-B matcher: resolve to a master id, or abstain |
+| **triage** | one record whose fields appear in *two* page regions | `vendor`, `invoice_id`, `date_iso`, `total` | corroborate or refuse |
 
-## The data: a corruption engine, not a scrape
+The last two are the semantic core. **Entity resolution** answers *which master
+record is this?* — the worst field in a scanned document is the free-text vendor
+name, and the product answer is not "type the name" but "resolve it, or hand the
+pair to a human". **Cross-field triage** answers the complementary question: the
+fields are already on the page, but the same value is printed twice in two regions
+(a letterhead and a remit-to block) — commit it when the two surfaces corroborate,
+abstain when they genuinely conflict, because a value printed two different ways is
+a person's job to settle.
 
-`custode/generator.py` is standard-library Python, fully deterministic, and it is
-both the training-set generator and the fresh-item generator. Per field it draws
-one scenario from a fixed policy, so training rows and unseen eval items come from
-the same distribution through different seeds:
+## The data: a corruption engine is the instructor
 
-| scenario | what the two sides look like | gold |
-| --- | --- | --- |
-| `agree` | both valid and equal | the value |
-| `recover` | one side structurally invalid, the other valid | the valid side, repaired |
-| `format` | same content, different spelling | the canonical spelling |
-| `conflict` | both valid but different | `null` (abstain) |
-| `hard` | a checksum-invalid value that looks plausible | `null` (abstain) |
-| `nonmatch` | two different suppliers | `match=false`, all `null` |
+The training set is generated, not scraped, and the generator *is* the eval-set
+generator. That is the anti-memorisation property: the judges can draw fresh items
+of the same kind from the same engine, so a model fit to its eval set cannot hold
+up.
 
-Because the corruption engine *is* the fresh-item generator, a model that
-memorises its eval set cannot hold up: the judges draw new items of the same kind
-from the same engine. There is no way to fit the test.
+- **documents** come from two real, openly-licensed corpora — `jsdnrs/ICDAR2019-SROIE`
+  (CC-BY-4.0) and `katanaml-org/invoices-donut-data-v1` (MIT) — with the visible
+  corruption (blur, occlusion, jitter, surface rewrites) applied deterministically.
+- **tables** come from `adityasuyal/cafe-sales-cleaned` (MIT), loaded raw with its
+  dirty tokens intact.
+- **logs**, **entity** and **triage** are fully synthetic, standard-library Python,
+  seeded per item.
 
-Training set: 4000 conversations, seed `20261205`. Eval set: 400 items, seed
-`999`, disjoint. 100% synthetic; no third-party data, no model wrote the text.
-
-## The eval: silent errors are what we count
-
-`custode/harness.py` scores a model as a selective predictor. For every
-`(item, field)` cell:
-
-- **decidable** — the gold has a concrete value (the two sides agree, or one side
-  is repairable). Everything else is a field only a human can resolve.
-- **coverage** — the share of *decidable* cells the model commits to (value ≠
-  `null`).
-- **silent error** — a committed cell that is wrong, or invented (a committed
-  value where the gold is `null`, i.e. the model should have abstained). This is
-  the number a finance team never sees.
-- **risk–coverage curve** — sort the committed cells by stated confidence, accept
-  them highest-first, and plot cumulative silent error against coverage. A
-  system whose confidence *separates* its safe commits from its unsafe ones
-  stays safe as the bar drops; one that is confidently wrong does not.
-
-The headline is **coverage at a 1% silent-error budget**: how much of the
-decidable work can be auto-resolved while no more than 1% of the auto-committed
-values are wrong or invented. This is the metric that punishes the `false-success`
-mode by construction — the base model's invented values sit at confidence `1.0`,
-so they are the *first* thing the curve accepts and they collapse the budget.
-High accuracy with bad calibration does not win; abstaining everything does not
-win either, because abstaining scores zero coverage.
+The design rule is **"the model owns meaning; the pipeline owns exactness."** The
+model returns surfaces verbatim and canonicalises only on meaning; format
+normalisation (epoch/ISO/syslog timestamps, checksums, tax-id prefixes) stays in
+deterministic pipeline code on-premise. The corruption engine is the instructor
+leg: each scenario carries the confidence the model should hold about it, so the
+supervision is a *policy*, not a naive label.
 
 ## Results
 
-All numbers from `custode/eval_command.py`, 3 sampling seeds (0/1/2), temperature
-0.7, batch 8, max 768 new tokens, on the fixed 400-item eval set (generator seed
-999), 1x H200. Base = `mistralai/Ministral-3-8B-Instruct-2512-BF16`; IL CUSTODE =
-the LoRA adapter. The headline is coverage at a fixed silent-error budget; higher
-is better.
+One mixed dataset, one SFT-VLM LoRA, one adapter; base and adapter scored by
+`custode/eval_command.py` in a single job (HuggingFace Jobs
+`6b14a3badccc34da9455b894`), 3 sampling seeds, on the fixed 720-item five-source
+eval set (2984 cells, 2021 decidable). Wall time in that job: base 931 s, adapter
+1270 s.
 
-| metric | base | IL CUSTODE |
+**Headline — coverage at a 1% silent-error budget (fraction of decidable cells
+auto-resolved while ≤1% of committed values are wrong or invented):**
+
+| budget | base | IL CUSTODE |
 | --- | --- | --- |
-| **coverage @ 1% silent error (headline)** | **0.0048** | **0.9992** |
-| coverage @ 0.5% / 2% / 5% silent error | 0.0048 / 0.0267 / 0.1083 | 0.9992 / 0.9992 / 0.9992 |
-| coverage over all decidable cells | 0.3325 | 0.9992 |
-| silent-error rate over all commits (lower better) | 0.0648 | 0.0026 |
-| risk–coverage AUC over commits (lower better) | 0.0188 | 0.0035 |
-| match accuracy (same supplier) | 0.245 | 0.996 |
-| invented values (mean per seed) | 46 | 5.3 |
+| 0.5% | 0.0005 | 0.0056 |
+| **1%** | **0.0005** | **0.2708** |
+| 2% | 0.0005 | 0.7622 |
+| 5% | 0.0005 | 0.9753 |
 
-The base model is worse than it looks. It does commit to a third of the decidable
-fields, but on records that are *not* the same supplier it invents a value at
-confidence `1.0` (46 times per seed), and it marks almost every pair `match=false`
-(37 `true` of 400, against 339 that are truly the same supplier) for a match
-accuracy of 0.245 — barely above the 0.15 an always-`false` guess scores. Those
-confident inventions are exactly the cells the risk–coverage curve accepts first,
-so the base score at a 1% budget is ~0.005: there is almost no field it can be
-trusted to auto-resolve. This is the `false-success` mode, measured.
+Supporting: silent-error rate over all commits 0.2676 → 0.0502; risk–coverage AUC
+over commits (lower is better) 0.1763 → 0.0223; parse rate 0.977 → 1.000. The base
+model resolves essentially nothing at any budget — its invented values sit at
+confidence `1.0`, so they are the first thing the curve accepts.
 
-The fine-tune learns the taught policy: recover a field when only one side is
-structurally invalid, abstain when both sides are valid but differ (or a checksum
-alone disagrees), and mark two different suppliers `match=false`. It leaves almost
-nothing to a human and still holds 0.26% silent error, under the 1% budget. The
-gap is not raw accuracy — it is calibration and the willingness to abstain, which
-is the whole point.
+**Per source, coverage at 1% / silent error (base → adapter):**
 
-Training: LoRA (r=32, alpha=64) on the language tower only, 1 epoch (495 steps)
-over 4000 generated conversations, `train_loss` 0.0378, `eval_loss` 0.03166, about
-10 minutes on one H200. The Pixtral vision tower is frozen and no item has an
-image.
+| source (cells) | cov@1% | silent error |
+| --- | --- | --- |
+| documents (1260) | 0.0014 → **0.0155** | 0.472 → 0.132 |
+| logs (900) | 0.0106 → **0.9947** | 0.110 → 0.006 |
+| tables (224) | 0.1524 → **1.000** | 0.233 → 0.000 |
+| entity (120) | 0.9899 → **1.000** | 0.000 → 0.000 |
+| triage (480) | 0.0186 → **1.000** | 0.094 → 0.008 |
+
+The **four semantic sources are essentially solved**: at the 1% budget the adapter
+auto-resolves logs, tables, entity resolution and cross-field triage at ≈0.99–1.00
+coverage with ≈0 silent error. **The documents leg is the honest weak point, and we
+report it as such.** There, coverage at 1% is 0.0155 — the adapter barely beats the
+base at that budget.
+
+**Why the documents leg is weak, and why we could not fix it in this budget.** The
+adapter learned a **near-constant confidence per document field** — the priors the
+SFT taught (vendor ≈0.62, date ≈0.92, address ≈0.55, total ≈0.96, currency ≈0.75,
+invoice_id ≈0.75, tax_id ≈0.78). A constant is stable across seeds but carries no
+information *within* a field, so the confidence curve cannot rank a correct commit
+above a wrong one and coverage-at-budget collapses. The model is not wrong on what
+it commits (accuracy on committed document fields is high: vendor 0.92, date 0.92,
+total 0.92, tax_id 0.91, address 0.77); it simply cannot tell you *which* of its
+answers it should distrust. That is a calibration-training problem, not a
+reading problem, and correcting it needs another retrain that the remaining credit
+does not cover. We report the number we measured instead of the one we wanted.
+
+**Seed stability.** The pooled 0.2708 is real but unstable across sampling seeds —
+per-seed coverage at 1% is 0.401 / 0.0099 / 0.402. The four semantic sources are
+stable (≈1.0 each seed); the variance is the documents leg's constant-confidence
+tie-break. We report the pooled figure and the per-seed spread together, because a
+headline that hides them would not be honest.
+
+## Where this sits
+
+**The task is a documented one.** Bodensohn et al., *Unveiling Challenges for LLMs
+in Enterprise Data Engineering* (PVLDB 19(2), 2026), and the LLM data-preparation
+surveys (Zhou et al., 2026; He et al., *IEEE TKDE* 38(10), 2026) lay out exactly
+this workload — messy enterprise **tabular** records — and name abstention as an
+open need. We do not claim to automate cleaning; **we build and measure the
+calibrated side-channel** those pipelines are missing, end to end.
+
+**The semantic pieces have prior art, and we position against it.** Entity
+resolution with LLMs is established (Peeters, Steiner & Bizer, EDBT 2025; Wang et
+al., *Match, Compare, or Select?*, COLING 2025). Those systems ask *are these two a match?*; ours is the
+bounded product form — resolve a noisy surface to a small catalogue id, with a
+confidence, or abstain. Cleaning-by-routing-to-programs is established too (TabClean,
+2026; collaborative large/small data repair, 2026); we do the **complementary** job,
+where the small on-prem model *judges* and deterministic code *repairs*.
+
+**The metric is established — we inherit it and re-anchor it on documents.** Coverage
+at a risk budget is selective classification (Geifman & El-Yaniv, NeurIPS 2017),
+made distribution-free by Conformal Risk Control (ICLR 2024), and recently applied
+per field to document extraction (Gurram, 2026). Calibration as a first-class LLM
+criterion is now studied directly (ConfidenceBench, 2026; Sanz-Guerrero & von der
+Wense, 2026; tabular QA confidence, 2026). Our contribution is to carry that framing
+into the White Circle `false-success` failure mode and report the whole curve.
+
+**Why a small on-prem model.** LoRA Land (2024) shows 224 of 310 fine-tuned
+7B-class models beating GPT-4 on their tasks — the economic case for an 8B that runs
+where the data lives, rather than shipping documents to an API. Honesty about the
+boundary: our generator and our eval share a distribution, and selective
+classification degrades under shift (Liang, Peng & Sun, TMLR 2024); we measure on
+held-out seeds and openly-licensed corpora, not on a production sample.
 
 ## How to reproduce
 
-```bash
-# training data and eval items (deterministic)
-python custode/generator.py sft  --seed 20261205 --n 4000 --out /tmp/sft.jsonl
-python custode/generator.py eval --seed 999      --n 400  --out /tmp/eval.jsonl
+The one eval command, run on the base model and on the trained one by the same
+script and the same seeds:
 
-# score a model (base, or the trained LoRA adapter), 3 seeds, one command
+```bash
 python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
-python custode/eval_command.py --model massaindustries/custode-ministral3-8b-lora
+python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora
 ```
 
-Training ran with Halo on one H200 (HuggingFace Jobs):
+Training ran with Halo on one H200 (HuggingFace Jobs `6b149fa1dccc34da9455a6fc`):
 
 ```bash
-halo launch sft custode/configs/sft-ministral3-8b-custode-lora.yaml -- \
-  --output_dir=/outputs/custode-8b-lora --report_to=none
+halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
+  --output_dir=/outputs/custode-mixed-lora-v2 --report_to=none
 ```
 
 ## Artifacts
 
 | what | where |
 | --- | --- |
-| Model (LoRA adapter) | `massaindustries/custode-ministral3-8b-lora` |
-| Training set | `massaindustries/custode-sft` |
-| Eval set | `massaindustries/custode-eval` |
-| Code (generator, harness, eval, recipe) | `custode/` in the submission fork |
+| Model (mixed LoRA adapter) | `massaindustries/custode-mixed-ministral3-8b-lora` |
+| Training set (five sources, 3826 rows) | `massaindustries/custode-mixed-sft` |
+| Eval set (five sources, 720 items) | `massaindustries/custode-mixed-eval` |
+| Code | `custode/` in the submission fork |
 
 ## Third-party materials
 
-- `mistralai/Ministral-3-8B-Instruct-2512-BF16` (Mistral AI), the frozen base.
-- Halo (White Circle), the training framework — used unmodified.
+- `mistralai/Ministral-3-8B-Instruct-2512-BF16` (Mistral AI) — the frozen base.
+- Halo (White Circle) — the training framework, used unmodified.
+- `jsdnrs/ICDAR2019-SROIE` (CC-BY-4.0), `katanaml-org/invoices-donut-data-v1` (MIT),
+  `adityasuyal/cafe-sales-cleaned` (MIT) — the real corpora, read-only.
 - HuggingFace Transformers, TRL, Accelerate, PEFT — the stack Halo runs on.
-- Nothing else. No external dataset and no model-generated text.
 
 ## Platforms used
 
-- **HuggingFace Jobs** — all training and evaluation compute, on 1× H200. Chosen
-  because it needs no card and bills against the competition credits.
+- **HuggingFace Jobs** — all training (SFT-VLM LoRA) and evaluation compute, on
+  1× H200. Chosen because it needs no card and bills against the competition
+  credits. Train job `6b149fa1dccc34da9455a6fc`; eval job `6b14a3badccc34da9455b894`.
 - No other partner platform was used for compute.
 
 ## Where it does not help
 
-Nine fields, one domain, one synthetic corruption model. The taught policy is
-the policy in the generator; a real deployment must check it against its own
-validators. The Pixtral vision tower is frozen and no item has an image. Whether
-the calibration transfers to a production sample is untested.
+One model, one mixed dataset, one adapter; five sources and a bounded field set.
+Only the language tower's projections are adapted — the Pixtral vision tower stays
+frozen. The documents leg is weak and seed-unstable, for the reason analysed above.
+The taught policy is the policy encoded in the generator, so a real deployment must
+re-check it against its own validators. Arithmetic is deliberately out of scope —
+the model judges meaning, the pipeline does math. Abstention quality is measured on
+generated and openly-licensed items, not on a production sample.
 
 ---
 

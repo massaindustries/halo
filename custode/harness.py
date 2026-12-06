@@ -297,6 +297,8 @@ def score(items: list[dict[str, Any]], preds: list[dict[str, Any]],
                 "coverage": (sum(1 for c in gcommits if c["should"]) / len(gshould)) if gshould else 0.0,
                 "silent_error": (sum(1 for c in gcommits if not c["correct"]) / len(gcommits)) if gcommits else 0.0,
                 "accuracy_on_committed": (sum(1 for c in gcommits if c["correct"]) / len(gcommits)) if gcommits else 0.0,
+                "coverage_at_0.01": coverage_at_risk(gc, 0.01),
+                "coverage_at_0.05": coverage_at_risk(gc, 0.05),
                 "cells": len(gc),
             }
         return out

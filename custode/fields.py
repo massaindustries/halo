@@ -39,6 +39,7 @@ TYPES: dict[str, str] = {
     "company": "text",
     "address": "text",
     "date": "date",
+    "date_iso": "date",
     "invoice_id": "id",
     "tax_id": "id",
     "total": "money",
@@ -55,8 +56,8 @@ TYPES: dict[str, str] = {
     # -- logs (raw lines) --
     "timestamp": "timestamp",
     "severity": "enum",
-    "component": "text",
-    "host": "id",
+    "component": "slug",
+    "host": "slug",
     "pid": "int",
     "event": "enum",
     "message": "free",
@@ -179,6 +180,15 @@ def _money(value: Any) -> str:
     return ("-" + out) if (neg and not out.startswith("-")) else out
 
 
+def _slug(value: Any) -> str:
+    """A machine identifier in a log: lower-cased, punctuation kept (`web-01`).
+
+    Distinct from `id` (which strips punctuation and upper-cases) and from
+    `text` (which upper-cases): component and host names are their own surface.
+    """
+    return str(value).strip().lower()
+
+
 def _free(value: Any) -> str:
     """Free text (a log message): collapse runs of whitespace, keep case.
 
@@ -198,6 +208,7 @@ _NORMALISERS = {
     "date": _date,
     "timestamp": _timestamp,
     "money": _money,
+    "slug": _slug,
     "free": _free,
 }
 

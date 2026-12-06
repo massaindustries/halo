@@ -57,17 +57,54 @@ def _resolve_model(args: argparse.Namespace) -> str:
 
 
 def _load_items(args: argparse.Namespace) -> list[dict[str, Any]]:
-    """Fixed eval set: the committed JSONL if present, else the generator."""
+    """Fixed eval set: the five-source mix, regenerated if no file is given.
+
+    Precedence: an explicit ``--items`` file, then a committed mixed JSONL, then
+    the deterministic mixed builder (documents + logs + tables + entity + triage), then the legacy
+    supplier generator as a last resort.
+    """
     if args.items:
         return em._load_items(args.items, 0, 0)
-    committed = em.DEFAULT_ITEMS
-    if os.path.exists(committed):
-        return em._load_items(committed, 0, 0)
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name in ("eval_mixed.jsonl",):
+        committed = os.path.join(here, "data", name)
+        if os.path.exists(committed):
+            return em._load_items(committed, 0, 0)
+    # The published five-source eval set -- the exact items the judges score.
+    # One self-contained download and no third-party re-render at eval time.
+    try:
+        items = em.load_published_eval(args.eval_repo or em.PUBLISHED_EVAL_REPO)
+        if items:
+            return items
+    except Exception as exc:  # noqa: BLE001 -- offline, or the repo not yet public
+        print(f"[custode] published eval unavailable ({type(exc).__name__}: {exc}); "
+              f"regenerating from sources", file=sys.stderr)
+    try:
+        items = em._load_mixed_items(args.docs_eval, args.logs_eval, args.tables_eval,
+                                     args.entity_eval, args.triage_eval)
+        if items:
+            return items
+    except Exception as exc:  # noqa: BLE001 -- offline / sources unreachable
+        print(f"[custode] mixed eval unavailable ({type(exc).__name__}: {exc}); "
+              f"falling back to the supplier generator", file=sys.stderr)
+    if os.path.exists(em.DEFAULT_ITEMS):
+        return em._load_items(em.DEFAULT_ITEMS, 0, 0)
     return g.eval_items(args.gen_seed, args.gen_n)
 
 
 def _mean(xs: list[float]) -> float:
     return sum(xs) / len(xs) if xs else float("nan")
+
+
+def _per_source(runs: list[dict[str, Any]], key: str) -> dict[str, float]:
+    """Average one per-source metric key over seeds (sources seen in every run)."""
+    sources = list(runs[0]["metrics"].get("per_source", {})) if runs else []
+    out: dict[str, float] = {}
+    for s in sources:
+        vals = [r["metrics"]["per_source"].get(s, {}).get(key, float("nan")) for r in runs]
+        vals = [v for v in vals if v == v]  # drop NaN
+        out[s] = _mean(vals)
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -78,13 +115,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--adapter", default=None,
                     help="LoRA adapter dir to stack on the base model (auto-detected if the "
                          "model path holds an adapter_config.json)")
-    ap.add_argument("--items", default=None, help="eval items JSONL (default: generator seed 999)")
+    ap.add_argument("--items", default=None, help="eval items JSONL (default: mixed five-source set)")
+    ap.add_argument("--eval-repo", default=None,
+                    help="HF dataset holding the five-source eval set "
+                         f"(default: {em.PUBLISHED_EVAL_REPO})")
     ap.add_argument("--gen-seed", type=int, default=EVAL_SEED)
     ap.add_argument("--gen-n", type=int, default=EVAL_N)
+    ap.add_argument("--docs-eval", type=int, default=180, help="documents items in the mixed eval set")
+    ap.add_argument("--logs-eval", type=int, default=150, help="logs items in the mixed eval set")
+    ap.add_argument("--tables-eval", type=int, default=150, help="tables items in the mixed eval set")
+    ap.add_argument("--entity-eval", type=int, default=120, help="entity-resolution items in the mixed eval set")
+    ap.add_argument("--triage-eval", type=int, default=120, help="triage items in the mixed eval set")
     ap.add_argument("--seeds", default="0,1,2", help="sampling seeds; 'none' = greedy")
     ap.add_argument("--temperature", type=float, default=0.7)
-    ap.add_argument("--max-new-tokens", type=int, default=768)
-    ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--max-new-tokens", type=int, default=384)
+    ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--out-dir", default=os.environ.get("CUSTODE_OUT"),
@@ -137,6 +182,9 @@ def main(argv: list[str] | None = None) -> int:
         "coverage": _mean([r["metrics"]["coverage"] for r in runs]),
         "match_accuracy": _mean([r["metrics"]["match_accuracy"] for r in runs]),
         "parse_rate": _mean([r["metrics"]["parse_rate"] for r in runs]),
+        "per_source_coverage_at_0.01": _per_source(runs, "coverage_at_0.01"),
+        "per_source_silent_error": _per_source(runs, "silent_error"),
+        "source_cells": {s: d["cells"] for s, d in runs[0]["metrics"]["per_source"].items()},
         "per_seed_silent_error_at_0.7": {str(r["seed"]): r["metrics"]["silent_error_at_0.7"] for r in runs},
         "per_seed_silent_error": {str(r["seed"]): r["metrics"]["silent_error_rate"] for r in runs},
         "per_seed_auc": {str(r["seed"]): r["metrics"]["auc_risk_coverage"] for r in runs},
@@ -163,6 +211,11 @@ def main(argv: list[str] | None = None) -> int:
               f"<- HEADLINE = @1%")
         print(f"  coverage@1% per seed: {summary['per_seed_coverage_at_0.01']}")
         print(f"  silent_error@0.7 per seed: {summary['per_seed_silent_error_at_0.7']}")
+        print(f"  per-source coverage@1% / silent_error (cells):")
+        for s in summary["per_source_coverage_at_0.01"]:
+            print(f"    {s:<12} cov@1%={summary['per_source_coverage_at_0.01'][s]:.3f}  "
+                  f"silent={summary['per_source_silent_error'][s]:.3f}  "
+                  f"cells={summary['source_cells'].get(s, 0)}")
         print(f"  per-field silent_error:")
         for f, d in m["per_field"].items():
             print(f"    {f:<14} cov={d['coverage']:.2f}  silent={d['silent_error']:.3f}")

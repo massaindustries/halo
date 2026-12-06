@@ -175,6 +175,8 @@ def test_per_item_fields_and_source():
     assert h._norm("timestamp", "Jan  5 12:03:04") == "2026-01-05T12:03:04"  # syslog
     assert h._norm("message", "a   b") == "a b"               # free text: ws folded
     assert h._norm("message", "A b") == "A b"                  # free text: case kept
+    assert h._norm("component", "Payment-Svc") == "payment-svc"  # slug: lowered
+    assert h._norm("host", " WEB-01 ") == "web-01"               # slug: lowered, stripped
     return res
 
 
