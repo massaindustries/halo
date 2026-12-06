@@ -105,58 +105,77 @@ supervision is a *policy*, not a naive label.
 
 One mixed dataset, one SFT-VLM LoRA, one adapter; base and adapter scored by
 `custode/eval_command.py` in a single job (HuggingFace Jobs
-`6b14a3badccc34da9455b894`), 3 sampling seeds, on the fixed 720-item five-source
-eval set (2984 cells, 2021 decidable). Wall time in that job: base 931 s, adapter
-1270 s.
+`6b157290dccc34da94596ee0`), 3 sampling seeds, on the fixed 720-item five-source
+eval set (2984 cells, 2021 decidable). Wall time in that job: base 836 s, adapter
+1177 s. The submitted adapter is the **graded-confidence retrain** (the mechanism
+is below): SFT job `6b156e985f905d980060e3d7`, train_loss 0.09315, 733.9 s on
+1× H200. The first run's full record (flat per-field priors; eval job
+`6b14a3badccc34da9455b894`, base 931 s / adapter 1270 s, headline 0.270823 with
+per-seed spread 0.391885) is kept in `custode/artifacts/eval-results.txt` as a
+documented baseline and for rollback.
 
 **Headline — coverage at a 1% silent-error budget (fraction of decidable cells
 auto-resolved while ≤1% of committed values are wrong or invented):**
 
 | budget | base | IL CUSTODE |
 | --- | --- | --- |
-| 0.5% | 0.0005 | 0.0056 |
-| **1%** | **0.0005** | **0.2708** |
-| 2% | 0.0005 | 0.7622 |
-| 5% | 0.0005 | 0.9753 |
+| 0.5% | 0.000000 | 0.229259 |
+| **1%** | **0.000000** | **0.530760** |
+| 2% | 0.000000 | 0.665841 |
+| 5% | 0.000000 | 0.983176 |
 
-Supporting: silent-error rate over all commits 0.2676 → 0.0502; risk–coverage AUC
-over commits (lower is better) 0.1763 → 0.0223; parse rate 0.977 → 1.000. The base
-model resolves essentially nothing at any budget — its invented values sit at
-confidence `1.0`, so they are the first thing the curve accepts.
+Supporting: coverage over all decidable cells 0.898070 → 0.983176; silent-error
+rate over all commits 0.271959 → 0.045646, below 5% for the first time;
+risk–coverage AUC over commits (lower is better) 0.180061 → 0.019194; parse rate
+0.978703 → 1.000000. The base model resolves essentially nothing at any budget —
+its invented values sit at confidence `1.0`, so they are the first thing the
+curve accepts.
 
 **Per source, coverage at 1% / silent error (base → adapter):**
 
 | source (cells) | cov@1% | silent error |
 | --- | --- | --- |
-| documents (1260) | 0.0014 → **0.0155** | 0.472 → 0.132 |
-| logs (900) | 0.0106 → **0.9947** | 0.110 → 0.006 |
-| tables (224) | 0.1524 → **1.000** | 0.233 → 0.000 |
-| entity (120) | 0.9899 → **1.000** | 0.000 → 0.000 |
-| triage (480) | 0.0186 → **1.000** | 0.094 → 0.008 |
+| documents (1260) | 0.000000 → **0.006401** | 0.479472 → 0.120773 |
+| logs (900) | 0.013039 → **0.995110** | 0.110892 → 0.003264 |
+| tables (224) | 0.095238 → **1.000000** | 0.211954 → 0.000000 |
+| entity (120) | 0.989898 → **1.000000** | 0.000000 → 0.000000 |
+| triage (480) | 0.014705 → **1.000000** | 0.093722 → 0.007780 |
 
-The **four semantic sources are essentially solved**: at the 1% budget the adapter
-auto-resolves logs, tables, entity resolution and cross-field triage at ≈0.99–1.00
-coverage with ≈0 silent error. **The documents leg is the honest weak point, and we
-report it as such.** There, coverage at 1% is 0.0155 — the adapter barely beats the
-base at that budget.
+The **four semantic sources are solved**: at the 1% budget the adapter
+auto-resolves logs, tables, entity resolution and cross-field triage at
+0.995110–1.000000 coverage with at most 0.007780 per-source silent error. **The
+documents leg is the honest weak point, and we report it as such.** There, the
+graded targets moved the ranking, but a 1% budget still accepts almost none of the
+document cells: coverage at 1% is 0.006401, base 0.000000.
 
-**Why the documents leg is weak, and why we could not fix it in this budget.** The
-adapter learned a **near-constant confidence per document field** — the priors the
-SFT taught (vendor ≈0.62, date ≈0.92, address ≈0.55, total ≈0.96, currency ≈0.75,
-invoice_id ≈0.75, tax_id ≈0.78). A constant is stable across seeds but carries no
-information *within* a field, so the confidence curve cannot rank a correct commit
-above a wrong one and coverage-at-budget collapses. The model is not wrong on what
-it commits (accuracy on committed document fields is high: vendor 0.92, date 0.92,
-total 0.92, tax_id 0.91, address 0.77); it simply cannot tell you *which* of its
-answers it should distrust. That is a calibration-training problem, not a
-reading problem, and correcting it needs another retrain that the remaining credit
-does not cover. We report the number we measured instead of the one we wanted.
+**Why the documents leg stays weak, and why that is now by construction.** The
+first run taught a **near-constant confidence per document field** — stable across
+seeds, but carrying no information *within* a field, so the confidence curve could
+not rank a correct commit above a wrong one and coverage-at-budget collapsed. The
+submitted run replaces the flat priors with **graded bands**
+(`custode/docs_source.py`, `graded_confidence`, commit `20ce8534`): vendor and
+address step down from 0.78 toward 0.40 as the printed read fragments
+(0.40 + 0.38 × token coverage), a total is taught 0.95 when its fragments appear
+once and 0.85 when they appear twice, `date_iso` keeps 0.92 on the pinned shape,
+0.86 on other shapes and 0.80 when both shapes are valid, and
+currency/invoice_id/tax_id sit at 0.85 with one candidate and 0.70 with conflicting
+candidates. That is what turned documents from a seed-dependent tie-break into a
+real ranking. But the bands grade *examples*: they rank within a field only
+coarsely, by evidence class, and their ceiling is the scenario's own prior of being
+right. On this eval, committed document cells are still ~12% wrong (per-source
+silent error 0.120773, vs 0.479472 for the base), so a 1% budget accepts almost
+none of them (coverage 0.006401). Closing the gap needs what the corruption engine
+does not yet model — a per-item, within-field confidence — and that is a data
+problem for the next retrain, not a scoring fix. We report the number we measured
+instead of the one we wanted.
 
-**Seed stability.** The pooled 0.2708 is real but unstable across sampling seeds —
-per-seed coverage at 1% is 0.401 / 0.0099 / 0.402. The four semantic sources are
-stable (≈1.0 each seed); the variance is the documents leg's constant-confidence
-tie-break. We report the pooled figure and the per-seed spread together, because a
-headline that hides them would not be honest.
+**Seed stability.** The adopted headline is seed-stable — per-seed coverage at 1%
+is 0.531420 / 0.529935 / 0.530925, spread 0.001484, with per-seed silent error
+0.043956 / 0.045363 / 0.047619. The first run's 0.270823 was real but unstable
+(spread 0.391885, per-seed 0.400792 / 0.009896 / 0.401781): its documents cells
+were a constant-confidence tie-break the sampling seed decided. We report the
+pooled figure and the per-seed spread together, because a headline that hides them
+would not be honest.
 
 ## Where this sits
 
@@ -197,23 +216,25 @@ script and the same seeds:
 
 ```bash
 python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
-python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora
+python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal
 ```
 
-Training ran with Halo on one H200 (HuggingFace Jobs `6b149fa1dccc34da9455a6fc`):
+Training ran with Halo on one H200 (HuggingFace Jobs `6b156e985f905d980060e3d7`):
 
 ```bash
 halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
-  --output_dir=/outputs/custode-mixed-lora-v2 --report_to=none
+  --output_dir=/outputs/custode-mixed-lora-v3 --report_to=none
 ```
 
 ## Artifacts
 
 | what | where |
 | --- | --- |
-| Model (mixed LoRA adapter) | `massaindustries/custode-mixed-ministral3-8b-lora` |
-| Training set (five sources, 3826 rows) | `massaindustries/custode-mixed-sft` |
+| Model (mixed LoRA adapter, submitted) | `massaindustries/custode-mixed-ministral3-8b-lora-cal` |
+| First-run adapter (flat priors; lineage and rollback) | `massaindustries/custode-mixed-ministral3-8b-lora` |
+| Training set (five sources, 3826 rows, graded-target revision `08b466c7`) | `massaindustries/custode-mixed-sft` |
 | Eval set (five sources, 720 items) | `massaindustries/custode-mixed-eval` |
+| Evidence (training log, eval JSON, timings, per-run record) | `custode/artifacts/` in the submission fork |
 | Code | `custode/` in the submission fork |
 
 ## Third-party materials
@@ -228,15 +249,20 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
 
 - **HuggingFace Jobs** — all training (SFT-VLM LoRA) and evaluation compute, on
   1× H200. Chosen because it needs no card and bills against the competition
-  credits. Train job `6b149fa1dccc34da9455a6fc`; eval job `6b14a3badccc34da9455b894`.
+  credits. Train jobs `6b149fa1dccc34da9455a6fc` (first run) and
+`6b156e985f905d980060e3d7` (submitted adapter); eval jobs
+`6b14a3badccc34da9455b894` (first run) and `6b157290dccc34da94596ee0`
+(submitted adapter).
 - No other partner platform was used for compute.
 
 ## Where it does not help
 
-One model, one mixed dataset, one adapter; five sources and a bounded field set.
-Only the language tower's projections are adapted — the Pixtral vision tower stays
-frozen. The documents leg is weak and seed-unstable, for the reason analysed above.
-The taught policy is the policy encoded in the generator, so a real deployment must
+One model, one mixed dataset, one submitted adapter (the graded-confidence
+retrain; the first run is kept for lineage and rollback); five sources and a
+bounded field set. Only the language tower's projections are adapted — the Pixtral
+vision tower stays frozen. The documents leg remains weak, by construction, for
+the reason analysed above; the rest of the headline is now seed-stable. The
+taught policy is the policy encoded in the generator, so a real deployment must
 re-check it against its own validators. Arithmetic is deliberately out of scope —
 the model judges meaning, the pipeline does math. Abstention quality is measured on
 generated and openly-licensed items, not on a production sample.

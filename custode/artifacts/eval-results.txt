@@ -23,3 +23,47 @@ field it cannot rank a correct commit above a wrong one, and the coverage-at-bud
 collapses to ~0.015. The constant is stable across seeds; accuracy on committed document
 fields is high (vendor 0.92, date 0.92, total 0.92, tax_id 0.91, address 0.77). Fixing it
 needs a retrain the remaining budget does not cover. Reported as measured, not rounded.
+
+================================================================================
+ADOPTED v3 (2026-12-06): graded-confidence document SFT targets (E1)
+The section above stays as the v2 baseline record. v3 retrains the same 3,826-row
+corpus with one change: the SFT assistant answer for every legible document cell
+carries a confidence graded by example difficulty
+(custode/docs_source.py, graded_confidence; commit 20ce8534) instead of the flat
+per-field priors v2 taught. The eval gold and the scorer are untouched; the SFT
+dataset is massaindustries/custode-mixed-sft revision 08b466c7, and the job ran on
+the same content-addressed code snapshot as the v2 eval job (bucket
+custode-6cbfbd71: the upload skipped 29 of 43 files as identical).
+Runner: custode/eval-mixed/run.sh, archived as run-eval-mixed-v3.sh.
+SFT job: HuggingFace Jobs 6b156e985f905d980060e3d7 (custode-mixed-lora-v3,
+SFT-VLM LoRA, 1x H200, 3,826 examples, 1 epoch, train_loss 0.09315, 733.9 s).
+Adapter repo: massaindustries/custode-mixed-ministral3-8b-lora-cal (sha
+4795d0755bcc2fab4dd2815359a900437a63ccfb).
+Eval job: HuggingFace Jobs 6b157290dccc34da94596ee0 (base + v3 adapter in one run).
+Wall time from the eval job: TIMES base=836s lora=1177s total=2013s
+
+BASE    {"model": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.27195917120800916, "silent_error_at_0.5": 0.09009900990099011, "silent_error_at_0.7": 0.09917550058892816, "silent_error_at_0.9": 0.131758450261449, "auc_risk_coverage": 0.2028620240321296, "auc_risk_coverage_committed": 0.18006156685758604, "coverage_at_0.005": 0.0, "coverage_at_0.01": 0.0, "coverage_at_0.02": 0.0, "coverage_at_0.05": 0.0, "coverage": 0.8980702622464127, "match_accuracy": 0.0, "parse_rate": 0.9787037037037036, "per_source_coverage_at_0.01": {"documents": 0.0, "logs": 0.013039934800325998, "tables": 0.09523809523809523, "entity": 0.98989898989899, "triage": 0.014705882352941175}, "per_source_silent_error": {"documents": 0.47947219692674237, "logs": 0.11089264420413776, "tables": 0.21195409982174687, "entity": 0.0, "triage": 0.093722713301182}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.10247349823321555, "1": 0.096113074204947, "2": 0.0989399293286219}, "per_seed_silent_error": {"0": 0.27683873915029694, "1": 0.2680890538033395, "2": 0.2709497206703911}, "per_seed_auc": {"0": 0.20775453930795468, "1": 0.20116279572234474, "2": 0.19966873706608942}, "per_seed_coverage_at_0.01": {"0": 0.0, "1": 0.0, "2": 0.0}, "out_dir": "/outputs/preds-mixed3-base"}
+ADAPTER {"model": "massaindustries/custode-mixed-ministral3-8b-lora-cal", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.04564633328342202, "silent_error_at_0.5": 0.0033003300330033004, "silent_error_at_0.7": 0.011542991755005888, "silent_error_at_0.9": 0.019424592266813267, "auc_risk_coverage": 0.01979240144908943, "auc_risk_coverage_committed": 0.01919421691058387, "coverage_at_0.005": 0.2292594425202045, "coverage_at_0.01": 0.5307603496618836, "coverage_at_0.02": 0.6658419924129969, "coverage_at_0.05": 0.9831766452251361, "coverage": 0.9831766452251361, "match_accuracy": 0.0, "parse_rate": 1.0, "per_source_coverage_at_0.01": {"documents": 0.006401463191586648, "logs": 0.9951100244498777, "tables": 1.0, "entity": 1.0, "triage": 1.0}, "per_source_silent_error": {"documents": 0.12077389604917825, "logs": 0.0032649738802089587, "tables": 0.0, "entity": 0.0, "triage": 0.007780221528878886}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.01060070671378092, "1": 0.012720848056537103, "2": 0.011307420494699646}, "per_seed_silent_error": {"0": 0.04395604395604396, "1": 0.045363908275174475, "2": 0.047619047619047616}, "per_seed_auc": {"0": 0.017163935282661136, "1": 0.020425718645816944, "2": 0.021787550418790203}, "per_seed_coverage_at_0.01": {"0": 0.5314200890648194, "1": 0.5299356754082137, "2": 0.5309252845126176}, "out_dir": "/outputs/preds-mixed3-lora"}
+
+HEADLINE coverage at 1% silent error:  baseline=0.000000  value=0.530760
+Per-source coverage at 1% silent error (base -> adapter):
+  documents 0.000000 -> 0.006401   logs 0.013039 -> 0.995110
+  tables    0.095238 -> 1.000000   entity 0.989898 -> 1.000000
+  triage    0.014705 -> 1.000000
+Per-seed (adapter): coverage at 1%: 0.531420 / 0.529935 / 0.530925
+                    silent error   0.043956 / 0.045363 / 0.047619
+Silent error over all commits 0.271959 -> 0.045646 -- first run below 0.05.
+Per-source silent error (base -> adapter): documents 0.479472 -> 0.120773,
+logs 0.110892 -> 0.003264, tables 0.211954 -> 0.000000, entity 0.000000 -> 0.000000, triage 0.093722 -> 0.007780.
+What v3 buys over the v2 baseline above: the headline nearly doubles
+(0.270823 -> 0.530760) and stabilises (per-seed spread 0.001484 vs 0.391885);
+silent error drops below 5% (0.050151 -> 0.045646); logs/tables/entity/triage stay
+solved (coverage 0.995110-1.000000, per-source silent error at most 0.007780).
+What it does not buy: the documents leg. The graded bands move confidence with
+the evidence class, but their ceiling is the scenario's own prior of being
+right; committed documents cells are still ~12% wrong (per-source silent error
+0.120773 vs 0.479472), so a 1% budget accepts almost none of them (coverage 0.006401) --
+by construction, not bad luck. v2's 0.015546 there was a seed-dependent
+tie-break, not a better result. Reported as measured; the figures above are
+floor-truncated at 6 decimals, full precision in the JSON lines and in
+eval-mixed3-base.txt / eval-mixed3-lora.txt / sft-v3-run.log.
