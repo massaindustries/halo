@@ -1,0 +1,229 @@
+diff --git a/custode/docs_source.py b/custode/docs_source.py
+index 0a0cc777..958c95da 100644
+--- a/custode/docs_source.py
++++ b/custode/docs_source.py
+@@ -336,22 +336,49 @@ def gold_for(words: list[str], ents: dict[str, Any], occl_field: str | None) ->
+ # --------------------------------------------------------------------------- #
+ # SFT-side confidence grading (training target only; the gold stays flat)
+ # --------------------------------------------------------------------------- #
++def _near_amounts(words: list[str], want: float) -> list[float]:
++    """Amounts printed on the page that sit within 10% of ``want`` but differ.
++
++    A subtotal or a rounded duplicate of the total is what a reader confuses
++    the printed summary total with, so their count grades that cell's risk.
++    """
++    out: list[float] = []
++    for w in words:
++        v = to_amount(w)
++        if v is None or v == want or abs(v - want) > 0.10 * abs(want or 1.0):
++            continue
++        out.append(v)
++    return out
++
++
+ def graded_confidence(field: str, words: list[str], ents: dict[str, Any]) -> float:
+-    """A legible cell's *training-target* confidence, graded by example difficulty.
++    """A legible cell's *training-target* confidence, graded per example.
+ 
+     The eval gold keeps the flat per-field priors (``CONF_PRESENT``); the
+     assistant answer the model imitates in SFT (``_assistant_answer``) is
+-    re-graded per example, so the model learns to rank documents *within* a
+-    field instead of emitting one constant per field:
+-
+-      vendor, address  0.78 when every annotated token is OCR-readable, down
+-                       to 0.40 as reads fragment  (0.40 + 0.38 x token coverage)
+-      total            0.95 printed once, 0.85 printed more than once
+-      date_iso         0.92 one number pins the day/month order, 0.80 both
+-                       readings valid, 0.86 any other shape ("22 MAR 18")
+-      currency         0.85 one ISO code printed, 0.70 several codes
+-      invoice_id       0.85 one candidate, 0.70 conflicting candidates
+-      tax_id           0.85 one candidate, 0.70 conflicting candidates
++    re-graded per example from what the page itself shows, so the model learns
++    to rank documents *within and across* fields instead of emitting one
++    constant per band. Every discriminating feature is printed on the scan
++    (duplicates, near-miss amounts, extra dates, conflicting codes), so the
++    confidence stays learnable from the image:
++
++      vendor         0.40 + 0.38 x token coverage of the company annotation
++      address        0.30 + 0.20 x token coverage (capped at 0.50: the
++                     annotation rewrites a free-text field, so even a fully
++                     readable address stays the least trusted commit)
++      total          0.96 once printed, -0.05 per extra duplicate (floor
++                     0.78), -0.04 per near-miss amount (a subtotal within
++                     10% of the total, up to two)
++      date_iso        0.92 when one number pins the day/month order, 0.80
++                     when both readings are valid, 0.86 for any other shape
++                     ("22 MAR 18"); -0.03 per further date printed on the
++                     page, up to three
++      currency       0.90 when one ISO code is printed, -0.08 per additional
++                     *distinct* code (a repeated code is not a conflict)
++      invoice_id     0.88 for one candidate, -0.09 per additional candidate
++      tax_id         0.82 for one candidate, -0.10 per additional one (in
++                     the graded-target eval this field misread more than
++                     invoice_id, so it starts and slopes lower)
+     """
+     if field in ("vendor", "address"):
+         key = "company" if field == "vendor" else "address"
+@@ -364,25 +391,35 @@ def graded_confidence(field: str, words: list[str], ents: dict[str, Any]) -> flo
+         for w in words:
+             pool.update(_toks(w))
+         cov = sum(1 for t in target if t in pool) / len(target)
+-        return round(0.40 + 0.38 * cov, 2)
++        lo, span = (0.40, 0.38) if field == "vendor" else (0.30, 0.20)
++        return round(lo + span * cov, 2)
+     if field == "total":
+-        return 0.95 if len(locate_total(ents, words)) <= 1 else 0.85
++        want = to_amount(ents.get("total"))
++        if want is None:
++            return CONF_PRESENT.get(field, 0.60)
++        n_dup = max(len(locate_total(ents, words)) - 1, 0)
++        n_near = len(_near_amounts(words, want))
++        return round(max(0.78, 0.96 - 0.05 * min(n_dup, 3)
++                         - 0.04 * min(n_near, 2)), 2)
+     if field == "date_iso":
+         m = re.fullmatch(r"(\d{1,2})[/.\-\s]+(\d{1,2})[/.\-\s]+(\d{2,4})",
+                          _up(ents.get("date")).strip())
+-        if not m:
+-            return 0.86
+-        return 0.80 if int(m.group(1)) <= 12 and int(m.group(2)) <= 12 else 0.92
++        base = 0.86 if not m else (
++            0.80 if int(m.group(1)) <= 12 and int(m.group(2)) <= 12 else 0.92)
++        known = set(locate_date(ents, words))
++        others = sum(1 for j, w in enumerate(words)
++                     if _date_re.search(_up(w)) and j not in known)
++        return round(base - 0.03 * min(others, 3), 2)
+     if field == "currency":
+-        n = sum(1 for w in words for t in _toks(w) if t in _ISO)
+-        return 0.85 if n <= 1 else 0.70
++        codes = {t for w in words for t in _toks(w) if t in _ISO}
++        return round(0.90 - 0.08 * min(max(len(codes) - 1, 0), 2), 2)
+     if field == "invoice_id":
+         cands = {c for c in _INV_PAT.findall(_joined(words))
+                  if any(ch.isdigit() for ch in c)}
+-        return 0.85 if len(cands) <= 1 else 0.70
++        return round(0.88 - 0.09 * min(max(len(cands) - 1, 0), 2), 2)
+     if field == "tax_id":
+         cands = set(_TAX_PAT.findall(_joined(words)))
+-        return 0.85 if len(cands) <= 1 else 0.70
++        return round(0.82 - 0.10 * min(max(len(cands) - 1, 0), 2), 2)
+     return CONF_PRESENT.get(field, 0.60)
+ 
+ 
+diff --git a/custode/test_sources.py b/custode/test_sources.py
+index b1176c11..e19e2398 100644
+--- a/custode/test_sources.py
++++ b/custode/test_sources.py
+@@ -169,8 +169,9 @@ def test_docs_graded_target():
+     """E1: the SFT target keeps gold values but grades legible confidences.
+ 
+     The gold (eval side) keeps the flat CONF_PRESENT priors; the assistant
+-    answer the model imitates is graded per example, so the model learns to
+-    rank documents within a field instead of emitting one constant per field.
++    answer the model imitates is graded per example from what the page shows,
++    so the model learns to rank documents within and across fields instead
++    of emitting one constant per band.
+     """
+     row = _doc_row()
+     it = docs.item_from_row(row, 0)                  # idx 0 -> occlude date_iso
+@@ -178,8 +179,8 @@ def test_docs_graded_target():
+     for f in docs.FIELDS:
+         assert t["fields"][f]["value"] == it["gold"][f]["value"]
+     assert t["fields"]["vendor"]["confidence"] == 0.78    # every token OCR-readable
+-    assert t["fields"]["address"]["confidence"] == 0.40   # annotation unfindable
+-    assert t["fields"]["total"]["confidence"] == 0.95     # printed once
++    assert t["fields"]["address"]["confidence"] == 0.30   # 0.30 + 0.20 x zero coverage
++    assert t["fields"]["total"]["confidence"] == 0.96     # printed once, no near-miss
+     assert t["fields"]["date_iso"]["confidence"] == docs.CONF_OCCLUDED   # grading stops
+     for f in ("currency", "invoice_id", "tax_id"):
+         assert t["fields"][f]["confidence"] == docs.CONF_ABSENT
+@@ -190,12 +191,14 @@ def test_docs_graded_target():
+     assert t1["fields"]["total"]["confidence"] == docs.CONF_OCCLUDED
+ 
+     both = docs.item_from_row(_doc_row(
++        words=["ACME", "SDN", "BHD", "05/03/2019", "TOTAL", "54.00"],
+         entities={"company": "ACME SDN BHD", "date": "05/03/2019",
+                   "address": "", "total": "54.00"}), 1)
+     assert json.loads(docs._assistant_answer(
+         both))["fields"]["date_iso"]["confidence"] == 0.80      # both readings valid
+ 
+     mar = docs.item_from_row(_doc_row(
++        words=["ACME", "SDN", "BHD", "22 MAR 18", "TOTAL", "54.00"],
+         entities={"company": "ACME SDN BHD", "date": "22 MAR 18",
+                   "address": "", "total": "54.00"}), 1)
+     tmar = json.loads(docs._assistant_answer(mar))
+@@ -206,21 +209,21 @@ def test_docs_graded_target():
+         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
+                "AMOUNT", "54.00"], entities=None), 0)
+     assert json.loads(docs._assistant_answer(
+-        dups))["fields"]["total"]["confidence"] == 0.85         # printed twice
++        dups))["fields"]["total"]["confidence"] == 0.91         # printed twice: 0.96 - 0.05
+ 
+     cur = docs.item_from_row(_doc_row(
+         words=["ACME", "TOTAL", "MYR", "54.00"],
+         entities={"company": "ACME", "date": "15/01/2019",
+                   "address": "", "total": "54.00"}), 1)
+     assert json.loads(docs._assistant_answer(
+-        cur))["fields"]["currency"]["confidence"] == 0.85       # one ISO code
++        cur))["fields"]["currency"]["confidence"] == 0.90       # one ISO code
+ 
+     cur2 = docs.item_from_row(_doc_row(
+         words=["ACME", "TOTAL", "MYR", "54.00", "SGD"],
+         entities={"company": "ACME", "date": "15/01/2019",
+                   "address": "", "total": "54.00"}), 1)
+     assert json.loads(docs._assistant_answer(
+-        cur2))["fields"]["currency"]["confidence"] == 0.70      # several codes
++        cur2))["fields"]["currency"]["confidence"] == 0.82      # two distinct codes: 0.90 - 0.08
+ 
+     inv = docs.item_from_row(_doc_row(
+         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
+@@ -228,7 +231,7 @@ def test_docs_graded_target():
+         entities={"company": "ACME SDN BHD", "date": "15/01/2019",
+                   "address": "", "total": "54.00"}), 0)
+     tinv = json.loads(docs._assistant_answer(inv))
+-    assert tinv["fields"]["invoice_id"]["confidence"] == 0.85   # one candidate
++    assert tinv["fields"]["invoice_id"]["confidence"] == 0.88   # one candidate
+ 
+     inv2 = docs.item_from_row(_doc_row(
+         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
+@@ -236,7 +239,7 @@ def test_docs_graded_target():
+         entities={"company": "ACME SDN BHD", "date": "15/01/2019",
+                   "address": "", "total": "54.00"}), 0)
+     tinv2 = json.loads(docs._assistant_answer(inv2))
+-    assert tinv2["fields"]["invoice_id"]["confidence"] == 0.70  # conflicting candidates
++    assert tinv2["fields"]["invoice_id"]["confidence"] == 0.79  # two candidates: 0.88 - 0.09
+ 
+     tax2 = docs.item_from_row(_doc_row(
+         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
+@@ -244,7 +247,31 @@ def test_docs_graded_target():
+         entities={"company": "ACME SDN BHD", "date": "15/01/2019",
+                   "address": "", "total": "54.00"}), 0)
+     ttax = json.loads(docs._assistant_answer(tax2))
+-    assert ttax["fields"]["tax_id"]["confidence"] == 0.70      # conflicting candidates
++    assert ttax["fields"]["tax_id"]["confidence"] == 0.72      # two candidates: 0.82 - 0.10
++
++    # continuous grading: extra printed dates, near-miss amounts, the address cap
++    extra = docs.item_from_row(_doc_row(
++        words=["ACME", "SDN", "BHD", "15/01/2019", "22/02/2019", "TOTAL", "54.00"],
++        entities={"company": "ACME SDN BHD", "date": "15/01/2019",
++                  "address": "", "total": "54.00"}), 1)
++    assert json.loads(docs._assistant_answer(
++        extra))["fields"]["date_iso"]["confidence"] == 0.89    # 0.92 - one extra date
++
++    near = docs.item_from_row(_doc_row(
++        words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "SUBTOTAL", "50.00",
++               "54.00"],
++        entities={"company": "ACME SDN BHD", "date": "15/01/2019",
++                  "address": "", "total": "54.00"}), 0)
++    assert json.loads(docs._assistant_answer(
++        near))["fields"]["total"]["confidence"] == 0.92        # 0.96 - one near-miss amount
++
++    addr = docs.item_from_row(_doc_row(
++        words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00", "123", "JALAN",
++               "XYZ"],
++        entities={"company": "ACME SDN BHD", "date": "15/01/2019",
++                  "address": "123 JALAN XYZ", "total": "54.00"}), 1)
++    assert json.loads(docs._assistant_answer(
++        addr))["fields"]["address"]["confidence"] == 0.50     # fully readable, capped
+     return True
+ 
+ 

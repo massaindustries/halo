@@ -177,6 +177,19 @@ were a constant-confidence tie-break the sampling seed decided. We report the
 pooled figure and the per-seed spread together, because a headline that hides them
 would not be honest.
 
+**The per-item confidence we suspected was needed -- measured, and it lost.** The
+paragraph above names per-item grading as the likely next step, so we ran that
+retrain (v4): confidence graded from each image's own evidence -- continuous,
+not banded -- same corpus, same frozen eval, same job shape, 3 seeds. It is a
+real improvement off-metric: coverage at 0.5% silent error 0.229259 -> 0.383638
+and risk-coverage AUC 0.019792 -> 0.017166. But at the metric's 1% operating
+point the extra abstention sheds more accepted document cells than the better
+ranking wins back (documents coverage at 1% 0.006401 -> 0.004572), and the
+headline fell 0.530760 -> 0.509978. The submission keeps the bands and only what
+the metric confirms; the rejected run's full record is in
+`custode/artifacts/eval-results.txt` ("REJECTED v4"), its code in
+`custode/artifacts/v4-continuous-targets.patch`.
+
 ## Where this sits
 
 **The task is a documented one.** Bodensohn et al., *Unveiling Challenges for LLMs
