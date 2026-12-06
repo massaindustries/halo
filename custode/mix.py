@@ -34,6 +34,7 @@ CLI
     python custode/mix.py --report                 # tiny sample, shapes + oracle score
     python custode/mix.py --out-sft a.jsonl --out-eval b.jsonl
     python custode/mix.py --push                   # publish (gated externally)
+    python custode/mix.py --push --sft-only        # training dataset only, eval frozen
 """
 
 from __future__ import annotations
@@ -178,7 +179,8 @@ def push(sft_repo: str = "massaindustries/custode-mixed-sft",
          eval_repo: str = "massaindustries/custode-mixed-eval",
          docs_n: int = DOCS_TRAIN, logs_n: int = LOGS_TRAIN,
          tables_n: int = TABLES_TRAIN, entity_n: int = ENTITY_TRAIN,
-         triage_n: int = TRIAGE_TRAIN, private: bool = True) -> None:
+         triage_n: int = TRIAGE_TRAIN, private: bool = True,
+         include_eval: bool = True) -> None:
     from datasets import Dataset, Image as HFImage, Sequence
 
     rows = sft_rows(docs_n, logs_n, tables_n, entity_n, triage_n)
@@ -190,6 +192,10 @@ def push(sft_repo: str = "massaindustries/custode-mixed-sft",
     }).cast_column("images", Sequence(HFImage()))
     ds.push_to_hub(sft_repo, private=private)
     print(f"pushed {sft_repo}: {len(ds)} rows")
+
+    if not include_eval:
+        print(f"eval dataset {eval_repo} left untouched (include_eval=False)")
+        return
 
     ev = eval_items()
     ds2 = Dataset.from_dict({
@@ -216,10 +222,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-eval", default=None)
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--public", action="store_true")
+    ap.add_argument("--sft-only", action="store_true",
+                    help="push only the training dataset; the eval set is frozen")
     args = ap.parse_args(argv)
 
     if args.push:
-        push(private=not args.public)
+        push(private=not args.public, include_eval=not args.sft_only)
         return 0
 
     if args.report:

@@ -334,6 +334,59 @@ def gold_for(words: list[str], ents: dict[str, Any], occl_field: str | None) -> 
 
 
 # --------------------------------------------------------------------------- #
+# SFT-side confidence grading (training target only; the gold stays flat)
+# --------------------------------------------------------------------------- #
+def graded_confidence(field: str, words: list[str], ents: dict[str, Any]) -> float:
+    """A legible cell's *training-target* confidence, graded by example difficulty.
+
+    The eval gold keeps the flat per-field priors (``CONF_PRESENT``); the
+    assistant answer the model imitates in SFT (``_assistant_answer``) is
+    re-graded per example, so the model learns to rank documents *within* a
+    field instead of emitting one constant per field:
+
+      vendor, address  0.78 when every annotated token is OCR-readable, down
+                       to 0.40 as reads fragment  (0.40 + 0.38 x token coverage)
+      total            0.95 printed once, 0.85 printed more than once
+      date_iso         0.92 one number pins the day/month order, 0.80 both
+                       readings valid, 0.86 any other shape ("22 MAR 18")
+      currency         0.85 one ISO code printed, 0.70 several codes
+      invoice_id       0.85 one candidate, 0.70 conflicting candidates
+      tax_id           0.85 one candidate, 0.70 conflicting candidates
+    """
+    if field in ("vendor", "address"):
+        key = "company" if field == "vendor" else "address"
+        keep = (lambda t: len(t) > 1 or t.isdigit()) if field == "vendor" \
+            else (lambda t: len(t) > 2)
+        target = {t for t in _toks(ents.get(key) or "") if keep(t)}
+        if not target:
+            return CONF_PRESENT.get(field, 0.60)
+        pool: set[str] = set()
+        for w in words:
+            pool.update(_toks(w))
+        cov = sum(1 for t in target if t in pool) / len(target)
+        return round(0.40 + 0.38 * cov, 2)
+    if field == "total":
+        return 0.95 if len(locate_total(ents, words)) <= 1 else 0.85
+    if field == "date_iso":
+        m = re.fullmatch(r"(\d{1,2})[/.\-\s]+(\d{1,2})[/.\-\s]+(\d{2,4})",
+                         _up(ents.get("date")).strip())
+        if not m:
+            return 0.86
+        return 0.80 if int(m.group(1)) <= 12 and int(m.group(2)) <= 12 else 0.92
+    if field == "currency":
+        n = sum(1 for w in words for t in _toks(w) if t in _ISO)
+        return 0.85 if n <= 1 else 0.70
+    if field == "invoice_id":
+        cands = {c for c in _INV_PAT.findall(_joined(words))
+                 if any(ch.isdigit() for ch in c)}
+        return 0.85 if len(cands) <= 1 else 0.70
+    if field == "tax_id":
+        cands = set(_TAX_PAT.findall(_joined(words)))
+        return 0.85 if len(cands) <= 1 else 0.70
+    return CONF_PRESENT.get(field, 0.60)
+
+
+# --------------------------------------------------------------------------- #
 # Items
 # --------------------------------------------------------------------------- #
 def build_prompt() -> list[dict[str, str]]:
@@ -370,8 +423,24 @@ def _public(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def _assistant_answer(item: dict[str, Any]) -> str:
-    return json.dumps({"fields": {f: item["gold"][f] for f in FIELDS}},
-                      ensure_ascii=False, sort_keys=True)
+    """The assistant turn imitated in SFT: gold values, graded confidences.
+
+    Training-data-only change: ``gold`` (and so the eval set) keeps the flat
+    priors from ``gold_for``; here every legible cell is re-graded per example
+    with ``graded_confidence``, so a clean print teaches a higher confidence
+    than a fragmented one for the same field.  Occluded and absent cells keep
+    their deterministic confidences.
+    """
+    row = item.get("_row") or {}
+    words = row.get("words") or []
+    ents = row.get("entities") or {}
+    fields: dict[str, Any] = {}
+    for f in FIELDS:
+        cell = dict(item["gold"][f])
+        if words and ents and cell["value"] is not None:
+            cell["confidence"] = graded_confidence(f, words, ents)
+        fields[f] = cell
+    return json.dumps({"fields": fields}, ensure_ascii=False, sort_keys=True)
 
 
 # --------------------------------------------------------------------------- #
