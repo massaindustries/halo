@@ -1,6 +1,6 @@
 IL CUSTODE -- measured results (White Circle Halo Competition, ft-mistral)
 Scored by custode/eval_command.py, 3 sampling seeds 0/1/2, temperature 0.7,
-batch 8, max 768 new tokens, fixed 720-item FIVE-SOURCE eval set
+batch 16, max 384 new tokens, fixed 720-item FIVE-SOURCE eval set
 (massaindustries/custode-mixed-eval: 180 documents + 150 logs + 150 tables
 + 120 entity + 120 triage = 720 items / 2984 cells), 1x H200.
 Eval job: HuggingFace Jobs 6b14a3badccc34da9455b894 (base + mixed adapter in one run).
