@@ -186,3 +186,39 @@ coverage while their own silent rate rises honestly (more document cells are
 auto-resolved). The v4 item-level evidence attempt stays rejected above.
 Reported as measured; figures floor-truncated at 6 decimals, full precision in
 the JSON lines and in eval-mixed5-base.txt / eval-mixed5-lora.txt / sft-v5-run.log.
+
+================================================================================
+HELD-OUT SECONDARY CHECK (2026-12-09): disjoint items, same protocol
+A second evaluation, built to be outside both the training corpus and the
+official eval, scored with the same command, scorer and 3 seeds:
+massaindustries/archivist-heldout-eval, 588 items / 2416 cells (1634 decidable):
+148 documents (SROIE test rows 180-329; the official eval uses 0-179 and the SFT
+corpus the disjoint train split), 120 logs, 120 tables (eval-split rows 150-269;
+the official eval uses 0-149), 100 entity and 100 triage (generator seed 2027;
+the official eval uses 999, the SFT corpus 7). Decontamination
+(custode/heldout.py --check, report heldout-check.txt): no document-key,
+item-id or transaction-id overlap with the training split or the official eval;
+two held-out documents were near-duplicates of training rows (word-set
+Jaccard >= 0.85 AND identical gold answers: the same receipt in both official
+SROIE splits) and are excluded; the remaining overlap is merchant boilerplate
+with different printed values, and the official eval shows the same boilerplate
+overlap against the train split (max Jaccard 0.897, mean 0.388).
+Eval job: HuggingFace Jobs 6b188b46126924c4c851b88e (base + adapter, 3 seeds,
+1x H200; run-eval-heldout.sh). Wall time: TIMES base=784s lora=1069s total=1853s
+
+BASE    {"model": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "items": 588, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.29129568727507305, "silent_error_at_0.5": 0.09506323949408406, "silent_error_at_0.7": 0.10518648018648019, "silent_error_at_0.9": 0.14622676206771518, "auc_risk_coverage": 0.1997612392969882, "auc_risk_coverage_committed": 0.17436564937688112, "coverage_at_0.005": 0.0008159934720522235, "coverage_at_0.01": 0.0008159934720522235, "coverage_at_0.02": 0.0008159934720522235, "coverage_at_0.05": 0.0008159934720522235, "coverage": 0.8937168502651979, "match_accuracy": 0.0, "parse_rate": 0.9801587301587302, "per_source_coverage_at_0.01": {"documents": 0.0022259321090706734, "logs": 0.008230452674897118, "tables": 0.3684210526315789, "entity": 0.8577235772357724, "triage": 0.015151515151515152}, "per_source_silent_error": {"documents": 0.5060438578407104, "logs": 0.11202679240540503, "tables": 0.19688109161793368, "entity": 0.004115226337448559, "triage": 0.10702304514459211}, "source_cells": {"documents": 1036, "logs": 720, "tables": 160, "entity": 100, "triage": 400}, "per_seed_silent_error_at_0.7": {"0": 0.10139860139860139, "1": 0.09877622377622378, "2": 0.11538461538461539}, "per_seed_silent_error": {"0": 0.2872769142199194, "1": 0.28385269121813034, "2": 0.3027574563871694}, "per_seed_auc": {"0": 0.19686792519480636, "1": 0.19571721881820128, "2": 0.20669857387795695}, "per_seed_coverage_at_0.01": {"0": 0.0, "1": 0.0018359853121175031, "2": 0.0006119951040391676}, "out_dir": "/outputs/preds-heldout-base"}
+ADAPTER {"model": "massaindustries/custode-mixed-ministral3-8b-lora-cal3", "items": 588, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.0390031789023217, "silent_error_at_0.5": 0.0, "silent_error_at_0.7": 0.00844988344988345, "silent_error_at_0.9": 0.02016768638114661, "auc_risk_coverage": 0.006999435647419954, "auc_risk_coverage_committed": 0.006556239304022247, "coverage_at_0.005": 0.6468788249694003, "coverage_at_0.01": 0.6948184414524684, "coverage_at_0.02": 0.8421052631578947, "coverage_at_0.05": 0.9865361077111383, "coverage": 0.9865361077111383, "match_accuracy": 0.0, "parse_rate": 0.9994331065759637, "per_source_coverage_at_0.01": {"documents": 0.03617139677239844, "logs": 0.9989711934156379, "tables": 1.0, "entity": 1.0, "triage": 1.0}, "per_source_silent_error": {"documents": 0.10744647786767725, "logs": 0.0, "tables": 0.0, "entity": 0.0, "triage": 0.0}, "source_cells": {"documents": 1036, "logs": 720, "tables": 160, "entity": 100, "triage": 400}, "per_seed_silent_error_at_0.7": {"0": 0.009615384615384616, "1": 0.008741258741258742, "2": 0.006993006993006993}, "per_seed_silent_error": {"0": 0.041154791154791155, "1": 0.03945745992601726, "2": 0.03639728562615669}, "per_seed_auc": {"0": 0.007526673883649771, "1": 0.007012879988323606, "2": 0.006458753070286484}, "per_seed_coverage_at_0.01": {"0": 0.6891064871481029, "1": 0.6835985312117503, "2": 0.7117503059975521}, "out_dir": "/outputs/preds-heldout-lora"}
+
+HEADLINE coverage at 1% silent error (held-out):  baseline=0.000815  value=0.694818
+  per-seed value: 0.689106 / 0.683598 / 0.711750 -> conservative lower bound 0.683598
+  cov@0.5% 0.646878 | cov@2% 0.842105 | cov@5% 0.986536 | silent (all) 0.039003
+  committed AUC 0.006556 | parse 0.999433
+  per source cov@1%: documents 0.036171, logs 0.998971, tables 1.000000,
+  entity 1.000000, triage 1.000000; documents silent 0.107446; the other four 0.000000
+The held-out check confirms the official numbers: the adapter scores 0.694818
+(official 0.669470) on items it never saw, with a per-seed lower bound of
+0.683598, and the base stays at ~zero (0.000815). This set is not part of
+`result` in the manifest (the official protocol there remains base<->adapter on
+the frozen custode-mixed-eval); it is reported as independent evidence.
+Reported as measured; floor-truncated at 6 decimals, full precision in the JSON
+lines and in eval-heldout-base.txt / eval-heldout-lora.txt.

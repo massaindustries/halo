@@ -186,6 +186,22 @@ fell 0.530760 → 0.509978. It was rejected; the rejected run's full record is i
 `custode/artifacts/v4-continuous-targets.patch`. The calibration fix above is
 what the submission adopted.
 
+**Held-out check: a second, disjoint evaluation.** To test that the numbers are
+not an artefact of the eval set, we built an independent 588-item set — SROIE
+`test` rows 180–329 (the official eval uses 0–179; the SFT corpus the disjoint
+`train` split), tables rows 150–269 of the eval split, and fresh generator seeds
+(2027) for logs/entity/triage — and scored it with the same command, scorer and
+3 seeds (`massaindustries/archivist-heldout-eval`, published). Decontamination
+(`custode/heldout.py --check`): no document-key, item-id or transaction-id
+overlap with training or the official eval; two held-out receipts were
+near-duplicates of training rows (Jaccard ≥ 0.85 and identical gold) and are
+excluded; the rest shares only merchant boilerplate, exactly as the official
+eval does. On that held-out set Archivist scores **0.694818** at the 1% budget
+(per-seed 0.689106 / 0.683598 / 0.711750 — the conservative lower bound is
+0.683598) against 0.000815 for the base; documents coverage rises to 0.036171
+with silent error 0.107446, and logs/tables/entity/triage stay at 1.000000. The
+model passes an evaluation it was never trained or tuned on.
+
 ## Where this sits
 
 **The task is a documented one.** Bodensohn et al., *Unveiling Challenges for LLMs

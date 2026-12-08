@@ -94,7 +94,9 @@ the language tower's projections are adapted, the Pixtral vision tower stays fro
 The taught policy is the policy in the generator, not a learned judgment about
 which real ERP should win, so a deployment would have to check it against its own
 validators. Abstention quality is measured on generated and openly-licensed items,
-not on a production sample.
+not on a production sample. On a disjoint held-out set (588 items, published as
+`massaindustries/archivist-heldout-eval`) the same command gives 0.694818
+(conservative per-seed minimum 0.683598) against 0.000815 for the base.
 
 ## Acknowledgment
 
