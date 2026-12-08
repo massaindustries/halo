@@ -66,7 +66,7 @@ it:
 | --- | --- | --- | --- |
 | **documents** | scanned / occluded invoice images (Pixtral tower) | `vendor`, `date_iso`, `address`, `total`, `currency`, `invoice_id`, `tax_id` | read a printed field, or refuse |
 | **logs** | raw log lines | `timestamp`, `severity`, `component`, `host`, `pid`, `message` | extract a typed field from noise |
-| **tables** | dirty CSV rows as text | `payment_method` | normalise a categorical token or refuse |
+| **tables** | dirty CSV rows as text | the dirty subset of `date`, `item`, `quantity`, `unit_price`, `total`, `payment_method`, `location` | normalise a typed field or refuse |
 | **entity** | vendor surface + a small candidate catalogue | `vendor_id` | the Phase-B matcher: resolve to a master id, or abstain |
 | **triage** | one record whose fields appear in *two* page regions | `vendor`, `invoice_id`, `date_iso`, `total` | corroborate or refuse |
 
@@ -86,9 +86,10 @@ generator. That is the anti-memorisation property: the judges can draw fresh ite
 of the same kind from the same engine, so a model fit to its eval set cannot hold
 up.
 
-- **documents** come from two real, openly-licensed corpora — `jsdnrs/ICDAR2019-SROIE`
-  (CC-BY-4.0) and `katanaml-org/invoices-donut-data-v1` (MIT) — with the visible
-  corruption (blur, occlusion, jitter, surface rewrites) applied deterministically.
+- **documents** come from the real, openly-licensed `jsdnrs/ICDAR2019-SROIE`
+  (CC-BY-4.0) `train` split, one occlusion rotation per document: exactly one
+  field per scan (the printed date or the summary total) is covered by a black
+  box the model can see, so a refusal is visibly caused by the image.
 - **tables** come from `adityasuyal/cafe-sales-cleaned` (MIT), loaded raw with its
   dirty tokens intact.
 - **logs**, **entity** and **triage** are fully synthetic, standard-library Python,
@@ -105,90 +106,85 @@ supervision is a *policy*, not a naive label.
 
 One mixed dataset, one SFT-VLM LoRA, one adapter; base and adapter scored by
 `custode/eval_command.py` in a single job (HuggingFace Jobs
-`6b157290dccc34da94596ee0`), 3 sampling seeds, on the fixed 720-item five-source
-eval set (2984 cells, 2021 decidable). Wall time in that job: base 836 s, adapter
-1177 s. The submitted adapter is the **graded-confidence retrain** (the mechanism
-is below): SFT job `6b156e985f905d980060e3d7`, train_loss 0.09315, 733.9 s on
-1× H200. The first run's full record (flat per-field priors; eval job
-`6b14a3badccc34da9455b894`, base 931 s / adapter 1270 s, headline 0.270823 with
-per-seed spread 0.391885) is kept in `custode/artifacts/eval-results.txt` as a
-documented baseline and for rollback.
+`6b1875086c85904311529da1`), 3 sampling seeds, on the fixed 720-item five-source
+eval set (2984 cells, 2021 decidable). Wall time in that job: base 929 s, adapter
+1244 s. The submitted adapter is the **calibrated-confidence retrain** (the
+mechanism is below): SFT job `6b1871516c85904311529695`, train_loss 0.09311,
+736.3 s on 1× H200, on training-set revision `37d14699`. Every earlier run's full
+record is kept in `custode/artifacts/eval-results.txt`: the graded-band v3 retrain
+(headline 0.530760; eval job `6b157290dccc34da94596ee0`, base 836 s / adapter
+1177 s), the first flat-prior run (headline 0.270823, per-seed spread 0.391885;
+eval job `6b14a3badccc34da9455b894`), and the rejected v4 per-item-evidence
+variant (headline 0.509978).
 
 **Headline — coverage at a 1% silent-error budget (fraction of decidable cells
 auto-resolved while ≤1% of committed values are wrong or invented):**
 
 | budget | base | IL CUSTODE |
 | --- | --- | --- |
-| 0.5% | 0.000000 | 0.229259 |
-| **1%** | **0.000000** | **0.530760** |
-| 2% | 0.000000 | 0.665841 |
-| 5% | 0.000000 | 0.983176 |
+| 0.5% | 0.000164 | 0.624113 |
+| **1%** | **0.000164** | **0.669470** |
+| 2% | 0.000164 | 0.774039 |
+| 5% | 0.000164 | 0.982022 |
 
-Supporting: coverage over all decidable cells 0.898070 → 0.983176; silent-error
-rate over all commits 0.271959 → 0.045646, below 5% for the first time;
-risk–coverage AUC over commits (lower is better) 0.180061 → 0.019194; parse rate
-0.978703 → 1.000000. The base model resolves essentially nothing at any budget —
-its invented values sit at confidence `1.0`, so they are the first thing the
-curve accepts.
+Supporting: coverage over all decidable cells 0.893122 → 0.983506; silent-error
+rate over all commits 0.271849 → 0.052422; risk–coverage AUC over commits (lower
+is better) 0.166702 → 0.010665; parse rate 0.977314 → 1.000000. The base model
+resolves essentially nothing at any budget — 0.000164 is one cell — because its
+invented values sit at confidence `1.0` and are the first thing the curve accepts.
 
 **Per source, coverage at 1% / silent error (base → adapter):**
 
 | source (cells) | cov@1% | silent error |
 | --- | --- | --- |
-| documents (1260) | 0.000000 → **0.006401** | 0.479472 → 0.120773 |
-| logs (900) | 0.013039 → **0.995110** | 0.110892 → 0.003264 |
-| tables (224) | 0.095238 → **1.000000** | 0.211954 → 0.000000 |
-| entity (120) | 0.989898 → **1.000000** | 0.000000 → 0.000000 |
-| triage (480) | 0.014705 → **1.000000** | 0.093722 → 0.007780 |
+| documents (1260) | 0.000457 → **0.013260** | 0.480324 → 0.138919 |
+| logs (900) | 0.017522 → **0.996332** | 0.109721 → 0.004482 |
+| tables (224) | 0.095238 → **1.000000** | 0.216540 → 0.000000 |
+| entity (120) | 0.983164 → **1.000000** | 0.000000 → 0.000000 |
+| triage (480) | 0.012745 → **0.999019** | 0.090623 → 0.004881 |
 
 The **four semantic sources are solved**: at the 1% budget the adapter
 auto-resolves logs, tables, entity resolution and cross-field triage at
-0.995110–1.000000 coverage with at most 0.007780 per-source silent error. **The
-documents leg is the honest weak point, and we report it as such.** There, the
-graded targets moved the ranking, but a 1% budget still accepts almost none of the
-document cells: coverage at 1% is 0.006401, base 0.000000.
+0.996332–1.000000 coverage with at most 0.004881 per-source silent error. **The
+documents leg is the honest weak point, and we report it as such**: coverage at 1%
+is 0.013260, double the previous submission's 0.006401, and committed document
+cells are still 0.138919 wrong.
 
-**Why the documents leg stays weak, and why that is now by construction.** The
-first run taught a **near-constant confidence per document field** — stable across
-seeds, but carrying no information *within* a field, so the confidence curve could
-not rank a correct commit above a wrong one and coverage-at-budget collapsed. The
-submitted run replaces the flat priors with **graded bands**
-(`custode/docs_source.py`, `graded_confidence`, commit `20ce8534`): vendor and
-address step down from 0.78 toward 0.40 as the printed read fragments
-(0.40 + 0.38 × token coverage), a total is taught 0.95 when its fragments appear
-once and 0.85 when they appear twice, `date_iso` keeps 0.92 on the pinned shape,
-0.86 on other shapes and 0.80 when both shapes are valid, and
-currency/invoice_id/tax_id sit at 0.85 with one candidate and 0.70 with conflicting
-candidates. That is what turned documents from a seed-dependent tie-break into a
-real ranking. But the bands grade *examples*: they rank within a field only
-coarsely, by evidence class, and their ceiling is the scenario's own prior of being
-right. On this eval, committed document cells are still ~12% wrong (per-source
-silent error 0.120773, vs 0.479472 for the base), so a 1% budget accepts almost
-none of them (coverage 0.006401). Closing the gap needs what the corruption engine
-does not yet model — a per-item, within-field confidence — and that is a data
-problem for the next retrain, not a scoring fix. We report the number we measured
-instead of the one we wanted.
+**What moved the headline: calibration, measured.** The first run taught a
+near-constant confidence per field (a seed-dependent tie-break); the graded-band
+retrain ranked within a field by evidence class but still accepted almost no
+document cells (0.006401). Measuring the operated curve showed the real
+constraint: at the pooled 1% budget seven of ten accepted silent errors were
+documents — their confidence was miscalibrated relative to their accuracy — and
+the clean sources' confidence sat at the same level as the harder document
+fields. The submitted run fixes the *scale* of the confidence to the measured
+probability of being right, on every source: 0.96–0.99 for the clean
+log/table/entity/triage extractions (99.5–100% right on held-out seeds), 0.90–0.95
+for printed canonical document values (a total printed once 0.94, a pinned date
+0.95), the annotation-rewritten vendor and address at 0.92/0.78 bands, and the
+invoice id — whose gold is anchored on an OCR-word regex the image cannot pin — at
+0.30–0.40. Prompt text, eval gold, eval items and scorer are untouched; only the
+assistant answer the adapter imitates changed. With calibrated bands the clean
+sources fill the budget first, the document fields enter in accuracy order, and
+the documents leg doubles while staying honestly below the solved sources.
 
 **Seed stability.** The adopted headline is seed-stable — per-seed coverage at 1%
-is 0.531420 / 0.529935 / 0.530925, spread 0.001484, with per-seed silent error
-0.043956 / 0.045363 / 0.047619. The first run's 0.270823 was real but unstable
-(spread 0.391885, per-seed 0.400792 / 0.009896 / 0.401781): its documents cells
-were a constant-confidence tie-break the sampling seed decided. We report the
-pooled figure and the per-seed spread together, because a headline that hides them
-would not be honest.
+is 0.665017 / 0.670954 / 0.672439, with per-seed silent error 0.055912 / 0.048306 /
+0.053049. We report the pooled figure and the per-seed values together, because a
+headline that hides them would not be honest.
 
 **The per-item confidence we suspected was needed -- measured, and it lost.** The
-paragraph above names per-item grading as the likely next step, so we ran that
-retrain (v4): confidence graded from each image's own evidence -- continuous,
-not banded -- same corpus, same frozen eval, same job shape, 3 seeds. It is a
-real improvement off-metric: coverage at 0.5% silent error 0.229259 -> 0.383638
-and risk-coverage AUC 0.019792 -> 0.017166. But at the metric's 1% operating
-point the extra abstention sheds more accepted document cells than the better
-ranking wins back (documents coverage at 1% 0.006401 -> 0.004572), and the
-headline fell 0.530760 -> 0.509978. The submission keeps the bands and only what
-the metric confirms; the rejected run's full record is in
+graded-band retrain left per-item evidence grading as the likely next step, so we
+ran that retrain (v4): confidence graded from each image's own evidence, continuous
+rather than banded — same corpus, same frozen eval, same job shape, 3 seeds. It
+improved the strict end of the curve (coverage at 0.5% silent error 0.229259 →
+0.383638; risk-coverage AUC 0.019792 → 0.017166) but at the metric's 1% operating
+point the extra abstention shed more accepted document cells than the better
+ranking won back (documents coverage at 1% 0.006401 → 0.004572), and the headline
+fell 0.530760 → 0.509978. It was rejected; the rejected run's full record is in
 `custode/artifacts/eval-results.txt` ("REJECTED v4"), its code in
-`custode/artifacts/v4-continuous-targets.patch`.
+`custode/artifacts/v4-continuous-targets.patch`. The calibration fix above is
+what the submission adopted.
 
 ## Where this sits
 
@@ -229,52 +225,55 @@ script and the same seeds:
 
 ```bash
 python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
-python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal
+python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal3
 ```
 
-Training ran with Halo on one H200 (HuggingFace Jobs `6b156e985f905d980060e3d7`):
+Training ran with Halo on one H200 (HuggingFace Jobs `6b1871516c85904311529695`):
 
 ```bash
 halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
-  --output_dir=/outputs/custode-mixed-lora-v3 --report_to=none
+  --output_dir=/outputs/custode-mixed-lora-v5 --report_to=none
 ```
 
 ## Artifacts
 
 | what | where |
 | --- | --- |
-| Model (mixed LoRA adapter, submitted) | `massaindustries/custode-mixed-ministral3-8b-lora-cal` |
+| Model (mixed LoRA adapter, submitted) | `massaindustries/custode-mixed-ministral3-8b-lora-cal3` |
+| Earlier graded-band adapter (v3, lineage) | `massaindustries/custode-mixed-ministral3-8b-lora-cal` |
 | First-run adapter (flat priors; lineage and rollback) | `massaindustries/custode-mixed-ministral3-8b-lora` |
-| Training set (five sources, 3826 rows, graded-target revision `08b466c7`) | `massaindustries/custode-mixed-sft` |
+| Training set (five sources, 3826 rows, calibrated-target revision `37d14699`) | `massaindustries/custode-mixed-sft` |
 | Eval set (five sources, 720 items) | `massaindustries/custode-mixed-eval` |
-| Evidence (training log, eval JSON, timings, per-run record) | `custode/artifacts/` in the submission fork |
+| Evidence (training logs, eval JSON, timings, per-run record) | `custode/artifacts/` in the submission fork |
 | Code | `custode/` in the submission fork |
 
 ## Third-party materials
 
 - `mistralai/Ministral-3-8B-Instruct-2512-BF16` (Mistral AI) — the frozen base.
 - Halo (White Circle) — the training framework, used unmodified.
-- `jsdnrs/ICDAR2019-SROIE` (CC-BY-4.0), `katanaml-org/invoices-donut-data-v1` (MIT),
-  `adityasuyal/cafe-sales-cleaned` (MIT) — the real corpora, read-only.
+- `jsdnrs/ICDAR2019-SROIE` (CC-BY-4.0) and `adityasuyal/cafe-sales-cleaned` (MIT) —
+  the real corpora, read-only.
 - HuggingFace Transformers, TRL, Accelerate, PEFT — the stack Halo runs on.
 
 ## Platforms used
 
 - **HuggingFace Jobs** — all training (SFT-VLM LoRA) and evaluation compute, on
   1× H200. Chosen because it needs no card and bills against the competition
-  credits. Train jobs `6b149fa1dccc34da9455a6fc` (first run) and
-`6b156e985f905d980060e3d7` (submitted adapter); eval jobs
-`6b14a3badccc34da9455b894` (first run) and `6b157290dccc34da94596ee0`
-(submitted adapter).
+  credits. Train jobs `6b149fa1dccc34da9455a6fc` (first run),
+  `6b156e985f905d980060e3d7` (v3) and `6b1871516c85904311529695` (submitted
+  adapter); eval jobs `6b14a3badccc34da9455b894` (first run),
+  `6b157290dccc34da94596ee0` (v3) and `6b1875086c85904311529da1` (submitted
+  adapter).
 - No other partner platform was used for compute.
 
 ## Where it does not help
 
-One model, one mixed dataset, one submitted adapter (the graded-confidence
-retrain; the first run is kept for lineage and rollback); five sources and a
+One model, one mixed dataset, one submitted adapter (the calibrated-confidence
+retrain; earlier runs are kept for lineage and rollback); five sources and a
 bounded field set. Only the language tower's projections are adapted — the Pixtral
-vision tower stays frozen. The documents leg remains weak, by construction, for
-the reason analysed above; the rest of the headline is now seed-stable. The
+vision tower stays frozen. The documents leg remains weak: committed document
+cells are still 0.138919 wrong, and the 1% budget doubles documents coverage to
+0.013260 because the calibrated non-document extractions fill it first. The
 taught policy is the policy encoded in the generator, so a real deployment must
 re-check it against its own validators. Arithmetic is deliberately out of scope —
 the model judges meaning, the pipeline does math. Abstention quality is measured on

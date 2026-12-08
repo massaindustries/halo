@@ -166,26 +166,26 @@ def test_docs_gold():
 
 
 def test_docs_graded_target():
-    """E1: the SFT target keeps gold values but grades legible confidences.
+    """E1: the SFT target keeps gold values but calibrates legible confidences.
 
     The gold (eval side) keeps the flat CONF_PRESENT priors; the assistant
-    answer the model imitates is graded per example, so the model learns to
-    rank documents within a field instead of emitting one constant per field.
+    answer the model imitates carries a confidence calibrated to the measured
+    probability that the value is right, per field and evidence class.
     """
     row = _doc_row()
     it = docs.item_from_row(row, 0)                  # idx 0 -> occlude date_iso
     t = json.loads(docs._assistant_answer(it))
     for f in docs.FIELDS:
         assert t["fields"][f]["value"] == it["gold"][f]["value"]
-    assert t["fields"]["vendor"]["confidence"] == 0.78    # every token OCR-readable
+    assert t["fields"]["vendor"]["confidence"] == 0.92    # every token OCR-readable
     assert t["fields"]["address"]["confidence"] == 0.40   # annotation unfindable
-    assert t["fields"]["total"]["confidence"] == 0.95     # printed once
+    assert t["fields"]["total"]["confidence"] == 0.94     # printed once
     assert t["fields"]["date_iso"]["confidence"] == docs.CONF_OCCLUDED   # grading stops
     for f in ("currency", "invoice_id", "tax_id"):
         assert t["fields"][f]["confidence"] == docs.CONF_ABSENT
 
     t1 = json.loads(docs._assistant_answer(docs.item_from_row(row, 1)))
-    assert t1["fields"]["date_iso"]["confidence"] == 0.92      # day > 12 pins order
+    assert t1["fields"]["date_iso"]["confidence"] == 0.95      # day > 12 pins order
     assert t1["fields"]["date_iso"]["value"] == "2019-01-15"
     assert t1["fields"]["total"]["confidence"] == docs.CONF_OCCLUDED
 
@@ -193,34 +193,34 @@ def test_docs_graded_target():
         entities={"company": "ACME SDN BHD", "date": "05/03/2019",
                   "address": "", "total": "54.00"}), 1)
     assert json.loads(docs._assistant_answer(
-        both))["fields"]["date_iso"]["confidence"] == 0.80      # both readings valid
+        both))["fields"]["date_iso"]["confidence"] == 0.85      # both readings valid
 
     mar = docs.item_from_row(_doc_row(
         entities={"company": "ACME SDN BHD", "date": "22 MAR 18",
                   "address": "", "total": "54.00"}), 1)
     tmar = json.loads(docs._assistant_answer(mar))
     assert tmar["fields"]["date_iso"]["value"] == "2018-03-22"
-    assert tmar["fields"]["date_iso"]["confidence"] == 0.86    # other shape
+    assert tmar["fields"]["date_iso"]["confidence"] == 0.89    # other shape
 
     dups = docs.item_from_row(_doc_row(
         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
                "AMOUNT", "54.00"], entities=None), 0)
     assert json.loads(docs._assistant_answer(
-        dups))["fields"]["total"]["confidence"] == 0.85         # printed twice
+        dups))["fields"]["total"]["confidence"] == 0.84         # printed twice
 
     cur = docs.item_from_row(_doc_row(
         words=["ACME", "TOTAL", "MYR", "54.00"],
         entities={"company": "ACME", "date": "15/01/2019",
                   "address": "", "total": "54.00"}), 1)
     assert json.loads(docs._assistant_answer(
-        cur))["fields"]["currency"]["confidence"] == 0.85       # one ISO code
+        cur))["fields"]["currency"]["confidence"] == 0.91       # one ISO code
 
     cur2 = docs.item_from_row(_doc_row(
         words=["ACME", "TOTAL", "MYR", "54.00", "SGD"],
         entities={"company": "ACME", "date": "15/01/2019",
                   "address": "", "total": "54.00"}), 1)
     assert json.loads(docs._assistant_answer(
-        cur2))["fields"]["currency"]["confidence"] == 0.70      # several codes
+        cur2))["fields"]["currency"]["confidence"] == 0.80      # several codes
 
     inv = docs.item_from_row(_doc_row(
         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
@@ -228,7 +228,7 @@ def test_docs_graded_target():
         entities={"company": "ACME SDN BHD", "date": "15/01/2019",
                   "address": "", "total": "54.00"}), 0)
     tinv = json.loads(docs._assistant_answer(inv))
-    assert tinv["fields"]["invoice_id"]["confidence"] == 0.85   # one candidate
+    assert tinv["fields"]["invoice_id"]["confidence"] == 0.40   # one candidate
 
     inv2 = docs.item_from_row(_doc_row(
         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
@@ -236,7 +236,7 @@ def test_docs_graded_target():
         entities={"company": "ACME SDN BHD", "date": "15/01/2019",
                   "address": "", "total": "54.00"}), 0)
     tinv2 = json.loads(docs._assistant_answer(inv2))
-    assert tinv2["fields"]["invoice_id"]["confidence"] == 0.70  # conflicting candidates
+    assert tinv2["fields"]["invoice_id"]["confidence"] == 0.30  # conflicting candidates
 
     tax2 = docs.item_from_row(_doc_row(
         words=["ACME", "SDN", "BHD", "15/01/2019", "TOTAL", "54.00",
@@ -244,7 +244,7 @@ def test_docs_graded_target():
         entities={"company": "ACME SDN BHD", "date": "15/01/2019",
                   "address": "", "total": "54.00"}), 0)
     ttax = json.loads(docs._assistant_answer(tax2))
-    assert ttax["fields"]["tax_id"]["confidence"] == 0.70      # conflicting candidates
+    assert ttax["fields"]["tax_id"]["confidence"] == 0.74      # conflicting candidates
     return True
 
 

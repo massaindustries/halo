@@ -67,11 +67,11 @@ base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal"   # the eval command; swap --model to the base id for the baseline
+  command: "python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal3"   # the eval command; swap --model to the base id for the baseline
   config: "custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 20     # how long `run.command` takes on that hardware (the adapter side of the measured job)
+  minutes: 21     # how long `run.command` takes on that hardware (the adapter side of the measured job)
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -83,8 +83,8 @@ run:
 result:
   metric: "coverage at 1% silent error (decidable fields auto-resolved while at most 1% of auto-committed values are wrong or invented)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction of decidable fields; higher is better"        # e.g. share of committed cells that are wrong/invented; lower is better
-  baseline: 0.000000    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.530760       # the same WITH it
+  baseline: 0.000164    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.669470       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
   conditions: "Base and adapter are scored by the same command, `python custode/eval_command.py --model <model>` (the mixed adapter id for the tuned side, the base Hub id for the baseline), on the fixed 720-item five-source eval set (massaindustries/custode-mixed-eval: 180 documents + 150 logs + 150 tables + 120 entity + 120 triage = 2984 cells), 3 sampling seeds 0/1/2, temperature 0.7, batch size 16, max 384 new tokens, 1x H200. Headline point is coverage at a 1% silent-error budget, pooled over the three seeds; 0.5%/2%/5%, the committed risk-coverage AUC and each source are under points. The command with no --model scores the base model."        # anything else that fixes the measurement: batch size, context length, sampling settings
@@ -93,20 +93,20 @@ result:
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "coverage @ 0.5% silent error", baseline: 0.000000, value: 0.229259}
-    - {label: "coverage @ 2% silent error", baseline: 0.000000, value: 0.665841}
-    - {label: "coverage @ 5% silent error", baseline: 0.000000, value: 0.983176}
-    - {label: "coverage over all decidable cells", baseline: 0.898070, value: 0.983176}
-    - {label: "silent-error rate over all commits (lower is better)", baseline: 0.271959, value: 0.045646}
-    - {label: "risk-coverage AUC over commits (lower is better)", baseline: 0.180061, value: 0.019194}
-    - {label: "coverage @ 1% silent error, documents source", baseline: 0.000000, value: 0.006401}
-    - {label: "coverage @ 1% silent error, logs source", baseline: 0.013039, value: 0.995110}
+    - {label: "coverage @ 0.5% silent error", baseline: 0.000164, value: 0.624113}
+    - {label: "coverage @ 2% silent error", baseline: 0.000164, value: 0.774039}
+    - {label: "coverage @ 5% silent error", baseline: 0.000164, value: 0.982022}
+    - {label: "coverage over all decidable cells", baseline: 0.893122, value: 0.983506}
+    - {label: "silent-error rate over all commits (lower is better)", baseline: 0.271849, value: 0.052422}
+    - {label: "risk-coverage AUC over commits (lower is better)", baseline: 0.166702, value: 0.010665}
+    - {label: "coverage @ 1% silent error, documents source", baseline: 0.000457, value: 0.013260}
+    - {label: "coverage @ 1% silent error, logs source", baseline: 0.017522, value: 0.996332}
     - {label: "coverage @ 1% silent error, tables source", baseline: 0.095238, value: 1.000000}
-    - {label: "coverage @ 1% silent error, entity source", baseline: 0.989898, value: 1.000000}
-    - {label: "coverage @ 1% silent error, triage source", baseline: 0.014705, value: 1.000000}
-    - {label: "coverage @ 1% silent error, adapter, seed 0", baseline: 0.000000, value: 0.531420}
-    - {label: "coverage @ 1% silent error, adapter, seed 1", baseline: 0.000000, value: 0.529935}
-    - {label: "coverage @ 1% silent error, adapter, seed 2", baseline: 0.000000, value: 0.530925}
+    - {label: "coverage @ 1% silent error, entity source", baseline: 0.983164, value: 1.000000}
+    - {label: "coverage @ 1% silent error, triage source", baseline: 0.012745, value: 0.999019}
+    - {label: "coverage @ 1% silent error, adapter, seed 0", baseline: 0.000000, value: 0.665017}
+    - {label: "coverage @ 1% silent error, adapter, seed 1", baseline: 0.000494, value: 0.670954}
+    - {label: "coverage @ 1% silent error, adapter, seed 2", baseline: 0.000000, value: 0.672439}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -129,14 +129,14 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "massaindustries/custode-mixed-ministral3-8b-lora-cal"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "massaindustries/custode-mixed-ministral3-8b-lora-cal3"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml"            # path of the Halo config you trained with
-  command: "halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- --output_dir=/outputs/custode-mixed-lora-v3 --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  command: "halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- --output_dir=/outputs/custode-mixed-lora-v5 --report_to=none"           # the training command you ran. Its seed goes in result.seed.
   dataset: "massaindustries/custode-mixed-sft"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "custode/mix.py"      # path of the code that generated it (custode/mix.py builds the five-source corpus from custode/*_source.py)
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal3"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "massaindustries/custode-mixed-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -182,12 +182,12 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["custode/artifacts/sft-training-trace.txt", "custode/artifacts/sft-v3-run.log", "custode/artifacts/eval-results.txt", "custode/artifacts/eval-mixed3-base.txt", "custode/artifacts/eval-mixed3-lora.txt", "custode/artifacts/eval-mixed3-times.txt"]       # paths with logs, traces or profiles
+artifacts: ["custode/artifacts/sft-training-trace.txt", "custode/artifacts/sft-v3-run.log", "custode/artifacts/sft-v4-run.log", "custode/artifacts/sft-v5-run.log", "custode/artifacts/eval-results.txt", "custode/artifacts/eval-mixed3-base.txt", "custode/artifacts/eval-mixed3-lora.txt", "custode/artifacts/eval-mixed3-times.txt", "custode/artifacts/eval-mixed4-base.txt", "custode/artifacts/eval-mixed4-lora.txt", "custode/artifacts/eval-mixed4-times.txt", "custode/artifacts/eval-mixed5-base.txt", "custode/artifacts/eval-mixed5-lora.txt", "custode/artifacts/eval-mixed5-times.txt", "custode/artifacts/run-eval-mixed-v5.sh", "custode/artifacts/v5-docs-ceiling.py", "custode/artifacts/v5-calibration-sim.py"]       # paths with logs, traces or profiles
 agents:
   - {name: "OpenCode", model: "regolo/glm5.3"}
   - {name: "OpenCode", model: "deepseek-v4.1-flash"}
-notes: "Adopted submission is the graded-confidence retrain (v3): same 3,826-row corpus and eval, but every legible document SFT target carries a confidence graded by the evidence in that example (custode/docs_source.py graded_confidence, commit 20ce8534) instead of the flat per-field priors of the first run; eval gold and scorer untouched. Training: HuggingFace Jobs 6b156e985f905d980060e3d7 (custode-mixed-lora-v3, SFT-VLM LoRA, 1x H200, 3,826 examples, 1 epoch, train_loss 0.09315, 733.9 s), on massaindustries/custode-mixed-sft revision 08b466c7. Eval: HuggingFace Jobs 6b157290dccc34da94596ee0 (base + adapter in one run, 3 seeds, 1x H200; base 836s, adapter 1177s). First-run lineage, kept as a documented baseline in custode/artifacts/eval-results.txt and for rollback: train 6b149fa1dccc34da9455a6fc (train_loss 0.08684), eval 6b14a3badccc34da9455b894 (base 931s, adapter 1270s), headline 0.270823 with per-seed spread 0.391885, flat-prior adapter massaindustries/custode-mixed-ministral3-8b-lora. All figures are floor-truncated at 6 decimals, full precision in custode/artifacts/."           # free form: anything else the judges should know
-limitations: "Seven fields on documents, six on logs, one on tables, one on entity and four on triage; one corruption model. The documents leg remains the honest weak point, now by construction: the graded targets rank documents by evidence class, but their ceiling is the scenario's own prior of being right, and committed document cells are still ~12% wrong (per-source silent error 0.120773, vs 0.479472 for the base), so a 1% budget accepts almost none of them (coverage 0.006401, base 0.000000). The first run's 0.015546 there was a seed-dependent tie-break (per-seed 0.400792 / 0.009896 / 0.401781), not a better result; the adopted headline is seed-stable (per-seed 0.531420 / 0.529935 / 0.530925, spread 0.001484) and the four semantic sources are solved (logs/tables/entity/triage at 0.995110-1.000000 coverage, per-source silent error at most 0.007780). Closing the documents gap needs a per-item within-field confidence the corruption engine does not yet model. Only the language tower's projections are adapted: the Pixtral vision tower stays frozen. The taught policy is the policy encoded in the generator, not a learned judgment about which real ERP record should win, so a production deployment must check it against its own validators. Abstention quality is measured on generated and openly-licensed items, not on a production sample."     # free form: where it does not help, what it costs, what you did not test
+notes: "Adopted submission is the calibrated-confidence retrain (v5): same 3,826-row corpus, recipe and eval, but every taught confidence is calibrated to measured correctness instead of a flat prior or an evidence band -- 0.96-0.99 for the clean log/table/entity/triage extractions (99.5-100% right on held-out seeds), 0.90-0.95 for printed canonical document values, 0.92/0.78 bands for the annotation-rewritten vendor/address, and 0.30-0.40 for the invoice id whose gold is anchored on an OCR-word regex the image cannot pin (custode/docs_source.py graded_confidence plus the per-source CONF constants; prompt text, eval gold, eval items and scorer untouched). Training: HuggingFace Jobs 6b1871516c85904311529695 (custode-mixed-lora-v5, SFT-VLM LoRA, 1x H200, 3,826 examples, 1 epoch, 479/479 steps, train_loss 0.09311, 736.3 s), on massaindustries/custode-mixed-sft revision 37d14699. Eval: HuggingFace Jobs 6b1875086c85904311529da1 (base + adapter in one run, 3 seeds, 1x H200; base 929s, adapter 1244s). Adapter massaindustries/custode-mixed-ministral3-8b-lora-cal3 sha 47c996ea. Earlier documented runs, kept in custode/artifacts/eval-results.txt: graded-band v3 (train 6b156e985f905d980060e3d7, eval 6b157290dccc34da94596ee0, headline 0.530760, dataset revision 08b466c7) and the first flat-prior run (train 6b149fa1dccc34da9455a6fc, eval 6b14a3badccc34da9455b894, headline 0.270823). The v4 per-item-evidence variant (train 6b15b1425f905d9800622da2, eval 6b15bbfc5f905d980062553b) measured 0.509978 and was rejected. All figures floor-truncated at 6 decimals, full precision in custode/artifacts/."           # free form: anything else the judges should know
+limitations: "Seven fields on documents, six on logs, one on tables, one on entity and four on triage; one corruption model. The documents leg remains the honest weak point: committed document cells are still 0.138919 wrong for the adapter (0.480324 for the base), and the 1% budget doubles documents coverage from 0.006401 to 0.013260 because the calibrated non-document extractions fill the budget first. The four semantic sources are solved (logs/tables/entity/triage at 0.996332-1.000000 coverage, per-source silent error at most 0.004881). Closing the documents gap needs a per-item within-field confidence the corruption engine does not yet model; a first attempt with continuous per-item evidence grading (v4) measured 0.509978 and was rejected. Only the language tower's projections are adapted: the Pixtral vision tower stays frozen. The taught policy is the policy encoded in the generator, not a learned judgment about which real ERP record should win, so a production deployment must check it against its own validators. Abstention quality is measured on generated and openly-licensed items, not on a production sample."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

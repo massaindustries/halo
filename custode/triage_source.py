@@ -60,7 +60,7 @@ WRONG_VENDOR = ["GLENWOOD TIMBER SUPPLY CO", "ACME INDUSTRIAL SUPPLIES LTD",
                 "NORTHWIND PAPER CORPORATION", "VERTEX DENTAL DEVICES LTD",
                 "PACIFIC EDGE LOGISTICS PTE LTD", "MERIDIAN OFFICE SYSTEMS LTD"]
 
-CONF = {"agree": 0.90, "agree_variant": 0.84, "conflict": 0.05}
+CONF = {"agree": 0.99, "agree_variant": 0.96, "conflict": 0.05}
 
 SYSTEM_PROMPT = (
     "You are IL CUSTODE, an on-premise document reconciler. A record was read "

@@ -62,10 +62,11 @@ COL2FIELD = {
 # The repair targets, in canonical order (the id is never dirty and is the key).
 TARGETS = ["date", "item", "quantity", "unit_price", "total", "payment_method", "location"]
 
-# Confidence policy, matching the logs source: a clean surface 0.95, a value
-# recovered from the row's arithmetic identity 0.90, an abstention 0.05.
-DEC_CONF = 0.95
-DERIVED_CONF = 0.90
+# Confidence policy, matching the logs source: a clean surface reads
+# 0.99 (verbatim rows are exact), a value recovered from the row's arithmetic
+# identity 0.97, an abstention 0.05.
+DEC_CONF = 0.99
+DERIVED_CONF = 0.97
 ABS_CONF = 0.05
 
 SYSTEM_PROMPT = (

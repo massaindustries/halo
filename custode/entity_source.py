@@ -81,12 +81,12 @@ UNSEEN = [
 
 FIELDS = ["vendor_id"]
 
-# Confidence policy (mirrors the other sources): a clean canonical surface 0.95;
-# a decidable but degraded surface lower; a true non-match / destroyed surface
-# abstains at 0.05.
+# Confidence policy (mirrors the other sources): a clean canonical surface
+# 0.99; a decidable but degraded surface lower, by how far the surface moved
+# from canonical; a true non-match / destroyed surface abstains at 0.05.
 CONF = {
-    "clean": 0.95, "case": 0.90, "punct": 0.88, "abbrev": 0.82,
-    "typo": 0.72, "truncate": 0.70, "noise": 0.74, "nonmatch": 0.05,
+    "clean": 0.99, "case": 0.985, "punct": 0.98, "abbrev": 0.96,
+    "typo": 0.93, "truncate": 0.92, "noise": 0.93, "nonmatch": 0.05,
 }
 
 SUFFIX = {

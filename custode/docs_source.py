@@ -337,21 +337,29 @@ def gold_for(words: list[str], ents: dict[str, Any], occl_field: str | None) -> 
 # SFT-side confidence grading (training target only; the gold stays flat)
 # --------------------------------------------------------------------------- #
 def graded_confidence(field: str, words: list[str], ents: dict[str, Any]) -> float:
-    """A legible cell's *training-target* confidence, graded by example difficulty.
+    """A legible cell's *training-target* confidence, calibrated to P(correct).
 
     The eval gold keeps the flat per-field priors (``CONF_PRESENT``); the
-    assistant answer the model imitates in SFT (``_assistant_answer``) is
-    re-graded per example, so the model learns to rank documents *within* a
-    field instead of emitting one constant per field:
+    assistant answer the model imitates in SFT (``_assistant_answer``) carries
+    a confidence that estimates, per field and evidence class, the probability
+    that the committed value is exactly right. The values follow the source
+    construction: a printed canonical value (date, summary total, ISO currency,
+    label-anchored tax id) is read off the page and deserves 0.90-0.95; the
+    annotation-rewritten free text (vendor, address) is only partially
+    recoverable from the scan and stays lower; the invoice id's gold is
+    anchored on an OCR-word regex the image cannot pin, so it carries the
+    lowest value of the source.
 
-      vendor, address  0.78 when every annotated token is OCR-readable, down
-                       to 0.40 as reads fragment  (0.40 + 0.38 x token coverage)
-      total            0.95 printed once, 0.85 printed more than once
-      date_iso         0.92 one number pins the day/month order, 0.80 both
-                       readings valid, 0.86 any other shape ("22 MAR 18")
-      currency         0.85 one ISO code printed, 0.70 several codes
-      invoice_id       0.85 one candidate, 0.70 conflicting candidates
-      tax_id           0.85 one candidate, 0.70 conflicting candidates
+      vendor   0.45 + 0.47 x token coverage  (0.92 fully readable, 0.45 not)
+      address  0.40 + 0.38 x token coverage  (0.78 .. 0.40; the annotation
+               abbreviates and cleans the address, so it stays the lowest
+               legible band of the source)
+      total    0.94 printed once, 0.84 more than once
+      date_iso 0.95 one shape pins the day/month order, 0.85 both readings
+               valid, 0.89 any other shape ("22 MAR 18")
+      currency 0.91 one ISO code printed, 0.80 several codes
+      tax_id   0.90 one candidate, 0.74 conflicting candidates
+      invoice_id 0.40 one candidate, 0.30 conflicting candidates
     """
     if field in ("vendor", "address"):
         key = "company" if field == "vendor" else "address"
@@ -364,25 +372,26 @@ def graded_confidence(field: str, words: list[str], ents: dict[str, Any]) -> flo
         for w in words:
             pool.update(_toks(w))
         cov = sum(1 for t in target if t in pool) / len(target)
-        return round(0.40 + 0.38 * cov, 2)
+        base, slope = (0.45, 0.47) if field == "vendor" else (0.40, 0.38)
+        return round(base + slope * cov, 2)
     if field == "total":
-        return 0.95 if len(locate_total(ents, words)) <= 1 else 0.85
+        return 0.94 if len(locate_total(ents, words)) <= 1 else 0.84
     if field == "date_iso":
         m = re.fullmatch(r"(\d{1,2})[/.\-\s]+(\d{1,2})[/.\-\s]+(\d{2,4})",
                          _up(ents.get("date")).strip())
         if not m:
-            return 0.86
-        return 0.80 if int(m.group(1)) <= 12 and int(m.group(2)) <= 12 else 0.92
+            return 0.89
+        return 0.85 if int(m.group(1)) <= 12 and int(m.group(2)) <= 12 else 0.95
     if field == "currency":
         n = sum(1 for w in words for t in _toks(w) if t in _ISO)
-        return 0.85 if n <= 1 else 0.70
+        return 0.91 if n <= 1 else 0.80
     if field == "invoice_id":
         cands = {c for c in _INV_PAT.findall(_joined(words))
                  if any(ch.isdigit() for ch in c)}
-        return 0.85 if len(cands) <= 1 else 0.70
+        return 0.40 if len(cands) <= 1 else 0.30
     if field == "tax_id":
         cands = set(_TAX_PAT.findall(_joined(words)))
-        return 0.85 if len(cands) <= 1 else 0.70
+        return 0.90 if len(cands) <= 1 else 0.74
     return CONF_PRESENT.get(field, 0.60)
 
 
