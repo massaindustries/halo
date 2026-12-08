@@ -114,3 +114,7 @@ trainer_output/
 # Local-only signing keys / credentials (never commit)
 keys/
 *.pem
+
+# trajectories: exported sessions are hosted on HuggingFace (11.6 MB archive) and linked in the manifest
+/trajectories
+/trajectories.tar.gz
