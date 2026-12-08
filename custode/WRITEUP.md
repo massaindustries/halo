@@ -1,4 +1,4 @@
-# IL CUSTODE
+# Archivist
 
 **An on-premise Ministral-3 8B that reads messy enterprise records and abstains
 instead of inventing values.** Post-training track `ft-mistral`, White Circle Halo
@@ -20,7 +20,7 @@ The models are not bad at emitting a clean JSON object. The problem is that **a
 wrong answer and a right answer look identical on the way out.** A confidently
 wrong IBAN reaches the ERP, no reviewer ever sees it, and the master data rots
 silently. White Circle's control layer has a name for that failure: **`false-success`**
-— a run that reports success and corrupts something. IL CUSTODE is that failure
+— a run that reports success and corrupts something. Archivist is that failure
 mode turned into a training task and into a metric.
 
 This is not a formatting problem and it is not "AI that cleans your data". A
@@ -120,7 +120,7 @@ variant (headline 0.509978).
 **Headline — coverage at a 1% silent-error budget (fraction of decidable cells
 auto-resolved while ≤1% of committed values are wrong or invented):**
 
-| budget | base | IL CUSTODE |
+| budget | base | Archivist |
 | --- | --- | --- |
 | 0.5% | 0.000164 | 0.624113 |
 | **1%** | **0.000164** | **0.669470** |

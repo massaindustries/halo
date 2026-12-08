@@ -15,8 +15,8 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-A Halo LoRA SFT of `mistralai/Ministral-3-8B-Instruct-2512-BF16` on **IL
-CUSTODE**, one mixed corpus from the five surfaces a data-prep pipeline actually
+A Halo LoRA SFT of `mistralai/Ministral-3-8B-Instruct-2512-BF16` on
+**Archivist**, one mixed corpus from the five surfaces a data-prep pipeline actually
 faces: scanned/occluded invoice images (Pixtral tower), raw log lines, dirty CSV
 rows, calibrated vendor **entity resolution** (a messy vendor surface + a small
 candidate catalogue → the master id, or abstain) and **cross-field plausibility
@@ -45,7 +45,7 @@ fields auto-resolved while at most 1% of the auto-committed values are wrong or
 invented. Higher is better.
 
 - Base `mistralai/Ministral-3-8B-Instruct-2512-BF16`: **0.000164**
-- IL CUSTODE (LoRA): **0.669470**
+- Archivist (LoRA): **0.669470**
 
 Supporting points (base → LoRA): coverage @ 0.5% / 2% / 5% silent error 0.000164 /
 0.000164 / 0.000164 → 0.624113 / 0.774039 / 0.982022; coverage over all decidable
