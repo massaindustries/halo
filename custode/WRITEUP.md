@@ -17,7 +17,7 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 | Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
 | Post | [X](https://x.com/frances23398579/status/2130612319369543713) |
 
-![Coverage at a 1% silent-error budget against model size](size-vs-coverage.png)
+![Coverage at a 1% silent-error budget against model size](size-vs-coverage-v2.png)
 
 Parameters are the Hub safetensors totals, except Mistral Large 4 (its release
 name, `1T-A52B`). Qwen 3.5 122B, which answered 1 of 540 items, is left out of
@@ -335,7 +335,7 @@ items, not on a production sample.
 
 ## How much precision you need
 
-![Coverage against the silent-error budget](coverage-vs-budget.png)
+![Coverage against the silent-error budget](coverage-vs-budget-v2.png)
 
 The same models across the range a deployment might accept. The curves are
 cliffs, not slopes: each model emits its confidence in coarse tiers, so coverage

@@ -72,7 +72,7 @@ Competition. Base model: <code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code
 </tr>
 </tbody>
 </table>
-<p><img alt="Coverage at a 1% silent-error budget against model size" src="size-vs-coverage.png" /></p>
+<p><img alt="Coverage at a 1% silent-error budget against model size" src="size-vs-coverage-v2.png" /></p>
 <p style="color:#6b655c;font-size:.9em;margin-top:-.6rem">Parameters are the Hub safetensors totals, except Mistral Large 4 (its release name, <code>1T-A52B</code>). Qwen 3.5 122B, which answered 1 of 540 items, is left out: it is not a valid measurement.</p>
 
 <h2>Performance</h2>
@@ -514,7 +514,7 @@ against its own validators. Arithmetic is out of scope: the model judges meaning
 the pipeline does math. Quality is measured on generated and openly-licensed
 items, not on a production sample.</p>
 <h2>How much precision you need</h2>
-<p><img alt="Coverage against the silent-error budget" src="coverage-vs-budget.png" /></p>
+<p><img alt="Coverage against the silent-error budget" src="coverage-vs-budget-v2.png" /></p>
 <p>The same models across the range a deployment might accept. The curves are cliffs,
 not slopes: each model emits its confidence in coarse tiers, so coverage stays near zero
 until the budget is wide enough to admit the whole tier, then jumps. A general model is
