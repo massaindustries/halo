@@ -48,6 +48,16 @@ from its unsafe ones keeps coverage as the budget tightens; one that is confiden
 wrong collapses. We report the whole risk–coverage curve and its area, not a single
 flattering point.
 
+Concretely, on this eval the budget is 1% over 2,021 decidable cells. A model
+whose confidence ranks its commits correctly can auto-resolve a large share of
+the work while staying under 1 wrong value per 100 auto-accepted; the rest goes
+to a human. The base model auto-resolves almost nothing — its invented values
+carry confidence 1.0 and are the first thing a 1% budget refuses — while
+Archivist auto-resolves 0.669470 of the decidable cells, i.e. about 1,353 of
+2,021, with at most 1% of the auto-accepted values wrong. That is the product
+claim in one line: *two thirds of the work unattended, no more than one wrong
+answer in a hundred.*
+
 ## The task: five messy sources, one answer contract
 
 One item is one messy enterprise record; the answer is always the same strict JSON:
