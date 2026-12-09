@@ -235,3 +235,16 @@ larger model is not better calibrated, it is only more fluently wrong. Archivist
 calibrated confidence, not from scale.
 Job: HuggingFace Jobs 6b1897cc6c8590431152d70f (1x H200, 982 s).
 Reported as measured, floor-truncated at 6 decimals; full log eval-ministral14.txt.
+
+================================================================================
+LEAKAGE / CONTAMINATION CHECK (2026-12-09): end-to-end on the published corpus
+The published SFT corpus (massaindustries/custode-mixed-sft revision 37d14699)
+was streamed row by row (3,826 rows: 626 documents, 1,000 logs, 1,000 tables,
+600 entity, 600 triage) and its item_ids intersected with the 720 official eval
+items: zero overlap. On the generated items the checks showed zero document-key
+overlap and zero item-id overlap between the official eval and the SFT corpus;
+no official-eval document is a near-duplicate (word-set Jaccard >= 0.85) with
+identical gold of a training document. The only similarity is merchant
+boilerplate (Jaccard max 0.897, mean 0.388) -- the same overlap the held-out set
+has, where the adapter scores better (0.694818 vs 0.669470), which is the
+empirical no-overfit signal. Reports: official-eval-check.txt, leakage-check.txt.
