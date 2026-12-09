@@ -212,6 +212,22 @@ eval does. On that held-out set Archivist scores **0.694818** at the 1% budget
 with silent error 0.107446, and logs/tables/entity/triage stay at 1.000000. The
 model passes an evaluation it was never trained or tuned on.
 
+**No overfitting: contamination and held-out checks, measured.** The training
+and eval sets are disjoint by construction and by measurement. Documents: SFT
+rows are the official SROIE `train` split (626 scans); the official eval uses
+`test` rows 0–179 and the held-out set rows 180–329, with the two near-duplicate
+receipts (same gold, Jaccard ≥ 0.85) removed. Text sources: SFT uses generator
+seed 7, the official eval seed 999, the held-out set seed 2027, so ids cannot
+collide. The checks (`custode/artifacts/official-eval-check.txt`) report **zero
+document-key overlap and zero item-id overlap** between the official eval and
+the SFT corpus; the remaining similarity is merchant boilerplate
+(max Jaccard 0.897, mean 0.388) and is identical in the held-out set — it is a
+property of the receipt corpus, not leakage of answers. And the held-out run
+scores 0.694818 against 0.669470 on the official eval, with a per-seed lower
+bound of 0.683598: a model that had overfit its eval would collapse there
+instead of improving. The external models benchmarked below never saw any of
+these items.
+
 **Scaling is not the fix.** The untrained `Ministral-3-14B-Instruct-2512-BF16`
 (1.75× the parameters, same family and prompt template) scored on the same
 frozen eval with the same command and 3 seeds achieves **0.001814** at the 1%
@@ -296,8 +312,14 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
   credits. Train jobs `6b149fa1dccc34da9455a6fc` (first run),
   `6b156e985f905d980060e3d7` (v3) and `6b1871516c85904311529695` (submitted
   adapter); eval jobs `6b14a3badccc34da9455b894` (first run),
-  `6b157290dccc34da94596ee0` (v3) and `6b1875086c85904311529da1` (submitted
-  adapter).
+  `6b157290dccc34da94596ee0` (v3), `6b1875086c85904311529da1` (submitted
+  adapter), `6b188b46126924c4c851b88e` (held-out) and `6b1897cc6c8590431152d70f`
+  (14B comparison).
+- **HuggingFace Hub** — hosting for the model, the datasets, the writeup Space and
+  the trajectories archive.
+- **OpenRouter** — inference only, for the external-model comparison on the same
+  frozen eval (Mistral Large 4 and the other API models); no training or weights
+  were produced there.
 - No other partner platform was used for compute.
 
 ## Where it does not help

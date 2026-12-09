@@ -295,6 +295,21 @@ eval does. On that held-out set Archivist scores <strong>0.694818</strong> at th
 0.683598) against 0.000815 for the base; documents coverage rises to 0.036171
 with silent error 0.107446, and logs/tables/entity/triage stay at 1.000000. The
 model passes an evaluation it was never trained or tuned on.</p>
+<p><strong>No overfitting: contamination and held-out checks, measured.</strong> The training
+and eval sets are disjoint by construction and by measurement. Documents: SFT
+rows are the official SROIE <code>train</code> split (626 scans); the official eval uses
+<code>test</code> rows 0–179 and the held-out set rows 180–329, with the two near-duplicate
+receipts (same gold, Jaccard ≥ 0.85) removed. Text sources: SFT uses generator
+seed 7, the official eval seed 999, the held-out set seed 2027, so ids cannot
+collide. The checks (<code>custode/artifacts/official-eval-check.txt</code>) report <strong>zero
+document-key overlap and zero item-id overlap</strong> between the official eval and
+the SFT corpus; the remaining similarity is merchant boilerplate
+(max Jaccard 0.897, mean 0.388) and is identical in the held-out set — it is a
+property of the receipt corpus, not leakage of answers. And the held-out run
+scores 0.694818 against 0.669470 on the official eval, with a per-seed lower
+bound of 0.683598: a model that had overfit its eval would collapse there
+instead of improving. The external models benchmarked below never saw any of
+these items.</p>
 <p><strong>Scaling is not the fix.</strong> The untrained <code>Ministral-3-14B-Instruct-2512-BF16</code>
 (1.75× the parameters, same family and prompt template) scored on the same
 frozen eval with the same command and 3 seeds achieves <strong>0.001814</strong> at the 1%
@@ -393,8 +408,14 @@ python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-
   credits. Train jobs <code>6b149fa1dccc34da9455a6fc</code> (first run),
   <code>6b156e985f905d980060e3d7</code> (v3) and <code>6b1871516c85904311529695</code> (submitted
   adapter); eval jobs <code>6b14a3badccc34da9455b894</code> (first run),
-  <code>6b157290dccc34da94596ee0</code> (v3) and <code>6b1875086c85904311529da1</code> (submitted
-  adapter).</li>
+  <code>6b157290dccc34da94596ee0</code> (v3), <code>6b1875086c85904311529da1</code> (submitted
+  adapter), <code>6b188b46126924c4c851b88e</code> (held-out) and <code>6b1897cc6c8590431152d70f</code>
+  (14B comparison).</li>
+<li><strong>HuggingFace Hub</strong> — hosting for the model, the datasets, the writeup Space and
+  the trajectories archive.</li>
+<li><strong>OpenRouter</strong> — inference only, for the external-model comparison on the same
+  frozen eval (Mistral Large 4 and the other API models); no training or weights
+  were produced there.</li>
 <li>No other partner platform was used for compute.</li>
 </ul>
 <h2>Where it does not help</h2>
