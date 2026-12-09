@@ -40,7 +40,7 @@ Competition. Base model: <code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code
 <tbody>
 <tr>
 <td>Model (8B LoRA, submitted)</td>
-<td><a href="https://huggingface.co/massaindustries/custode-mixed-ministral3-8b-lora-cal3"><code>custode-mixed-ministral3-8b-lora-cal3</code></a></td>
+<td><a href="https://huggingface.co/massaindustries/archivist-ministral3-8b"><code>archivist-ministral3-8b</code></a></td>
 </tr>
 <tr>
 <td>Code (public fork, branch <code>work</code>)</td>
@@ -337,6 +337,29 @@ to keep it.</p>
 "type the name" but "resolve it, or hand the pair to a human". Cross-field triage
 answers the complementary question: when the same value appears in two regions,
 commit it if the surfaces corroborate, abstain if they conflict.</p>
+<h2>Examples</h2>
+<p>A log line, <code>Oct  7 07:10:40 web-04 scheduler[11189]</code>, answered verbatim by the
+adapter (seed 0 of the official run):</p>
+<pre><code class="language-json">{&quot;fields&quot;: {&quot;component&quot;: {&quot;value&quot;: &quot;scheduler&quot;, &quot;confidence&quot;: 0.99}, &quot;host&quot;: {&quot;value&quot;: &quot;web-04&quot;, &quot;confidence&quot;: 0.99}, &quot;message&quot;: {&quot;value&quot;: null, &quot;confidence&quot;: 0.05}, &quot;pid&quot;: {&quot;value&quot;: 11189, &quot;confidence&quot;: 0.99}, &quot;severity&quot;: {&quot;value&quot;: null, &quot;confidence&quot;: 0.05}, &quot;timestamp&quot;: {&quot;value&quot;: &quot;Oct  7 07:10:40&quot;, &quot;confidence&quot;: 0.99}}}
+</code></pre>
+<p>The fields on the line are read at 0.99; severity and message are not printed,
+and the model abstains instead of inventing them.</p>
+<p>A two-region record (triage): the header and the remit-to block agree on vendor
+and date, and disagree on invoice id and total.</p>
+<pre><code>REGION A: VENDOR Apex Industrial Tool   INVOICE NO INV-2025-1387  DATE 16/01/2025  TOTAL USD 26760.76
+REGION B: VENDOR APEX INDUSTRIAL TOOLS  INVOICE NO INV-2025-1388  DATE 16-01-2025  TOTAL 9,554.62
+</code></pre>
+<pre><code class="language-json">{&quot;fields&quot;: {&quot;date_iso&quot;: {&quot;value&quot;: &quot;2025-01-16&quot;, &quot;confidence&quot;: 0.96}, &quot;invoice_id&quot;: {&quot;value&quot;: null, &quot;confidence&quot;: 0.05}, &quot;total&quot;: {&quot;value&quot;: null, &quot;confidence&quot;: 0.05}, &quot;vendor&quot;: {&quot;value&quot;: &quot;APEX INDUSTRIAL TOOLS&quot;, &quot;confidence&quot;: 0.96}}}
+</code></pre>
+<p>It commits what both regions corroborate and refuses both conflicting fields.</p>
+<p>A scanned invoice from the eval set (<code>documents-X51005230621</code>):</p>
+<p><img alt="Example document" src="example-doc.png" /></p>
+<pre><code class="language-json">{&quot;fields&quot;: {&quot;address&quot;: {&quot;value&quot;: &quot;LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR.&quot;, &quot;confidence&quot;: 0.64}, &quot;currency&quot;: {&quot;value&quot;: null, &quot;confidence&quot;: 0.05}, &quot;date_iso&quot;: {&quot;value&quot;: &quot;2018-02-05&quot;, &quot;confidence&quot;: 0.95}, &quot;invoice_id&quot;: {&quot;value&quot;: null, &quot;confidence&quot;: 0.05}, &quot;tax_id&quot;: {&quot;value&quot;: &quot;001610833920&quot;, &quot;confidence&quot;: 0.9}, &quot;total&quot;: {&quot;value&quot;: null, &quot;confidence&quot;: 0.1}, &quot;vendor&quot;: {&quot;value&quot;: &quot;SIN LIANHAP SDN BHD&quot;, &quot;confidence&quot;: 0.92}}}
+</code></pre>
+<p>Printed fields carry graded confidence (date 0.95, vendor 0.92, tax id 0.90, the
+annotation-rewritten address 0.64); the total abstains at 0.10, and the absent
+currency and invoice id at 0.05. All three outputs are verbatim from the
+official run, seed 0.</p>
 <h2>The data: a corruption engine is the instructor</h2>
 <p>The training set is generated, not scraped, and the generator is the eval-set
 generator. That is the anti-memorisation property: fresh items can be drawn from
@@ -418,7 +441,7 @@ lives; honesty about the boundary: generator and eval share a distribution, and
 selective classification degrades under shift (Liang, Peng &amp; Sun, TMLR 2024).</p>
 <h2>How to reproduce</h2>
 <pre><code class="language-bash">python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
-python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal3
+python custode/eval_command.py --model massaindustries/archivist-ministral3-8b
 </code></pre>
 <p>Training ran with Halo on one H200 (HuggingFace Jobs <code>6b1871516c85904311529695</code>):</p>
 <pre><code class="language-bash">halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
@@ -435,11 +458,11 @@ python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-
 <tbody>
 <tr>
 <td>Model (submitted adapter)</td>
-<td><code>massaindustries/custode-mixed-ministral3-8b-lora-cal3</code></td>
+<td><code>massaindustries/archivist-ministral3-8b</code></td>
 </tr>
 <tr>
 <td>Lineage adapters (v3, first run)</td>
-<td><code>...-lora-cal</code>, <code>...-lora</code></td>
+<td><code>massaindustries/archivist-ministral3-8b-v3</code>, <code>massaindustries/archivist-ministral3-8b-first</code></td>
 </tr>
 <tr>
 <td>Training set (3826 rows, rev <code>37d14699</code>)</td>

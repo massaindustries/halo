@@ -8,7 +8,7 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 
 | where | link |
 | --- | --- |
-| Model (8B LoRA, submitted) | [`custode-mixed-ministral3-8b-lora-cal3`](https://huggingface.co/massaindustries/custode-mixed-ministral3-8b-lora-cal3) |
+| Model (8B LoRA, submitted) | [`archivist-ministral3-8b`](https://huggingface.co/massaindustries/archivist-ministral3-8b) |
 | Code (public fork, branch `work`) | [`massaindustries/halo`](https://github.com/massaindustries/halo/tree/work) |
 | Manifest | [`competition/submission.yaml`](https://github.com/massaindustries/halo/blob/work/competition/submission.yaml) |
 | Training set | [`custode-mixed-sft` @ `37d14699`](https://huggingface.co/datasets/massaindustries/custode-mixed-sft/tree/37d14699d30651e4789373ad87b8de3a409badf2) |
@@ -157,6 +157,46 @@ Entity resolution answers which master record this is; the product answer is not
 answers the complementary question: when the same value appears in two regions,
 commit it if the surfaces corroborate, abstain if they conflict.
 
+
+## Examples
+
+A log line, `Oct  7 07:10:40 web-04 scheduler[11189]`, answered verbatim by the
+adapter (seed 0 of the official run):
+
+```json
+{"fields": {"component": {"value": "scheduler", "confidence": 0.99}, "host": {"value": "web-04", "confidence": 0.99}, "message": {"value": null, "confidence": 0.05}, "pid": {"value": 11189, "confidence": 0.99}, "severity": {"value": null, "confidence": 0.05}, "timestamp": {"value": "Oct  7 07:10:40", "confidence": 0.99}}}
+```
+
+The fields on the line are read at 0.99; severity and message are not printed,
+and the model abstains instead of inventing them.
+
+A two-region record (triage): the header and the remit-to block agree on vendor
+and date, and disagree on invoice id and total.
+
+```
+REGION A: VENDOR Apex Industrial Tool   INVOICE NO INV-2025-1387  DATE 16/01/2025  TOTAL USD 26760.76
+REGION B: VENDOR APEX INDUSTRIAL TOOLS  INVOICE NO INV-2025-1388  DATE 16-01-2025  TOTAL 9,554.62
+```
+
+```json
+{"fields": {"date_iso": {"value": "2025-01-16", "confidence": 0.96}, "invoice_id": {"value": null, "confidence": 0.05}, "total": {"value": null, "confidence": 0.05}, "vendor": {"value": "APEX INDUSTRIAL TOOLS", "confidence": 0.96}}}
+```
+
+It commits what both regions corroborate and refuses both conflicting fields.
+
+A scanned invoice from the eval set (`documents-X51005230621`):
+
+![Example document](example-doc.png)
+
+```json
+{"fields": {"address": {"value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR.", "confidence": 0.64}, "currency": {"value": null, "confidence": 0.05}, "date_iso": {"value": "2018-02-05", "confidence": 0.95}, "invoice_id": {"value": null, "confidence": 0.05}, "tax_id": {"value": "001610833920", "confidence": 0.9}, "total": {"value": null, "confidence": 0.1}, "vendor": {"value": "SIN LIANHAP SDN BHD", "confidence": 0.92}}}
+```
+
+Printed fields carry graded confidence (date 0.95, vendor 0.92, tax id 0.90, the
+annotation-rewritten address 0.64); the total abstains at 0.10, and the absent
+currency and invoice id at 0.05. All three outputs are verbatim from the
+official run, seed 0.
+
 ## The data: a corruption engine is the instructor
 
 The training set is generated, not scraped, and the generator is the eval-set
@@ -227,7 +267,7 @@ selective classification degrades under shift (Liang, Peng & Sun, TMLR 2024).
 
 ```bash
 python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
-python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal3
+python custode/eval_command.py --model massaindustries/archivist-ministral3-8b
 ```
 
 Training ran with Halo on one H200 (HuggingFace Jobs `6b1871516c85904311529695`):
@@ -241,8 +281,8 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
 
 | what | where |
 | --- | --- |
-| Model (submitted adapter) | `massaindustries/custode-mixed-ministral3-8b-lora-cal3` |
-| Lineage adapters (v3, first run) | `...-lora-cal`, `...-lora` |
+| Model (submitted adapter) | `massaindustries/archivist-ministral3-8b` |
+| Lineage adapters (v3, first run) | `massaindustries/archivist-ministral3-8b-v3`, `massaindustries/archivist-ministral3-8b-first` |
 | Training set (3826 rows, rev `37d14699`) | `massaindustries/custode-mixed-sft` |
 | Eval set (720 items) | `massaindustries/custode-mixed-eval` |
 | Evidence (logs, eval JSON, checks) | `custode/artifacts/` in the submission fork |

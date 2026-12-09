@@ -67,7 +67,7 @@ error budget first, and the document fields enter in accuracy order until it bin
 ## How to reproduce
 
 ```bash
-python custode/eval_command.py --model massaindustries/custode-mixed-ministral3-8b-lora-cal3
+python custode/eval_command.py --model massaindustries/archivist-ministral3-8b
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
