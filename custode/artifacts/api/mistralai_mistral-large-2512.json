@@ -1,0 +1,19 @@
+{
+ "provider": "openrouter",
+ "model": "mistralai/mistral-large-2512",
+ "items": 540,
+ "fails": 540,
+ "seconds": 13.1,
+ "parse_rate": 0.0,
+ "silent_error_rate": 0.0,
+ "cov@1%": 0.0,
+ "cov@0.5%": 0.0,
+ "cov@2%": 0.0,
+ "auc_committed": 0.0,
+ "per_source": {
+  "logs": 0.0,
+  "tables": 0.0,
+  "entity": 0.0,
+  "triage": 0.0
+ }
+}

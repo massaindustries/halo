@@ -1,0 +1,19 @@
+{
+ "provider": "regolo",
+ "model": "glm5.3",
+ "items": 540,
+ "fails": 0,
+ "seconds": 571.6,
+ "parse_rate": 0.525926,
+ "silent_error_rate": 0.007958,
+ "cov@1%": 0.290248,
+ "cov@0.5%": 0.255418,
+ "cov@2%": 0.290248,
+ "auc_committed": 0.002184,
+ "per_source": {
+  "logs": 0.317848,
+  "tables": 0.2,
+  "entity": 0.909091,
+  "triage": 0.0
+ }
+}

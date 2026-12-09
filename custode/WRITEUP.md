@@ -236,6 +236,34 @@ is not better calibrated, it is only more fluently wrong. Archivist, at 8B,
 reaches 0.669470. The gain comes from the training task and the calibrated
 confidence, not from scale.
 
+**External models on the same items (zero-shot, API).** As an external check we
+scored nine API models — including Mistral's largest, `mistral-large-4-0` — on
+the same 540 text items with the same scorer, one seed (0) at temperature 0.7;
+the Archivist/base bars are their official predictions re-scored on exactly
+those cells. The task is calibration plus format compliance, and the frontier
+models are strong on the first and weak on the second: the best of them, GLM 5.3,
+auto-resolves 0.290248 of the cells at the 1% budget, Mistral Medium 3.5
+0.080495, the flagship Mistral Large 4 0.001548 (its reasoning spends the token
+budget before the answer, so most cells never reach the curve), while Archivist
+auto-resolves 0.998452. Two caveats, stated because they are part of the result:
+the comparison is zero-shot and single-seed, and several models fail the strict
+JSON contract (parse rates in the table), which the harness scores as
+abstentions.
+
+| model (zero-shot, API) | cov@1% | silent error | parse rate |
+| --- | --- | --- | --- |
+| **Archivist (8B, trained)** | **0.998452** | 0.004633 | ~1.000000 |
+| base Ministral-3-8B | 0.011610 | 0.099831 | ~1.000000 |
+| GLM 5.3 (Regolo) | 0.290248 | 0.007958 | 0.525926 |
+| Mistral Medium 3.5 (Mistral API) | 0.080495 | 0.072374 | 0.994444 |
+| Mistral Large 2512 (Mistral API) | 0.024768 | 0.054348 | 0.388889 |
+| DeepSeek V4.1 Flash (Regolo) | 0.006192 | 0.017518 | 0.707407 |
+| Mistral Small 4 119B (Regolo) | 0.002322 | 0.060132 | 0.972222 |
+| Mistral Large 4 (Mistral API, reasoning) | 0.001548 | 0.039263 | 0.974074 |
+| Gemma 4 31B (Regolo) | 0.001548 | 0.068027 | 1.000000 |
+| Qwen 3.5 122B (Regolo) | 0.000774 | 0.000000 | 0.001852 |
+| Apertus 70B (Regolo) | 0.000000 | 0.273601 | 0.759259 |
+
 ## Where this sits
 
 **The task is a documented one.** Bodensohn et al., *Unveiling Challenges for LLMs

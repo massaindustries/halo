@@ -39,18 +39,27 @@ BASE = {
 }
 
 MODELS = [
-    ("openrouter", "mistralai/mistral-large-4-0"),
-    ("openrouter", "mistralai/mistral-large-2512"),
-    ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),
-    ("openrouter", "nvidia/nemotron-3.5-super-vl:free"),
-    ("openrouter", "openai/gpt-oss-120b"),
-    ("openrouter", "meta-llama/llama-3.3-70b-instruct"),
-    ("openrouter", "google/gemma-3-27b-it"),
+    ("mistral", "mistral-large-4-0"),
+    ("mistral", "mistral-large-2512"),
+    ("mistral", "mistral-medium-3.5"),
+    ("regolo", "qwen3.5-122b"),
+    ("regolo", "mistral-small-4-119b"),
+    ("regolo", "apertus-70b"),
+    ("regolo", "glm5.3"),
+    ("regolo", "gemma4-31b"),
+    ("regolo", "deepseek-v4.1-flash"),
 ]
+
+# The Mistral flagship is a reasoning model: its thinking tokens consume the
+# budget before the answer. Give it room; the scored content is the answer only.
+MAXTOK = {"mistral-large-4-0": 8192}
 
 
 def key_for(provider: str) -> str | None:
     if provider == "regolo":
+        p = r"C:\Users\franc\AppData\Local\Temp\opencode\regolo_key.txt"
+        if os.path.exists(p):
+            return open(p).read().strip()
         cfg = json.load(open(os.path.expanduser(r"~\.config\opencode\opencode.json"), encoding="utf-8"))
         return ((cfg.get("provider") or {}).get("regolo-ai") or {}).get("options", {}).get("apiKey")
     if provider == "openrouter":
@@ -62,11 +71,22 @@ def key_for(provider: str) -> str | None:
     return None
 
 
+def _content(msg) -> str:
+    c = msg.get("content")
+    if isinstance(c, str):
+        return c
+    if isinstance(c, list):
+        return "".join(b.get("text") or "" for b in c
+                       if isinstance(b, dict) and b.get("type") in ("text", "output_text"))
+    return ""
+
+
 def call(provider: str, model: str, messages: list[dict], key: str,
          temperature=0.7, seed=0, max_tokens=384, tries=3) -> str | None:
     body = json.dumps({
         "model": model, "messages": messages, "temperature": temperature,
-        "max_tokens": max_tokens, "seed": seed,
+        "max_tokens": max_tokens,
+        ("random_seed" if provider == "mistral" else "seed"): seed,
     }).encode("utf-8")
     req = urllib.request.Request(
         BASE[provider] + "/chat/completions", data=body,
@@ -75,7 +95,7 @@ def call(provider: str, model: str, messages: list[dict], key: str,
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 data = json.loads(r.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"]
+            return _content(data["choices"][0]["message"])
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < tries - 1:
                 time.sleep(2 * (attempt + 1))
@@ -120,7 +140,8 @@ def main() -> int:
         t0 = time.time()
 
         def one(it):
-            return it, call(provider, model, it["messages"], key)
+            return it, call(provider, model, it["messages"], key,
+                            max_tokens=MAXTOK.get(model, 384))
 
         preds = []
         fails = 0

@@ -1,0 +1,19 @@
+{
+ "provider": "regolo",
+ "model": "gpt-oss-120b",
+ "items": 540,
+ "fails": 143,
+ "seconds": 202.5,
+ "parse_rate": 0.537037,
+ "silent_error_rate": 0.007722,
+ "cov@1%": 0.198916,
+ "cov@0.5%": 0.132353,
+ "cov@2%": 0.198916,
+ "auc_committed": 0.000533,
+ "per_source": {
+  "logs": 0.06846,
+  "tables": 0.914286,
+  "entity": 0.989899,
+  "triage": 0.023529
+ }
+}
