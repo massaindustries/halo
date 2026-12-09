@@ -11,8 +11,8 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 | Model (8B LoRA, submitted) | [`archivist-ministral3-8b`](https://huggingface.co/massaindustries/archivist-ministral3-8b) |
 | Code (public fork, branch `work`) | [`massaindustries/halo`](https://github.com/massaindustries/halo/tree/work) |
 | Manifest | [`competition/submission.yaml`](https://github.com/massaindustries/halo/blob/work/competition/submission.yaml) |
-| Training set | [`custode-mixed-sft` @ `37d14699`](https://huggingface.co/datasets/massaindustries/custode-mixed-sft/tree/37d14699d30651e4789373ad87b8de3a409badf2) |
-| Eval set (official) | [`custode-mixed-eval`](https://huggingface.co/datasets/massaindustries/custode-mixed-eval) |
+| Training set | [`custode-mixed-sft` @ `37d14699`](https://huggingface.co/datasets/massaindustries/archivist-sft/tree/37d14699d30651e4789373ad87b8de3a409badf2) |
+| Eval set (official) | [`custode-mixed-eval`](https://huggingface.co/datasets/massaindustries/archivist-eval) |
 | Held-out eval | [`archivist-heldout-eval`](https://huggingface.co/datasets/massaindustries/archivist-heldout-eval) |
 | Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
 | Post | [X](https://x.com/frances23398579/status/2130612319369543713) |
@@ -283,8 +283,8 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
 | --- | --- |
 | Model (submitted adapter) | `massaindustries/archivist-ministral3-8b` |
 | Lineage adapters (v3, first run) | `massaindustries/archivist-ministral3-8b-v3`, `massaindustries/archivist-ministral3-8b-first` |
-| Training set (3826 rows, rev `37d14699`) | `massaindustries/custode-mixed-sft` |
-| Eval set (720 items) | `massaindustries/custode-mixed-eval` |
+| Training set (3826 rows, rev `37d14699`) | `massaindustries/archivist-sft` |
+| Eval set (720 items) | `massaindustries/archivist-eval` |
 | Evidence (logs, eval JSON, checks) | `custode/artifacts/` in the submission fork |
 | Code | `custode/` in the submission fork |
 

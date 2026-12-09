@@ -175,8 +175,8 @@ def _oracle(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 # --------------------------------------------------------------------------- #
 # Publishing (only on the user's word)
 # --------------------------------------------------------------------------- #
-def push(sft_repo: str = "massaindustries/custode-mixed-sft",
-         eval_repo: str = "massaindustries/custode-mixed-eval",
+def push(sft_repo: str = "massaindustries/archivist-sft",
+         eval_repo: str = "massaindustries/archivist-eval",
          docs_n: int = DOCS_TRAIN, logs_n: int = LOGS_TRAIN,
          tables_n: int = TABLES_TRAIN, entity_n: int = ENTITY_TRAIN,
          triage_n: int = TRIAGE_TRAIN, private: bool = True,

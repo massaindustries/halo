@@ -19,7 +19,7 @@ use_liger_kernel: false
 
 # --- Dataset --- (private while working; the `images` column declares the VLM path)
 dataset:
-- massaindustries/custode-mixed-sft
+- massaindustries/archivist-sft
 conversation_field: prompt
 images_field: images
 # train-only: the adapter is scored by custode/eval_command.py on a disjoint

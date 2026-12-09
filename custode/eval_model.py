@@ -43,7 +43,7 @@ def _load_items(path: str | None, seed: int, n: int) -> list[dict[str, Any]]:
     return g.eval_items(seed, n)
 
 
-PUBLISHED_EVAL_REPO = "massaindustries/custode-mixed-eval"
+PUBLISHED_EVAL_REPO = "massaindustries/archivist-eval"
 
 
 def load_published_eval(repo: str = PUBLISHED_EVAL_REPO) -> list[dict[str, Any]]:
