@@ -6,6 +6,17 @@
 instead of inventing values.** Post-training track `ft-mistral`, White Circle Halo
 Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 
+| where | link |
+| --- | --- |
+| Model (8B LoRA, submitted) | [`custode-mixed-ministral3-8b-lora-cal3`](https://huggingface.co/massaindustries/custode-mixed-ministral3-8b-lora-cal3) |
+| Code (public fork, branch `work`) | [`massaindustries/halo`](https://github.com/massaindustries/halo/tree/work) |
+| Manifest | [`competition/submission.yaml`](https://github.com/massaindustries/halo/blob/work/competition/submission.yaml) |
+| Training set | [`custode-mixed-sft` @ `37d14699`](https://huggingface.co/datasets/massaindustries/custode-mixed-sft/tree/37d14699d30651e4789373ad87b8de3a409badf2) |
+| Eval set (official) | [`custode-mixed-eval`](https://huggingface.co/datasets/massaindustries/custode-mixed-eval) |
+| Held-out eval | [`archivist-heldout-eval`](https://huggingface.co/datasets/massaindustries/archivist-heldout-eval) |
+| Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
+| Post | [X](https://x.com/frances23398579/status/2130612319369543713) |
+
 ---
 
 ## The problem, stated honestly
