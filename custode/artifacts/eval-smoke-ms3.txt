@@ -1,0 +1,120 @@
+
+README.md:   0%|          | 0.00/945 [00:00<?, ?B/s][AREADME.md: 100%|██████████| 945/945 [00:00<00:00, 4.82MB/s]
+Repo card metadata block was not found. Setting CardData to empty.
+
+data/train-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B /  111MB            [Adata/train-00000-of-00001.parquet: downloading bytes:           |  0.00B            data/train-00000-of-00001.parquet: downloading bytes: ███████▋  | 85.9MB, 5.90MB/s  
+data/train-00000-of-00001.parquet: reconstructing file: 100%|██████████|  111MB /  111MB, 13.2kB/s  [Adata/train-00000-of-00001.parquet: downloading bytes: ██████████|  111MB, 10.5MB/s  data/train-00000-of-00001.parquet: downloading bytes: ██████████|  111MB, 10.5MB/s  
+data/train-00000-of-00001.parquet: reconstructing file: 100%|██████████|  111MB /  111MB, 10.8MB/s  
+
+Generating train split:   0%|          | 0/720 [00:00<?, ? examples/s][AGenerating train split: 100%|██████████| 720/720 [00:00<00:00, 2650.64 examples/s]
+
+config.json:   0%|          | 0.00/1.17k [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 1.17k/1.17k [00:00<00:00, 4.64MB/s]
+
+tekken.json: reconstructing file:   0%|          |  0.00B / 19.4MB            [Atekken.json: downloading bytes:           |  0.00B            tekken.json: downloading bytes: ██████████| 4.13MB,  405kB/s  tekken.json: downloading bytes: ██████████| 4.13MB,  405kB/s  
+tekken.json: reconstructing file: 100%|██████████| 19.4MB / 19.4MB, 1.91MB/s  
+[transformers] The tokenizer you are loading from 'mistralai/Mistral-Small-3.2-24B-Instruct-2506' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+model.safetensors.index.json:   0%|          | 0.00/57.9k [00:00<?, ?B/s][Amodel.safetensors.index.json: 100%|██████████| 57.9k/57.9k [00:00<00:00, 108MB/s]
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 4.88GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 9.67GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 19.3GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 29.0GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 38.6GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 38.6GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 38.6GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 38.6GB            [A
+Downloading bytes: ▏         |  590MB,   ???B/s  [A
+Reconstructing (incomplete total...):   0%|          | 67.0MB / 38.6GB            [A
+Downloading bytes: ▌         | 2.01GB,  577MB/s  [A
+Downloading bytes: ▌         | 2.13GB, 1.30GB/s  [A
+Downloading bytes: ▌         | 2.13GB, 1.30GB/s  [A
+Reconstructing (incomplete total...):   4%|▍         | 1.60GB / 38.6GB, 58.7MB/s  [A
+Downloading bytes: ▉         | 3.79GB, 1.30GB/s  [A
+Downloading bytes: ▉         | 3.79GB, 1.50GB/s  [A
+Reconstructing (incomplete total...):  10%|█         | 4.00GB / 38.6GB,  864MB/s  [A
+Downloading bytes: █▍        | 5.48GB, 1.50GB/s  [A
+Reconstructing (incomplete total...):  16%|█▌        | 6.01GB / 38.6GB, 1.53GB/s  [A
+Downloading bytes: █▉        | 7.26GB, 1.56GB/s  [A
+Reconstructing (incomplete total...):  20%|██        | 7.88GB / 38.6GB, 1.60GB/s  [A
+Downloading bytes: ██▍       | 9.45GB, 1.63GB/s  [A
+Downloading bytes: ██▍       | 9.45GB, 1.89GB/s  [A
+Reconstructing (incomplete total...):  27%|██▋       | 10.4GB / 38.6GB, 1.58GB/s  [A
+Reconstructing (incomplete total...):  28%|██▊       | 10.7GB / 38.6GB, 2.23GB/s  [A
+Reconstructing (incomplete total...):  28%|██▊       | 10.7GB / 38.6GB, 2.23GB/s  [A
+Downloading bytes: ███       | 11.7GB, 1.89GB/s  [A
+Downloading bytes: ███       | 11.7GB, 2.05GB/s  [A
+Downloading bytes: ███       | 11.7GB, 2.05GB/s  [A
+Reconstructing (incomplete total...):  35%|███▌      | 13.7GB / 38.6GB, 2.23GB/s  [A
+Downloading bytes: ███▋      | 14.2GB, 2.05GB/s  [A
+Downloading bytes: ████▎     | 16.6GB, 2.13GB/s  [A
+Reconstructing (incomplete total...):  42%|████▏     | 16.4GB / 38.6GB, 2.30GB/s  [A
+Reconstructing (incomplete total...):  42%|████▏     | 16.4GB / 38.6GB, 2.07GB/s  [A
+Downloading bytes: █████     | 19.4GB, 2.21GB/s  [A
+Reconstructing (incomplete total...):  55%|█████▍    | 21.1GB / 38.6GB, 2.07GB/s  [A
+Downloading bytes: █████▋    | 22.1GB, 2.37GB/s  [A
+Downloading bytes: █████▋    | 22.1GB, 2.51GB/s  [A
+Reconstructing (incomplete total...):  62%|██████▏   | 24.1GB / 38.6GB, 2.67GB/s  [A
+Reconstructing (incomplete total...):  62%|██████▏   | 24.1GB / 38.6GB, 2.42GB/s  [A
+Downloading bytes: ██████▌   | 25.3GB, 2.51GB/s  [A
+Downloading bytes: ██████▌   | 25.3GB, 2.79GB/s  [A
+Downloading bytes: ██████▌   | 25.3GB, 2.79GB/s  [A
+Reconstructing (incomplete total...):  73%|███████▎  | 28.3GB / 38.6GB, 2.42GB/s  [A
+Fetching 10 files:  10%|█         | 1/10 [00:13<01:58, 13.15s/it][A
+Reconstructing (incomplete total...):  66%|██████▌   | 28.6GB / 43.5GB, 2.75GB/s  [A
+Reconstructing (incomplete total...):  60%|█████▉    | 28.7GB / 48.0GB, 2.75GB/s  [A
+Downloading bytes: █████▊    | 28.2GB, 2.79GB/s  [A
+Reconstructing (incomplete total...):  65%|██████▌   | 31.4GB / 48.0GB, 2.75GB/s  [A
+Reconstructing (incomplete total...):  66%|██████▌   | 31.7GB / 48.0GB, 2.92GB/s  [A
+Downloading bytes: ██████▍   | 31.1GB, 2.75GB/s  [A
+Reconstructing (incomplete total...):  77%|███████▋  | 36.8GB / 48.0GB, 2.92GB/s  [A
+Downloading bytes: ███████▏  | 34.5GB, 2.78GB/s  [A
+Downloading bytes: ███████▏  | 34.5GB, 3.06GB/s  [A
+Downloading bytes: ███████▏  | 34.5GB, 3.06GB/s  [A
+Downloading bytes: ███████▏  | 34.5GB, 3.06GB/s  [A
+Downloading bytes: ███████▉  | 38.2GB, 3.06GB/s  [A
+Reconstructing (incomplete total...):  84%|████████▍ | 40.4GB / 48.0GB, 3.48GB/s  [A
+Reconstructing (incomplete total...):  97%|█████████▋| 46.5GB / 48.0GB, 2.98GB/s  [A
+Fetching 10 files:  40%|████      | 4/10 [00:17<00:22,  3.73s/it][A
+Fetching 10 files: 100%|██████████| 10/10 [00:18<00:00,  1.27s/it][AFetching 10 files: 100%|██████████| 10/10 [00:18<00:00,  1.90s/it]
+
+Downloading bytes: ██████████| 41.1GB, 3.22GB/s  [A
+Download complete: ██████████| 41.1GB, 3.22GB/s  [A
+Reconstruction complete: 100%|██████████| 48.0GB / 48.0GB, 3.74GB/s               [ADownload complete: ██████████| 41.1GB, 3.22GB/s  
+Reconstruction complete: 100%|██████████| 48.0GB / 48.0GB, 3.74GB/s  
+
+Loading weights:   0%|          | 0/585 [00:00<?, ?it/s][A
+Loading weights:   5%|▌         | 32/585 [00:01<00:17, 31.13it/s][A
+Loading weights:  14%|█▎        | 80/585 [00:02<00:12, 40.83it/s][A
+Loading weights:  22%|██▏       | 131/585 [00:03<00:10, 44.47it/s][A
+Loading weights:  31%|███       | 179/585 [00:04<00:08, 45.83it/s][A
+Loading weights:  39%|███▉      | 230/585 [00:05<00:07, 46.95it/s][A
+Loading weights:  49%|████▊     | 285/585 [00:06<00:06, 48.96it/s][A
+Loading weights:  59%|█████▉    | 347/585 [00:07<00:04, 53.12it/s][ALoading weights: 100%|██████████| 585/585 [00:07<00:00, 77.70it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+
+generation_config.json:   0%|          | 0.00/155 [00:00<?, ?B/s][Ageneration_config.json: 100%|██████████| 155/155 [00:00<00:00, 1.26MB/s]
+Traceback (most recent call last):
+  File "/custode/eval_command.py", line 229, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/custode/eval_command.py", line 155, in main
+    preds = em.evaluate(model, items, dtype=args.dtype,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/custode/eval_model.py", line 254, in evaluate
+    enc = _render_batch(proc, batch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/custode/eval_model.py", line 225, in _render_batch
+    texts = [proc.apply_chat_template(_attach_images(it["messages"], im),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py", line 3146, in apply_chat_template
+    chat_template = self.get_chat_template(chat_template, tools)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py", line 3384, in get_chat_template
+    raise ValueError(
+ValueError: Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating
+FAILED=1

@@ -222,3 +222,16 @@ The held-out check confirms the official numbers: the adapter scores 0.694818
 the frozen custode-mixed-eval); it is reported as independent evidence.
 Reported as measured; floor-truncated at 6 decimals, full precision in the JSON
 lines and in eval-heldout-base.txt / eval-heldout-lora.txt.
+
+================================================================================
+MODEL COMPARISON (2026-12-09): scaling alone does not calibrate
+The untrained Ministral-3-14B-Instruct-2512-BF16 (1.75x the parameters of the
+base, same family and prompt template) was scored on the frozen official eval
+with the same command and 3 seeds: coverage@1% = 0.001814 (per-seed 0.000990 /
+0.001979 / 0.002474), silent error over commits 0.256392, documents silent
+0.479325. That is the same failure as the 8B base (coverage@1% 0.000164): a
+larger model is not better calibrated, it is only more fluently wrong. Archivist
+(8B, trained) reaches 0.669470. The gain comes from the training task and the
+calibrated confidence, not from scale.
+Job: HuggingFace Jobs 6b1897cc6c8590431152d70f (1x H200, 982 s).
+Reported as measured, floor-truncated at 6 decimals; full log eval-ministral14.txt.

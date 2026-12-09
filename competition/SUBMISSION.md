@@ -96,7 +96,9 @@ which real ERP should win, so a deployment would have to check it against its ow
 validators. Abstention quality is measured on generated and openly-licensed items,
 not on a production sample. On a disjoint held-out set (588 items, published as
 `massaindustries/archivist-heldout-eval`) the same command gives 0.694818
-(conservative per-seed minimum 0.683598) against 0.000815 for the base.
+(conservative per-seed minimum 0.683598) against 0.000815 for the base. The
+untrained Ministral-3-14B base (1.75× the parameters) scores 0.001814 on the
+same eval vs 0.000164 for the 8B base: scaling alone does not calibrate.
 
 ## Acknowledgment
 

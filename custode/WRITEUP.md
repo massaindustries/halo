@@ -202,6 +202,14 @@ eval does. On that held-out set Archivist scores **0.694818** at the 1% budget
 with silent error 0.107446, and logs/tables/entity/triage stay at 1.000000. The
 model passes an evaluation it was never trained or tuned on.
 
+**Scaling is not the fix.** The untrained `Ministral-3-14B-Instruct-2512-BF16`
+(1.75× the parameters, same family and prompt template) scored on the same
+frozen eval with the same command and 3 seeds achieves **0.001814** at the 1%
+budget — essentially the same failure as the 8B base (0.000164): a larger model
+is not better calibrated, it is only more fluently wrong. Archivist, at 8B,
+reaches 0.669470. The gain comes from the training task and the calibrated
+confidence, not from scale.
+
 ## Where this sits
 
 **The task is a documented one.** Bodensohn et al., *Unveiling Challenges for LLMs
