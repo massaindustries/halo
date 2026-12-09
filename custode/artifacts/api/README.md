@@ -8,7 +8,9 @@ the first run, where a 384-token budget truncated the reasoning models; those
 numbers are not used.
 
 Method: each item's chat messages are sent verbatim to an OpenAI-compatible
-endpoint; the reply is parsed with the submission's `harness.parse_answer`, so a
+endpoint with an 8192-token budget instead of 384, because at 384 the reasoning
+traces of the thinking models consumed the budget and the reply came back empty
+or cut; the reply is parsed with the submission's `harness.parse_answer`, so a
 reply that breaks the strict JSON contract counts as an abstention (parse rate
 in the table). Numbers are floor-truncated at 6 decimals.
 

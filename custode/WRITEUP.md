@@ -78,7 +78,8 @@ Scale is the control and it does not help. The untrained Ministral-3-14B (1.75x
 the parameters, same template) scores 0.001814 at the 1% budget, essentially the
 8B base's 0.000164. Eight API models, including Mistral's flagship
 `mistral-large-4-0`, were scored zero-shot on the same 540 text items (one seed,
-temperature 0.7, a token budget large enough that no reply is cut). The best is
+temperature 0.7, an 8192-token budget instead of the 384 of the first run, which
+cut the reasoning traces before the answer). The best is
 Mistral Medium 3.5 at 0.080495; the flagship Mistral Large 4 0.001548, against
 Archivist's 0.997420. The 753B GLM 5.3 is the instructive one: it commits 99.6%
 of the work and still scores 0.023220, but at a 5% budget its coverage jumps to
