@@ -1,0 +1,14 @@
+== leakage check: published SFT corpus vs official eval ==
+{
+ "sft_rows": 3826,
+ "sft_sources": {
+  "documents": 626,
+  "logs": 1000,
+  "tables": 1000,
+  "entity": 600,
+  "triage": 600
+ },
+ "official_eval_items": 720,
+ "item_id_intersection": [],
+ "official_docs_duplicates_with_identical_gold": []
+}

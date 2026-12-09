@@ -222,11 +222,14 @@ collide. The checks (`custode/artifacts/official-eval-check.txt`) report **zero
 document-key overlap and zero item-id overlap** between the official eval and
 the SFT corpus; the remaining similarity is merchant boilerplate
 (max Jaccard 0.897, mean 0.388) and is identical in the held-out set — it is a
-property of the receipt corpus, not leakage of answers. And the held-out run
-scores 0.694818 against 0.669470 on the official eval, with a per-seed lower
-bound of 0.683598: a model that had overfit its eval would collapse there
-instead of improving. The external models benchmarked below never saw any of
-these items.
+property of the receipt corpus, not leakage of answers. An end-to-end check on
+the **published** corpus (`custode/artifacts/leakage-check.txt`) confirms it: the
+3,826 SFT rows and the 720 eval items share **zero item ids**, and no
+official-eval document is a near-duplicate with identical gold of any training
+document. And the held-out run scores 0.694818 against 0.669470 on the official
+eval, with a per-seed lower bound of 0.683598: a model that had overfit its eval
+would collapse there instead of improving. The external models benchmarked
+below never saw any of these items.
 
 **Scaling is not the fix.** The untrained `Ministral-3-14B-Instruct-2512-BF16`
 (1.75× the parameters, same family and prompt template) scored on the same
