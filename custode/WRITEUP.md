@@ -1,3 +1,5 @@
+![Archivist — data cleaning model for reliable, low-hallucination data](cover.png)
+
 # Archivist
 
 **An on-premise Ministral-3 8B that reads messy enterprise records and abstains
