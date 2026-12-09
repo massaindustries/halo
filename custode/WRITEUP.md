@@ -17,11 +17,15 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 | Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
 | Post | [X](https://x.com/frances23398579/status/2130612319369543713) |
 
-![Coverage at a 1% silent-error budget against model size](size-vs-coverage-v2.png)
+![Coverage against the silent-error budget](coverage-vs-budget-v2.png)
 
-Parameters are the Hub safetensors totals, except Mistral Large 4 (its release
-name, `1T-A52B`). Qwen 3.5 122B, which answered 1 of 540 items, is left out of
-the figure: it is not a valid measurement.
+Coverage against the silent-error budget a deployment can tolerate, on the same
+540 text items. The curves are cliffs, not slopes: each model emits its
+confidence in coarse tiers, so coverage stays near zero until the budget is wide
+enough to admit the whole tier, then jumps. A general model is usable at 3% to
+10%. Archivist holds 0.997420 from a 0.5% budget and falls to 0.359133 at 0.1%,
+where its confidences stop separating right from wrong; at the 1% this
+submission is built around, the best general model resolves 8% of the work.
 
 ## Performance
 
@@ -334,17 +338,13 @@ against its own validators. Arithmetic is out of scope: the model judges meaning
 the pipeline does math. Quality is measured on generated and openly-licensed
 items, not on a production sample.
 
-## How much precision you need
+## The same picture by model size
 
-![Coverage against the silent-error budget](coverage-vs-budget-v2.png)
+![Coverage at a 1% silent-error budget against model size](size-vs-coverage-v2.png)
 
-The same models across the range a deployment might accept. The curves are
-cliffs, not slopes: each model emits its confidence in coarse tiers, so coverage
-stays near zero until the budget is wide enough to admit the whole tier, then
-jumps. A general model is usable at 3% to 10%. Archivist holds 0.997420 from a
-0.5% budget and falls to 0.359133 at 0.1%, where its confidences stop separating
-right from wrong; at the 1% this submission is built around, the best general
-model resolves 8% of the work.
+Parameters are the Hub safetensors totals, except Mistral Large 4 (its release
+name, `1T-A52B`). At a 1% budget the 8.9B adapter sits alone at the top while
+every general model from 31B to 1T stays under 0.08; the best of them is a 128B.
 
 ---
 
