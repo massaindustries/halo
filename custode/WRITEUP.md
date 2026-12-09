@@ -302,7 +302,11 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
   eval jobs `6b14a3badccc34da9455b894`, `6b157290dccc34da94596ee0`,
   `6b1875086c85904311529da1`, `6b188b46126924c4c851b88e`, `6b1897cc6c8590431152d70f`.
 - **HuggingFace Hub**, hosting for model, datasets, writeup Space, trajectories.
-- **OpenRouter**, inference only for the external-model comparison.
+- **Regolo.ai**, inference only, seven API models in the external comparison (540
+  text items each, one seed).
+- **Mistral API**, inference only, for `mistral-large-4-0`, `mistral-medium-3.5`
+  and `mistral-large-2512` on the same items. OpenRouter was tried but its key had
+  a $0.00 per-key limit, so no OpenRouter call is in the results.
 
 ## Where it does not help
 

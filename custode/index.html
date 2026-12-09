@@ -496,7 +496,11 @@ python custode/eval_command.py --model massaindustries/archivist-ministral3-8b
   eval jobs <code>6b14a3badccc34da9455b894</code>, <code>6b157290dccc34da94596ee0</code>,
   <code>6b1875086c85904311529da1</code>, <code>6b188b46126924c4c851b88e</code>, <code>6b1897cc6c8590431152d70f</code>.</li>
 <li><strong>HuggingFace Hub</strong>, hosting for model, datasets, writeup Space, trajectories.</li>
-<li><strong>OpenRouter</strong>, inference only for the external-model comparison.</li>
+<li><strong>Regolo.ai</strong>, inference only, seven API models in the external comparison (540
+  text items each, one seed).</li>
+<li><strong>Mistral API</strong>, inference only, for <code>mistral-large-4-0</code>, <code>mistral-medium-3.5</code>
+  and <code>mistral-large-2512</code> on the same items. OpenRouter was tried but its key had
+  a $0.00 per-key limit, so no OpenRouter call is in the results.</li>
 </ul>
 <h2>Where it does not help</h2>
 <p>One model, one mixed dataset, one submitted adapter; five sources, a bounded field
