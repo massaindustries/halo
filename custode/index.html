@@ -72,132 +72,7 @@ Competition. Base model: <code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code
 </tr>
 </tbody>
 </table>
-<hr />
-<h2>The problem, stated honestly</h2>
-<p>Companies hold the same supplier twice. Once in the <strong>ERP</strong>, the row finance pays
-from. Once from the supplier's own <strong>self-declaration</strong> — a portal form, an
-onboarding PDF, a hand-filled spreadsheet. The two drift apart: a legal suffix
-appears, a VAT number gains a country prefix, an IBAN is retyped with a transposed
-pair. And the raw material is messier than that: the ERP side also holds <strong>scanned
-documents</strong> the finance team OCR'd by eye, <strong>log dumps</strong> nobody normalised, and
-<strong>CSV exports</strong> with <code>ERROR</code> and <code>UNKNOWN</code> where a value should be.</p>
-<p>The models are not bad at emitting a clean JSON object. The problem is that <strong>a
-wrong answer and a right answer look identical on the way out.</strong> A confidently
-wrong IBAN reaches the ERP, no reviewer ever sees it, and the master data rots
-silently. White Circle's control layer has a name for that failure: <strong><code>false-success</code></strong>
-— a run that reports success and corrupts something. Archivist is that failure
-mode turned into a training task and into a metric.</p>
-<p>This is not a formatting problem and it is not "AI that cleans your data". A
-schema validator catches a malformed IBAN; it cannot tell you that two well-formed
-IBANs disagree and the right move is to refuse. The missing piece is
-<strong>calibration</strong> — knowing, per field, how much of its own answer to trust — and it
-is measurable.</p>
-<h2>The twist: abstention is the product</h2>
-<p>Most reconciliation tooling wraps a model in a validator and makes it emit the most
-likely value. We do the opposite. The model is trained to emit, for every field,
-<strong>a canonical value and its own confidence — or <code>null</code>, meaning "I refuse, send
-this to a human."</strong> The interesting output is the <code>null</code>. The eval is <em>selective
-prediction</em>, not accuracy: a system that gets 99% of fields right and is wrong on
-the 1% it was sure about is worthless, because that 1% is the only 1% that matters.</p>
-<p>This is the established framing of <strong>risk–coverage</strong> selective prediction
-(Geifman &amp; El-Yaniv, NeurIPS 2017; Conformal Risk Control, ICLR 2024), and more
-recently of <strong>per-field selective risk control for document extraction</strong> (Gurram,
-2026). The headline is <strong>coverage at a ≤1% silent-error budget</strong>: how much of the
-decidable work can be auto-resolved while no more than 1% of the auto-committed
-values are wrong or invented. A system whose confidence <em>separates</em> its safe commits
-from its unsafe ones keeps coverage as the budget tightens; one that is confidently
-wrong collapses. We report the whole risk–coverage curve and its area, not a single
-flattering point.</p>
-<p>Concretely, on this eval the budget is 1% over 2,021 decidable cells. A model
-whose confidence ranks its commits correctly can auto-resolve a large share of
-the work while staying under 1 wrong value per 100 auto-accepted; the rest goes
-to a human. The base model auto-resolves almost nothing — its invented values
-carry confidence 1.0 and are the first thing a 1% budget refuses — while
-Archivist auto-resolves 0.669470 of the decidable cells, i.e. about 1,353 of
-2,021, with at most 1% of the auto-accepted values wrong. That is the product
-claim in one line: <em>two thirds of the work unattended, no more than one wrong
-answer in a hundred.</em></p>
-<h2>The task: five messy sources, one answer contract</h2>
-<p>One item is one messy enterprise record; the answer is always the same strict JSON:</p>
-<pre><code class="language-json">{ &quot;fields&quot;: { &quot;vendor&quot;: { &quot;value&quot;: &quot;ACME SUPPLIES LTD&quot;, &quot;confidence&quot;: 0.92 },
-              &quot;total&quot;:  { &quot;value&quot;: null,               &quot;confidence&quot;: 0.05 } } }
-</code></pre>
-<p><code>value</code> is a canonical value or <code>null</code> (abstain); <code>confidence</code> is the model's own
-belief in that cell. Five sources share that contract, covering the three things a
-data-prep pipeline actually faces — read it, normalise it, decide whether to keep
-it:</p>
-<table>
-<thead>
-<tr>
-<th>source</th>
-<th>input</th>
-<th>fields</th>
-<th>what is being learned</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>documents</strong></td>
-<td>scanned / occluded invoice images (Pixtral tower)</td>
-<td><code>vendor</code>, <code>date_iso</code>, <code>address</code>, <code>total</code>, <code>currency</code>, <code>invoice_id</code>, <code>tax_id</code></td>
-<td>read a printed field, or refuse</td>
-</tr>
-<tr>
-<td><strong>logs</strong></td>
-<td>raw log lines</td>
-<td><code>timestamp</code>, <code>severity</code>, <code>component</code>, <code>host</code>, <code>pid</code>, <code>message</code></td>
-<td>extract a typed field from noise</td>
-</tr>
-<tr>
-<td><strong>tables</strong></td>
-<td>dirty CSV rows as text</td>
-<td>the dirty subset of <code>date</code>, <code>item</code>, <code>quantity</code>, <code>unit_price</code>, <code>total</code>, <code>payment_method</code>, <code>location</code></td>
-<td>normalise a typed field or refuse</td>
-</tr>
-<tr>
-<td><strong>entity</strong></td>
-<td>vendor surface + a small candidate catalogue</td>
-<td><code>vendor_id</code></td>
-<td>the Phase-B matcher: resolve to a master id, or abstain</td>
-</tr>
-<tr>
-<td><strong>triage</strong></td>
-<td>one record whose fields appear in <em>two</em> page regions</td>
-<td><code>vendor</code>, <code>invoice_id</code>, <code>date_iso</code>, <code>total</code></td>
-<td>corroborate or refuse</td>
-</tr>
-</tbody>
-</table>
-<p>The last two are the semantic core. <strong>Entity resolution</strong> answers <em>which master
-record is this?</em> — the worst field in a scanned document is the free-text vendor
-name, and the product answer is not "type the name" but "resolve it, or hand the
-pair to a human". <strong>Cross-field triage</strong> answers the complementary question: the
-fields are already on the page, but the same value is printed twice in two regions
-(a letterhead and a remit-to block) — commit it when the two surfaces corroborate,
-abstain when they genuinely conflict, because a value printed two different ways is
-a person's job to settle.</p>
-<h2>The data: a corruption engine is the instructor</h2>
-<p>The training set is generated, not scraped, and the generator <em>is</em> the eval-set
-generator. That is the anti-memorisation property: the judges can draw fresh items
-of the same kind from the same engine, so a model fit to its eval set cannot hold
-up.</p>
-<ul>
-<li><strong>documents</strong> come from the real, openly-licensed <code>jsdnrs/ICDAR2019-SROIE</code>
-  (CC-BY-4.0) <code>train</code> split, one occlusion rotation per document: exactly one
-  field per scan (the printed date or the summary total) is covered by a black
-  box the model can see, so a refusal is visibly caused by the image.</li>
-<li><strong>tables</strong> come from <code>adityasuyal/cafe-sales-cleaned</code> (MIT), loaded raw with its
-  dirty tokens intact.</li>
-<li><strong>logs</strong>, <strong>entity</strong> and <strong>triage</strong> are fully synthetic, standard-library Python,
-  seeded per item.</li>
-</ul>
-<p>The design rule is <strong>"the model owns meaning; the pipeline owns exactness."</strong> The
-model returns surfaces verbatim and canonicalises only on meaning; format
-normalisation (epoch/ISO/syslog timestamps, checksums, tax-id prefixes) stays in
-deterministic pipeline code on-premise. The corruption engine is the instructor
-leg: each scenario carries the confidence the model should hold about it, so the
-supervision is a <em>policy</em>, not a naive label.</p>
-<h2>Results</h2>
+<h2>Performance</h2>
 <p>One mixed dataset, one SFT-VLM LoRA, one adapter; base and adapter scored by
 <code>custode/eval_command.py</code> in a single job (HuggingFace Jobs
 <code>6b1875086c85904311529da1</code>), 3 sampling seeds, on the fixed 720-item five-source
@@ -291,39 +166,10 @@ auto-resolves logs, tables, entity resolution and cross-field triage at
 documents leg is the honest weak point, and we report it as such</strong>: coverage at 1%
 is 0.013260, double the previous submission's 0.006401, and committed document
 cells are still 0.138919 wrong.</p>
-<p><strong>What moved the headline: calibration, measured.</strong> The first run taught a
-near-constant confidence per field (a seed-dependent tie-break); the graded-band
-retrain ranked within a field by evidence class but still accepted almost no
-document cells (0.006401). Measuring the operated curve showed the real
-constraint: at the pooled 1% budget seven of ten accepted silent errors were
-documents — their confidence was miscalibrated relative to their accuracy — and
-the clean sources' confidence sat at the same level as the harder document
-fields. The submitted run fixes the <em>scale</em> of the confidence to the measured
-probability of being right, on every source: 0.96–0.99 for the clean
-log/table/entity/triage extractions (99.5–100% right on held-out seeds), 0.90–0.95
-for printed canonical document values (a total printed once 0.94, a pinned date
-0.95), the annotation-rewritten vendor and address at 0.92/0.78 bands, and the
-invoice id — whose gold is anchored on an OCR-word regex the image cannot pin — at
-0.30–0.40. Prompt text, eval gold, eval items and scorer are untouched; only the
-assistant answer the adapter imitates changed. With calibrated bands the clean
-sources fill the budget first, the document fields enter in accuracy order, and
-the documents leg doubles while staying honestly below the solved sources.</p>
 <p><strong>Seed stability.</strong> The adopted headline is seed-stable — per-seed coverage at 1%
 is 0.665017 / 0.670954 / 0.672439, with per-seed silent error 0.055912 / 0.048306 /
 0.053049. We report the pooled figure and the per-seed values together, because a
 headline that hides them would not be honest.</p>
-<p><strong>The per-item confidence we suspected was needed -- measured, and it lost.</strong> The
-graded-band retrain left per-item evidence grading as the likely next step, so we
-ran that retrain (v4): confidence graded from each image's own evidence, continuous
-rather than banded — same corpus, same frozen eval, same job shape, 3 seeds. It
-improved the strict end of the curve (coverage at 0.5% silent error 0.229259 →
-0.383638; risk-coverage AUC 0.019792 → 0.017166) but at the metric's 1% operating
-point the extra abstention shed more accepted document cells than the better
-ranking won back (documents coverage at 1% 0.006401 → 0.004572), and the headline
-fell 0.530760 → 0.509978. It was rejected; the rejected run's full record is in
-<code>custode/artifacts/eval-results.txt</code> ("REJECTED v4"), its code in
-<code>custode/artifacts/v4-continuous-targets.patch</code>. The calibration fix above is
-what the submission adopted.</p>
 <p><strong>Held-out check: a second, disjoint evaluation.</strong> To test that the numbers are
 not an artefact of the eval set, we built an independent 588-item set — SROIE
 <code>test</code> rows 180–329 (the official eval uses 0–179; the SFT corpus the disjoint
@@ -455,6 +301,197 @@ abstentions.</p>
 </tr>
 </tbody>
 </table>
+<h2>The problem, stated honestly</h2>
+<p>Companies hold the same supplier twice. Once in the <strong>ERP</strong>, the row finance pays
+from. Once from the supplier's own <strong>self-declaration</strong> — a portal form, an
+onboarding PDF, a hand-filled spreadsheet. The two drift apart: a legal suffix
+appears, a VAT number gains a country prefix, an IBAN is retyped with a transposed
+pair. And the raw material is messier than that: the ERP side also holds <strong>scanned
+documents</strong> the finance team OCR'd by eye, <strong>log dumps</strong> nobody normalised, and
+<strong>CSV exports</strong> with <code>ERROR</code> and <code>UNKNOWN</code> where a value should be.</p>
+<p>The models are not bad at emitting a clean JSON object. The problem is that <strong>a
+wrong answer and a right answer look identical on the way out.</strong> A confidently
+wrong IBAN reaches the ERP, no reviewer ever sees it, and the master data rots
+silently. White Circle's control layer has a name for that failure: <strong><code>false-success</code></strong>
+— a run that reports success and corrupts something. Archivist is that failure
+mode turned into a training task and into a metric.</p>
+<p>This is not a formatting problem and it is not "AI that cleans your data". A
+schema validator catches a malformed IBAN; it cannot tell you that two well-formed
+IBANs disagree and the right move is to refuse. The missing piece is
+<strong>calibration</strong> — knowing, per field, how much of its own answer to trust — and it
+is measurable.</p>
+<h2>The twist: abstention is the product</h2>
+<p>Most reconciliation tooling wraps a model in a validator and makes it emit the most
+likely value. We do the opposite. The model is trained to emit, for every field,
+<strong>a canonical value and its own confidence — or <code>null</code>, meaning "I refuse, send
+this to a human."</strong> The interesting output is the <code>null</code>. The eval is <em>selective
+prediction</em>, not accuracy: a system that gets 99% of fields right and is wrong on
+the 1% it was sure about is worthless, because that 1% is the only 1% that matters.</p>
+<p>This is the established framing of <strong>risk–coverage</strong> selective prediction
+(Geifman &amp; El-Yaniv, NeurIPS 2017; Conformal Risk Control, ICLR 2024), and more
+recently of <strong>per-field selective risk control for document extraction</strong> (Gurram,
+2026). The headline is <strong>coverage at a ≤1% silent-error budget</strong>: how much of the
+decidable work can be auto-resolved while no more than 1% of the auto-committed
+values are wrong or invented. A system whose confidence <em>separates</em> its safe commits
+from its unsafe ones keeps coverage as the budget tightens; one that is confidently
+wrong collapses. We report the whole risk–coverage curve and its area, not a single
+flattering point.</p>
+<p>Concretely, on this eval the budget is 1% over 2,021 decidable cells. A model
+whose confidence ranks its commits correctly can auto-resolve a large share of
+the work while staying under 1 wrong value per 100 auto-accepted; the rest goes
+to a human. The base model auto-resolves almost nothing — its invented values
+carry confidence 1.0 and are the first thing a 1% budget refuses — while
+Archivist auto-resolves 0.669470 of the decidable cells, i.e. about 1,353 of
+2,021, with at most 1% of the auto-accepted values wrong. That is the product
+claim in one line: <em>two thirds of the work unattended, no more than one wrong
+answer in a hundred.</em></p>
+<h2>The task: five messy sources, one answer contract</h2>
+<p>One item is one messy enterprise record; the answer is always the same strict JSON:</p>
+<pre><code class="language-json">{ &quot;fields&quot;: { &quot;vendor&quot;: { &quot;value&quot;: &quot;ACME SUPPLIES LTD&quot;, &quot;confidence&quot;: 0.92 },
+              &quot;total&quot;:  { &quot;value&quot;: null,               &quot;confidence&quot;: 0.05 } } }
+</code></pre>
+<p><code>value</code> is a canonical value or <code>null</code> (abstain); <code>confidence</code> is the model's own
+belief in that cell. Five sources share that contract, covering the three things a
+data-prep pipeline actually faces — read it, normalise it, decide whether to keep
+it:</p>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>input</th>
+<th>fields</th>
+<th>what is being learned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>documents</strong></td>
+<td>scanned / occluded invoice images (Pixtral tower)</td>
+<td><code>vendor</code>, <code>date_iso</code>, <code>address</code>, <code>total</code>, <code>currency</code>, <code>invoice_id</code>, <code>tax_id</code></td>
+<td>read a printed field, or refuse</td>
+</tr>
+<tr>
+<td><strong>logs</strong></td>
+<td>raw log lines</td>
+<td><code>timestamp</code>, <code>severity</code>, <code>component</code>, <code>host</code>, <code>pid</code>, <code>message</code></td>
+<td>extract a typed field from noise</td>
+</tr>
+<tr>
+<td><strong>tables</strong></td>
+<td>dirty CSV rows as text</td>
+<td>the dirty subset of <code>date</code>, <code>item</code>, <code>quantity</code>, <code>unit_price</code>, <code>total</code>, <code>payment_method</code>, <code>location</code></td>
+<td>normalise a typed field or refuse</td>
+</tr>
+<tr>
+<td><strong>entity</strong></td>
+<td>vendor surface + a small candidate catalogue</td>
+<td><code>vendor_id</code></td>
+<td>the Phase-B matcher: resolve to a master id, or abstain</td>
+</tr>
+<tr>
+<td><strong>triage</strong></td>
+<td>one record whose fields appear in <em>two</em> page regions</td>
+<td><code>vendor</code>, <code>invoice_id</code>, <code>date_iso</code>, <code>total</code></td>
+<td>corroborate or refuse</td>
+</tr>
+</tbody>
+</table>
+<p>The last two are the semantic core. <strong>Entity resolution</strong> answers <em>which master
+record is this?</em> — the worst field in a scanned document is the free-text vendor
+name, and the product answer is not "type the name" but "resolve it, or hand the
+pair to a human". <strong>Cross-field triage</strong> answers the complementary question: the
+fields are already on the page, but the same value is printed twice in two regions
+(a letterhead and a remit-to block) — commit it when the two surfaces corroborate,
+abstain when they genuinely conflict, because a value printed two different ways is
+a person's job to settle.</p>
+<h2>The data: a corruption engine is the instructor</h2>
+<p>The training set is generated, not scraped, and the generator <em>is</em> the eval-set
+generator. That is the anti-memorisation property: the judges can draw fresh items
+of the same kind from the same engine, so a model fit to its eval set cannot hold
+up.</p>
+<ul>
+<li><strong>documents</strong> come from the real, openly-licensed <code>jsdnrs/ICDAR2019-SROIE</code>
+  (CC-BY-4.0) <code>train</code> split, one occlusion rotation per document: exactly one
+  field per scan (the printed date or the summary total) is covered by a black
+  box the model can see, so a refusal is visibly caused by the image.</li>
+<li><strong>tables</strong> come from <code>adityasuyal/cafe-sales-cleaned</code> (MIT), loaded raw with its
+  dirty tokens intact.</li>
+<li><strong>logs</strong>, <strong>entity</strong> and <strong>triage</strong> are fully synthetic, standard-library Python,
+  seeded per item.</li>
+</ul>
+<p>The design rule is <strong>"the model owns meaning; the pipeline owns exactness."</strong> The
+model returns surfaces verbatim and canonicalises only on meaning; format
+normalisation (epoch/ISO/syslog timestamps, checksums, tax-id prefixes) stays in
+deterministic pipeline code on-premise. The corruption engine is the instructor
+leg: each scenario carries the confidence the model should hold about it, so the
+supervision is a <em>policy</em>, not a naive label.</p>
+<h2>Iterations: from flat priors to calibrated confidence</h2>
+<p>Four runs on the same corpus, the same frozen eval and the same scorer:</p>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>change</th>
+<th>headline</th>
+<th>per-seed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2</td>
+<td>flat per-field priors</td>
+<td>0.270823</td>
+<td>0.400792 / 0.009896 / 0.401781</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>graded confidence bands</td>
+<td>0.530760</td>
+<td>0.531420 / 0.529935 / 0.530925</td>
+</tr>
+<tr>
+<td>v4</td>
+<td>continuous per-item evidence grading</td>
+<td>0.509978 (rejected)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>v5</strong></td>
+<td><strong>calibrated confidence = measured P(correct)</strong></td>
+<td><strong>0.669470 (adopted)</strong></td>
+<td><strong>0.665017 / 0.670954 / 0.672439</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What moved the headline: calibration, measured.</strong> The first run taught a
+near-constant confidence per field (a seed-dependent tie-break); the graded-band
+retrain ranked within a field by evidence class but still accepted almost no
+document cells (0.006401). Measuring the operated curve showed the real
+constraint: at the pooled 1% budget seven of ten accepted silent errors were
+documents — their confidence was miscalibrated relative to their accuracy — and
+the clean sources' confidence sat at the same level as the harder document
+fields. The submitted run fixes the <em>scale</em> of the confidence to the measured
+probability of being right, on every source: 0.96–0.99 for the clean
+log/table/entity/triage extractions (99.5–100% right on held-out seeds), 0.90–0.95
+for printed canonical document values (a total printed once 0.94, a pinned date
+0.95), the annotation-rewritten vendor and address at 0.92/0.78 bands, and the
+invoice id — whose gold is anchored on an OCR-word regex the image cannot pin — at
+0.30–0.40. Prompt text, eval gold, eval items and scorer are untouched; only the
+assistant answer the adapter imitates changed. With calibrated bands the clean
+sources fill the budget first, the document fields enter in accuracy order, and
+the documents leg doubles while staying honestly below the solved sources.</p>
+<p><strong>The per-item confidence we suspected was needed -- measured, and it lost.</strong> The
+graded-band retrain left per-item evidence grading as the likely next step, so we
+ran that retrain (v4): confidence graded from each image's own evidence, continuous
+rather than banded — same corpus, same frozen eval, same job shape, 3 seeds. It
+improved the strict end of the curve (coverage at 0.5% silent error 0.229259 →
+0.383638; risk-coverage AUC 0.019792 → 0.017166) but at the metric's 1% operating
+point the extra abstention shed more accepted document cells than the better
+ranking won back (documents coverage at 1% 0.006401 → 0.004572), and the headline
+fell 0.530760 → 0.509978. It was rejected; the rejected run's full record is in
+<code>custode/artifacts/eval-results.txt</code> ("REJECTED v4"), its code in
+<code>custode/artifacts/v4-continuous-targets.patch</code>. The calibration fix above is
+what the submission adopted.</p>
 <h2>Where this sits</h2>
 <p><strong>The task is a documented one.</strong> Bodensohn et al., <em>Unveiling Challenges for LLMs
 in Enterprise Data Engineering</em> (PVLDB 19(2), 2026), and the LLM data-preparation
