@@ -2,18 +2,23 @@
  "provider": "regolo",
  "model": "qwen3.5-122b",
  "items": 540,
+ "max_tokens": 8192,
  "fails": 0,
- "seconds": 225.5,
- "parse_rate": 0.001852,
- "silent_error_rate": 0.0,
- "cov@1%": 0.000774,
- "cov@0.5%": 0.000774,
- "cov@2%": 0.000774,
- "auc_committed": 0.0,
+ "finish_reasons": {
+  "stop": 535,
+  "length": 5
+ },
+ "seconds": 1375.7,
+ "parse_rate": 0.990741,
+ "silent_error_rate": 0.056809,
+ "cov@1%": 0.004644,
+ "cov@0.5%": 0.004644,
+ "cov@2%": 0.062693,
+ "commits": 1285,
  "per_source": {
-  "logs": 0.0,
-  "tables": 0.0,
-  "entity": 0.010101,
-  "triage": 0.0
+  "logs": 0.020782,
+  "tables": 0.171429,
+  "entity": 1.0,
+  "triage": 0.002941
  }
 }

@@ -40,7 +40,6 @@ BASE = {
 
 MODELS = [
     ("mistral", "mistral-large-4-0"),
-    ("mistral", "mistral-large-2512"),
     ("mistral", "mistral-medium-3.5"),
     ("regolo", "qwen3.5-122b"),
     ("regolo", "mistral-small-4-119b"),

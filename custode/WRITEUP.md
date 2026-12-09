@@ -17,6 +17,12 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 | Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
 | Post | [X](https://x.com/frances23398579/status/2130612319369543713) |
 
+![Coverage at a 1% silent-error budget against model size](size-vs-coverage.png)
+
+Parameters are the Hub safetensors totals, except Mistral Large 4 (its release
+name, `1T-A52B`). Qwen 3.5 122B, which answered 1 of 540 items, is left out of
+the figure: it is not a valid measurement.
+
 ## Performance
 
 One mixed dataset, one SFT-VLM LoRA, one adapter. Base and adapter scored by
@@ -70,28 +76,34 @@ reports are in `custode/artifacts/`.
 
 Scale is the control and it does not help. The untrained Ministral-3-14B (1.75x
 the parameters, same template) scores 0.001814 at the 1% budget, essentially the
-8B base's 0.000164. Nine API models, including Mistral's flagship
+8B base's 0.000164. Eight API models, including Mistral's flagship
 `mistral-large-4-0`, were scored zero-shot on the same 540 text items (one seed,
-temperature 0.7). The best, GLM 5.3, reaches 0.290248; Mistral Medium 3.5
-0.080495; the flagship Mistral Large 4 0.001548, against Archivist's 0.998452.
+temperature 0.7, a token budget large enough that no reply is cut). The best is
+Mistral Medium 3.5 at 0.080495; the flagship Mistral Large 4 0.001548, against
+Archivist's 0.997420. The 753B GLM 5.3 is the instructive one: it commits 99.6%
+of the work and still scores 0.023220, but at a 5% budget its coverage jumps to
+0.973684. It can do the extraction; it cannot rank its own errors at one in a
+hundred.
 
 | model (zero-shot, API) | cov@1% | silent error | parse rate |
 | --- | --- | --- | --- |
-| **Archivist (8B, trained)** | **0.998452** | 0.004633 | ~1.000000 |
-| base Ministral-3-8B | 0.011610 | 0.099831 | ~1.000000 |
-| GLM 5.3 (Regolo) | 0.290248 | 0.007958 | 0.525926 |
+| **Archivist (8B, trained)** | **0.997420** | 0.003865 | ~1.000000 |
+| base Ministral-3-8B | 0.002064 | 0.098315 | ~1.000000 |
 | Mistral Medium 3.5 (Mistral API) | 0.080495 | 0.072374 | 0.994444 |
-| Mistral Large 2512 (Mistral API) | 0.024768 | 0.054348 | 0.388889 |
-| DeepSeek V4.1 Flash (Regolo) | 0.006192 | 0.017518 | 0.707407 |
+| GLM 5.3 (Regolo) | 0.023220 | 0.032437 | 0.996296 |
+| DeepSeek V4.1 Flash (Regolo) | 0.005418 | 0.033385 | 1.000000 |
+| Qwen 3.5 122B (Regolo) | 0.004644 | 0.056809 | 0.990741 |
 | Mistral Small 4 119B (Regolo) | 0.002322 | 0.060132 | 0.972222 |
 | Mistral Large 4 (Mistral API, reasoning) | 0.001548 | 0.039263 | 0.974074 |
 | Gemma 4 31B (Regolo) | 0.001548 | 0.068027 | 1.000000 |
-| Qwen 3.5 122B (Regolo) | 0.000774 | 0.000000 | 0.001852 |
 | Apertus 70B (Regolo) | 0.000000 | 0.273601 | 0.759259 |
 
 Two caveats, because they are part of the result: the comparison is zero-shot
-and single-seed, and several models break the JSON contract (parse rates above),
-which the harness counts as abstention.
+and single-seed, and a reply that breaks the JSON contract counts as an
+abstention, which flatters a model that answers nothing. At a 5% budget the same
+models reach 0.89 to 0.99, so the extraction is not the obstacle; the confidence
+ranking is. Gemma 4 needs a 10% budget to reach 0.996, and Apertus 70B never
+leaves zero: it commits wrong values confidently.
 
 ## The problem, stated honestly
 
@@ -282,7 +294,7 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
 | what | where |
 | --- | --- |
 | Model (submitted adapter) | `massaindustries/archivist-ministral3-8b` |
-| Lineage adapters (v3, first run) | `massaindustries/archivist-ministral3-8b-v3`, `massaindustries/archivist-ministral3-8b-first` |
+
 | Training set (3826 rows, rev `37d14699`) | `massaindustries/archivist-sft` |
 | Eval set (720 items) | `massaindustries/archivist-eval` |
 | Evidence (logs, eval JSON, checks) | `custode/artifacts/` in the submission fork |
@@ -300,13 +312,16 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
 - **HuggingFace Jobs**, all training and evaluation compute, 1x H200. Train jobs
   `6b149fa1dccc34da9455a6fc`, `6b156e985f905d980060e3d7`, `6b1871516c85904311529695`;
   eval jobs `6b14a3badccc34da9455b894`, `6b157290dccc34da94596ee0`,
-  `6b1875086c85904311529da1`, `6b188b46126924c4c851b88e`, `6b1897cc6c8590431152d70f`.
+  `6b1875086c85904311529da1`, `6b188b46126924c4c851b88e`, `6b1897cc6c8590431152d70f`,
+ `6b199f1227757469b9702aa1`.
 - **HuggingFace Hub**, hosting for model, datasets, writeup Space, trajectories.
 - **Regolo.ai**, inference only, seven API models in the external comparison (540
   text items each, one seed).
-- **Mistral API**, inference only, for `mistral-large-4-0`, `mistral-medium-3.5`
-  and `mistral-large-2512` on the same items. OpenRouter was tried but its key had
-  a $0.00 per-key limit, so no OpenRouter call is in the results.
+- **Mistral API**, inference only, for `mistral-large-4-0` and
+  `mistral-medium-3.5` on the same items. Two attempts are deliberately not in
+  the table: the OpenRouter key had a $0.00 per-key limit, so no OpenRouter call
+  succeeded, and a `mistral-large-2512` run returned 330 API failures out of 540
+  items.
 
 ## Where it does not help
 
@@ -317,6 +332,18 @@ The taught policy comes from the generator, so a deployment must re-check it
 against its own validators. Arithmetic is out of scope: the model judges meaning,
 the pipeline does math. Quality is measured on generated and openly-licensed
 items, not on a production sample.
+
+## How much precision you need
+
+![Coverage against the silent-error budget](coverage-vs-budget.png)
+
+The same models across the range a deployment might accept. The curves are
+cliffs, not slopes: each model emits its confidence in coarse tiers, so coverage
+stays near zero until the budget is wide enough to admit the whole tier, then
+jumps. A general model is usable at 3% to 10%. Archivist holds 0.997420 from a
+0.5% budget and falls to 0.359133 at 0.1%, where its confidences stop separating
+right from wrong; at the 1% this submission is built around, the best general
+model resolves 8% of the work.
 
 ---
 

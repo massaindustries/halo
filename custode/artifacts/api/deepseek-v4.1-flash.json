@@ -2,18 +2,22 @@
  "provider": "regolo",
  "model": "deepseek-v4.1-flash",
  "items": 540,
+ "max_tokens": 8192,
  "fails": 0,
- "seconds": 236.5,
- "parse_rate": 0.707407,
- "silent_error_rate": 0.017518,
- "cov@1%": 0.006192,
- "cov@0.5%": 0.006192,
- "cov@2%": 0.529412,
- "auc_committed": 0.015316,
+ "finish_reasons": {
+  "stop": 540
+ },
+ "seconds": 455.2,
+ "parse_rate": 1.0,
+ "silent_error_rate": 0.033385,
+ "cov@1%": 0.005418,
+ "cov@0.5%": 0.005418,
+ "cov@2%": 0.005418,
+ "commits": 1288,
  "per_source": {
-  "logs": 0.53912,
-  "tables": 0.228571,
-  "entity": 0.979798,
-  "triage": 0.011765
+  "logs": 0.633252,
+  "tables": 0.2,
+  "entity": 1.0,
+  "triage": 0.023529
  }
 }
