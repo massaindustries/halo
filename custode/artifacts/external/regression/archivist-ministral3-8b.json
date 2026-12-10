@@ -1,0 +1,39 @@
+{
+ "model": "massaindustries/archivist-ministral3-8b",
+ "n": 400,
+ "correct": 308,
+ "accuracy": 0.77,
+ "seconds": 41.0,
+ "samples": [
+  {
+   "id": "mmlu-0",
+   "got": "B",
+   "want": "B",
+   "text": "B"
+  },
+  {
+   "id": "mmlu-1",
+   "got": "D",
+   "want": "D",
+   "text": "D"
+  },
+  {
+   "id": "mmlu-2",
+   "got": "C",
+   "want": "C",
+   "text": "C"
+  },
+  {
+   "id": "mmlu-3",
+   "got": "C",
+   "want": "C",
+   "text": "C"
+  },
+  {
+   "id": "mmlu-4",
+   "got": "D",
+   "want": "D",
+   "text": "D"
+  }
+ ]
+}

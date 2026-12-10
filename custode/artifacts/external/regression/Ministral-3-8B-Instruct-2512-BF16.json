@@ -1,0 +1,39 @@
+{
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "n": 400,
+ "correct": 312,
+ "accuracy": 0.78,
+ "seconds": 28.3,
+ "samples": [
+  {
+   "id": "mmlu-0",
+   "got": "B",
+   "want": "B",
+   "text": "B"
+  },
+  {
+   "id": "mmlu-1",
+   "got": "D",
+   "want": "D",
+   "text": "D"
+  },
+  {
+   "id": "mmlu-2",
+   "got": "C",
+   "want": "C",
+   "text": "C"
+  },
+  {
+   "id": "mmlu-3",
+   "got": "C",
+   "want": "C",
+   "text": "C"
+  },
+  {
+   "id": "mmlu-4",
+   "got": "D",
+   "want": "D",
+   "text": "D"
+  }
+ ]
+}
