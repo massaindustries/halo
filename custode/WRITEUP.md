@@ -15,7 +15,7 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 | Eval set (official) | [`custode-mixed-eval`](https://huggingface.co/datasets/massaindustries/archivist-eval) |
 | Held-out eval | [`archivist-heldout-eval`](https://huggingface.co/datasets/massaindustries/archivist-heldout-eval) |
 | Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
-| Post | [X](https://x.com/frances23398579/status/2130612319369543713) |
+| Post | [X](https://x.com/frances23398579/status/2130985673918128288) |
 
 ![Coverage against the silent-error budget](coverage-vs-budget-v2.png)
 
