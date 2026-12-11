@@ -294,6 +294,10 @@ python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF
 python custode/eval_command.py --model massaindustries/archivist-ministral3-8b
 ```
 
+Both sides were run from a clean clone of the public fork on the competition image
+(`hopper-1.3.0`) on one H100: base 15.2 min, adapter 18.2 min. The rerun path is
+verified, not promised.
+
 Training ran with Halo on one H100 (Modal, 4,754 rows, 595 steps):
 
 ```bash
