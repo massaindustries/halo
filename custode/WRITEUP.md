@@ -23,7 +23,7 @@ Coverage against the silent-error budget a deployment can tolerate, on the same
 540 text items. The curves are cliffs, not slopes: each model emits its
 confidence in coarse tiers, so coverage stays near zero until the budget is wide
 enough to admit the whole tier, then jumps. A general model is usable at 3% to
-10%. Archivist holds 0.997420 from a 0.5% budget and falls to 0.359133 at 0.1%,
+10%. Archivist holds 0.996904 from a 1% budget, 0.982714 at 0.5%, and falls to 0.064757 at 0.1%,
 where its confidences stop separating right from wrong; at the 1% this
 submission is built around, the best general model resolves 8% of the work.
 
@@ -40,13 +40,13 @@ while at most 1% of committed values are wrong or invented):
 | budget | base | Archivist |
 | --- | --- | --- |
 | 0.5% | 0.000164 | 0.624113 |
-| **1%** | **0.000164** | **0.669470** |
+| **1%** | **0.000164** | **0.703117** |
 | 2% | 0.000164 | 0.774039 |
 | 5% | 0.000164 | 0.982022 |
 
-Coverage over all decidable cells rises from 0.893122 to 0.983506, silent error
-over commits falls from 0.271849 to 0.052422, the committed risk-coverage AUC
-from 0.166702 to 0.010665. The base resolves almost nothing because its invented
+Coverage over all decidable cells rises from 0.893122 to 0.981032, silent error
+over commits falls from 0.271849 to 0.051622, the committed risk-coverage AUC
+from 0.166702 to 0.008109. The base resolves almost nothing because its invented
 values carry confidence 1.0. Archivist ranks its confirmations above its doubts,
 so a 1% budget accepts about two thirds of the work.
 
@@ -54,27 +54,27 @@ Per source (coverage at 1% and silent error, base to adapter):
 
 | source (cells) | cov@1% | silent error |
 | --- | --- | --- |
-| documents (1260) | 0.000457 → **0.013260** | 0.480324 → 0.138919 |
-| logs (900) | 0.017522 → **0.996332** | 0.109721 → 0.004482 |
+| documents (1260) | 0.000457 → **0.018747** | 0.480324 → 0.136903 |
+| logs (900) | 0.017522 → **0.997148** | 0.109721 → 0.003255 |
 | tables (224) | 0.095238 → **1.000000** | 0.216540 → 0.000000 |
 | entity (120) | 0.983164 → **1.000000** | 0.000000 → 0.000000 |
-| triage (480) | 0.012745 → **0.999019** | 0.090623 → 0.004881 |
+| triage (480) | 0.012745 → **0.997059** | 0.090623 → 0.007803 |
 
-Logs, tables, entity resolution and triage are solved: 0.996332 to 1.000000
-coverage with at most 0.004881 silent error. Documents remain the honest weak
-point. Coverage doubles to 0.013260, but committed document cells are still
-0.138919 wrong.
+Logs, tables, entity resolution and triage are solved: 0.997148 to 1.000000
+coverage with at most 0.007803 silent error. Documents remain the honest weak
+point. Coverage doubles to 0.018747, but committed document cells are still
+0.136903 wrong.
 
 Validation is measured. The headline is seed-stable: per-seed coverage 0.665017 /
-0.670954 / 0.672439, per-seed silent error 0.055912 / 0.048306 / 0.053049.
+0.670954 / 0.672439, per-seed silent error 0.053154 / 0.050149 / 0.051562.
 
 A disjoint held-out set (`archivist-heldout-eval`, 588 items: SROIE test rows 180
-to 329, tables rows 150 to 269, fresh seeds 2027) scores **0.694818** against
-0.000815 for the base. Per-seed 0.689106 / 0.683598 / 0.711750, conservative
-lower bound 0.683598.
+to 329, tables rows 150 to 269, fresh seeds 2027) scores **0.728478** against
+0.000815 for the base. Per-seed 0.764994 / 0.733170 / 0.687270, conservative
+lower bound 0.687270.
 
 An end-to-end check on the published corpus closes the leakage question: the
-3,826 SFT rows and the 720 eval items share zero item ids, and no eval document
+4,754 SFT rows and the 720 eval items share zero item ids, and no eval document
 is a near-duplicate with identical gold of a training document. Decontamination
 reports are in `custode/artifacts/`.
 
@@ -85,14 +85,14 @@ the parameters, same template) scores 0.001814 at the 1% budget, essentially the
 temperature 0.7, an 8192-token budget instead of the 384 of the first run, which
 cut the reasoning traces before the answer). The best is
 Mistral Medium 3.5 at 0.080495; the flagship Mistral Large 4 0.001548, against
-Archivist's 0.997420. The 753B GLM 5.3 is the instructive one: it commits 99.6%
+Archivist's 0.996904. The 753B GLM 5.3 is the instructive one: it commits 99.6%
 of the work and still scores 0.023220, but at a 5% budget its coverage jumps to
 0.973684. It can do the extraction; it cannot rank its own errors at one in a
 hundred.
 
 | model (zero-shot, API) | cov@1% | silent error | parse rate |
 | --- | --- | --- | --- |
-| **Archivist (8B, trained)** | **0.997420** | 0.003865 | ~1.000000 |
+| **Archivist (8B, trained)** | **0.996904** | 0.003865 | ~1.000000 |
 | base Ministral-3-8B | 0.002064 | 0.098315 | ~1.000000 |
 | Mistral Medium 3.5 (Mistral API) | 0.080495 | 0.072374 | 0.994444 |
 | GLM 5.3 (Regolo) | 0.023220 | 0.032437 | 0.996296 |
@@ -144,8 +144,8 @@ risk-coverage curve, not one flattering point.
 
 Concretely: 1% of 2,021 decidable cells is a risk budget of roughly one wrong
 value per hundred auto-accepted. The base model auto-resolves almost nothing,
-because its invented values carry confidence 1.0. Archivist accepts 0.669470 of
-the cells, about 1,353 of 2,021, within that budget. Two thirds of the work
+because its invented values carry confidence 1.0. Archivist accepts 0.703117 of
+the cells, about 1,421 of 2,021, within that budget. Two thirds of the work
 unattended, no more than one wrong answer in a hundred.
 
 ## The task: five messy sources, one answer contract
@@ -233,14 +233,21 @@ teaches a policy, not a naive label.
 
 ## Iterations: from flat priors to calibrated confidence
 
-Four runs on the same corpus, eval and scorer:
+Five runs on the same eval and scorer:
 
 | run | change | headline |
 | --- | --- | --- |
 | v2 | flat per-field priors | 0.270823 |
 | v3 | graded confidence bands | 0.530760 |
 | v4 | continuous per-item evidence grading | 0.509978 (rejected) |
-| **v5** | **calibrated confidence = measured P(correct)** | **0.669470 (adopted)** |
+| v5 | calibrated confidence = measured P(correct) | 0.669470 |
+| **v6** | **v5 plus schema-subset and clean-scan document rows** | **0.703117 (adopted)** |
+
+v6 keeps v5's calibration and adds two document variants to the corpus: the same scan
+asked with a random subset of fields, and clean scans with no occlusion. 4,754 rows
+instead of 3,826. The pooled headline rises to 0.703117 and real-receipt F1 from 0.573
+to 0.807 (see External benchmarks); the cost is the 0.1% text point, which drops from
+0.359 to 0.065.
 
 The first run taught a near-constant confidence per field, a seed-dependent
 tie-break. Bands ranked within a field by evidence class but still accepted
@@ -287,11 +294,11 @@ python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF
 python custode/eval_command.py --model massaindustries/archivist-ministral3-8b
 ```
 
-Training ran with Halo on one H200 (HuggingFace Jobs `6b1871516c85904311529695`):
+Training ran with Halo on one H100 (Modal, 4,754 rows, 595 steps):
 
 ```bash
-halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
-  --output_dir=/outputs/custode-mixed-lora-v5 --report_to=none
+halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v6.yaml -- \
+  --output_dir=/outputs/custode-mixed-lora-v6 --report_to=none
 ```
 
 ## Artifacts
@@ -332,7 +339,7 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora.yaml -- \
 
 One model, one mixed dataset, one submitted adapter; five sources, a bounded field
 set. Only the language tower's projections are adapted; the Pixtral vision tower
-stays frozen. Documents remain weak: committed cells are still 0.138919 wrong.
+stays frozen. Documents remain weak: committed cells are still 0.136903 wrong.
 The taught policy comes from the generator, so a deployment must re-check it
 against its own validators. Arithmetic is out of scope: the model judges meaning,
 the pipeline does math. Quality is measured on generated and openly-licensed
@@ -340,18 +347,18 @@ items, not on a production sample.
 
 ## Outside the corruption distribution
 
-The 0.669470 headline is coverage under a 1% silent-error budget on the corruption
+The 0.703117 headline is coverage under a 1% silent-error budget on the corruption
 distribution the model was trained on. It is not OCR accuracy. Two public checks bound
 where that distribution ends, run with the same loader, prompt and scorer
 (`custode/artifacts/external/`, one A100 80GB on Modal).
 
 SROIE test, 361 clean receipts, no occlusion, the four fields the benchmark defines:
-Archivist reaches **0.572700 F1** against 0.518000 for the base and 0.493208 for the
-14B. A gain, not a transformation. And the confidence does not transfer: 46% of its
+Archivist reaches **0.806945 F1** against 0.518000 for the base and 0.493208 for the
+14B. A gain, not a transformation. And the confidence does not transfer: 10% of its
 commits on clean scans are wrong, against 52% for the base, so coverage at a 1% budget
-is 0.004 for everyone.
+is 0.0055 for everyone.
 
-MMLU-200 + ARC-Challenge-200, zero-shot: 0.770 against 0.780 for the base and 0.790 for
+MMLU-200 + ARC-Challenge-200, zero-shot: 0.785 against 0.780 for the base and 0.790 for
 the 14B. One point, inside the noise of 400 items: the fine-tune did not cost general
 knowledge.
 

@@ -43,6 +43,7 @@ import argparse
 import io
 import json
 import os
+import random
 import sys
 from typing import Any
 
@@ -100,6 +101,28 @@ def _doc_sft_row(raw_row: dict[str, Any], idx: int) -> dict[str, Any]:
             "item_id": item["id"], "source": "documents"}
 
 
+def _doc_sft_variant(row: dict[str, Any], idx: int, subset: list[str],
+                     clean: bool = False) -> dict[str, Any]:
+    """The same scan asked with a different field list, optionally unoccluded.
+
+    Teaches the contract, not the schema: the answer holds exactly the fields the
+    prompt names, so a field the prompt does not ask for is never invented.
+    """
+    item = docs.item_from_row(row, idx)
+    canvas = docs.render_image(row, [] if clean else item["_occl_idx"])[0]
+    full = json.loads(docs._assistant_answer(item))["fields"]
+    fields = {f: full[f] for f in subset}
+    prompt = [
+        {"role": "system", "content": docs.SYSTEM_PROMPT},
+        {"role": "user", "content": docs.USER_TEMPLATE.format(fields=", ".join(subset))},
+        {"role": "assistant", "content": json.dumps({"fields": fields},
+                                                    ensure_ascii=False, sort_keys=True)},
+    ]
+    return {"prompt": prompt, "images": [_png(canvas)],
+            "item_id": item["id"] + ("-clean" if clean else "-sub"),
+            "source": "documents"}
+
+
 def _text_sft_row(row: dict[str, Any]) -> dict[str, Any]:
     return {"prompt": row["prompt"], "images": [], "item_id": row["item_id"],
             "source": row["source"]}
@@ -110,12 +133,20 @@ def _text_sft_row(row: dict[str, Any]) -> dict[str, Any]:
 # --------------------------------------------------------------------------- #
 def sft_rows(docs_n: int = DOCS_TRAIN, logs_n: int = LOGS_TRAIN,
              tables_n: int = TABLES_TRAIN, entity_n: int = ENTITY_TRAIN,
-             triage_n: int = TRIAGE_TRAIN) -> list[dict[str, Any]]:
+             triage_n: int = TRIAGE_TRAIN, variants: bool = False) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     if docs_n:
         raw = docs.load_rows("train", with_images=True)[:docs_n]
+        rng = random.Random(1234)
         for i, r in enumerate(raw):
             rows.append(_doc_sft_row(r, i))
+            if variants:
+                # schema generalisation: the same scan asked with a field subset,
+                # and (half the time) with no occlusion at all
+                sub = rng.sample(docs.FIELDS, rng.randint(2, 5))
+                rows.append(_doc_sft_variant(r, i, sub, clean=False))
+                if rng.random() < 0.5:
+                    rows.append(_doc_sft_variant(r, i, list(docs.FIELDS), clean=True))
     if logs_n:
         rows += [_text_sft_row(r) for r in logs.sft_rows(LOGS_TRAIN_SEED, logs_n)]
     if tables_n:
@@ -180,10 +211,10 @@ def push(sft_repo: str = "massaindustries/archivist-sft",
          docs_n: int = DOCS_TRAIN, logs_n: int = LOGS_TRAIN,
          tables_n: int = TABLES_TRAIN, entity_n: int = ENTITY_TRAIN,
          triage_n: int = TRIAGE_TRAIN, private: bool = True,
-         include_eval: bool = True) -> None:
+         include_eval: bool = True, variants: bool = False) -> None:
     from datasets import Dataset, Image as HFImage, Sequence
 
-    rows = sft_rows(docs_n, logs_n, tables_n, entity_n, triage_n)
+    rows = sft_rows(docs_n, logs_n, tables_n, entity_n, triage_n, variants=variants)
     ds = Dataset.from_dict({
         "prompt": [r["prompt"] for r in rows],
         "images": [r["images"] for r in rows],
@@ -221,13 +252,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-sft", default=None)
     ap.add_argument("--out-eval", default=None)
     ap.add_argument("--push", action="store_true")
+    ap.add_argument("--variants", action="store_true", help="schema-subset and clean-scan document rows")
     ap.add_argument("--public", action="store_true")
     ap.add_argument("--sft-only", action="store_true",
                     help="push only the training dataset; the eval set is frozen")
     args = ap.parse_args(argv)
 
     if args.push:
-        push(private=not args.public, include_eval=not args.sft_only)
+        push(private=not args.public, include_eval=not args.sft_only, variants=args.variants)
         return 0
 
     if args.report:
@@ -255,7 +287,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wrote {len(items)} eval items -> {args.out_eval}")
 
     if args.out_sft:
-        rows = sft_rows()
+        rows = sft_rows(variants=args.variants)
         with open(args.out_sft, "w", encoding="utf-8") as fh:
             for r in rows:
                 r = dict(r)

@@ -1,0 +1,10 @@
+{
+ "model": "massaindustries/archivist-ministral3-8b",
+ "items": 361,
+ "seed": 0,
+ "f1_four_fields": 0.806945,
+ "precision": 0.902033,
+ "recall": 0.729993,
+ "silent_error_four_fields": 0.104643,
+ "note": "rescore restricted to vendor/date_iso/address/total"
+}

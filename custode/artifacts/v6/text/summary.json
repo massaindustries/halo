@@ -1,0 +1,20 @@
+{
+ "model": "massaindustries/archivist-ministral3-8b",
+ "items": 540,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "max_tokens": 384,
+ "batch": 16,
+ "coverage_at_0.01": 0.996904,
+ "coverage_at_0.005": 0.982714,
+ "silent_error_rate": 0.004379,
+ "parse_rate": 1.0,
+ "per_seed_coverage_at_0.01": [
+  0.997678,
+  0.997678,
+  0.995356
+ ]
+}
