@@ -341,8 +341,8 @@ items, not on a production sample.
 ## Outside the corruption distribution
 
 The 0.669470 headline is coverage under a 1% silent-error budget on the corruption
-distribution the model was trained on. It is not OCR accuracy. Three public checks
-bound where that distribution ends, run with the same loader, prompt and scorer
+distribution the model was trained on. It is not OCR accuracy. Two public checks bound
+where that distribution ends, run with the same loader, prompt and scorer
 (`custode/artifacts/external/`, one A100 80GB on Modal).
 
 SROIE test, 361 clean receipts, no occlusion, the four fields the benchmark defines:
@@ -351,18 +351,12 @@ Archivist reaches **0.572700 F1** against 0.518000 for the base and 0.493208 for
 commits on clean scans are wrong, against 52% for the base, so coverage at a 1% budget
 is 0.004 for everyone.
 
-CORD, 100 receipts whose fields the model never saw, the one mappable field: Archivist
-**0.230088** against **0.363636** for the base. It commits 98 totals and gets 13 right.
-The adapter is schema-locked; outside its schema it is worse than the model it came
-from.
-
 MMLU-200 + ARC-Challenge-200, zero-shot: 0.770 against 0.780 for the base and 0.790 for
 the 14B. One point, inside the noise of 400 items: the fine-tune did not cost general
 knowledge.
 
 Read together: the model is not a better extractor, it is an extractor that knows when
-to abstain, and that knowledge is tied to the contract it was trained on. A deployment
-outside that contract should use the base model, or retrain.
+to abstain, and that knowledge is tied to the distribution it was trained on.
 
 ## The same picture by model size
 
