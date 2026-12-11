@@ -11,7 +11,7 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 | Model (8B LoRA, submitted) | [`archivist-ministral3-8b`](https://huggingface.co/massaindustries/archivist-ministral3-8b) |
 | Code (public fork, branch `work`) | [`massaindustries/halo`](https://github.com/massaindustries/halo/tree/work) |
 | Manifest | [`competition/submission.yaml`](https://github.com/massaindustries/halo/blob/work/competition/submission.yaml) |
-| Training set | [`custode-mixed-sft` @ `37d14699`](https://huggingface.co/datasets/massaindustries/archivist-sft/tree/37d14699d30651e4789373ad87b8de3a409badf2) |
+| Training set | [`archivist-sft-v6`](https://huggingface.co/datasets/massaindustries/archivist-sft-v6) |
 | Eval set (official) | [`custode-mixed-eval`](https://huggingface.co/datasets/massaindustries/archivist-eval) |
 | Held-out eval | [`archivist-heldout-eval`](https://huggingface.co/datasets/massaindustries/archivist-heldout-eval) |
 | Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
@@ -307,7 +307,7 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v6.yaml -- 
 | --- | --- |
 | Model (submitted adapter) | `massaindustries/archivist-ministral3-8b` |
 
-| Training set (3826 rows, rev `37d14699`) | `massaindustries/archivist-sft` |
+| Training set (4,754 rows) | `massaindustries/archivist-sft-v6` |
 | Eval set (720 items) | `massaindustries/archivist-eval` |
 | Evidence (logs, eval JSON, checks) | `custode/artifacts/` in the submission fork |
 | Code | `custode/` in the submission fork |

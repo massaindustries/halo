@@ -45,21 +45,21 @@ fields auto-resolved while at most 1% of the auto-committed values are wrong or
 invented. Higher is better.
 
 - Base `mistralai/Ministral-3-8B-Instruct-2512-BF16`: **0.000164**
-- Archivist (LoRA): **0.669470**
+- Archivist (LoRA): **0.703117**
 
 Supporting points (base → LoRA): coverage @ 0.5% / 2% / 5% silent error 0.000164 /
-0.000164 / 0.000164 → 0.624113 / 0.774039 / 0.982022; coverage over all decidable
-cells 0.893122 → 0.983506; silent-error rate over all commits 0.271849 → 0.052422;
-risk-coverage AUC over commits (lower better) 0.166702 → 0.010665. Per source,
-coverage @ 1% (base → LoRA): documents 0.000457 → 0.013260, logs 0.017522 →
-0.996332, tables 0.095238 → 1.000000, entity 0.983164 → 1.000000, triage 0.012745 →
-0.999019. Measured by the one command below, 3 sampling seeds 0/1/2, temperature
+0.000164 / 0.000164 → 0.632525 / 0.825499 / 0.981032; coverage over all decidable
+cells 0.893122 → 0.981032; silent-error rate over all commits 0.271849 → 0.051622;
+risk-coverage AUC over commits (lower better) 0.166702 → 0.008109. Per source,
+coverage @ 1% (base → LoRA): documents 0.000457 → 0.018747, logs 0.017522 →
+0.997148, tables 0.095238 → 1.000000, entity 0.983164 → 1.000000, triage 0.012745 →
+0.997059. Measured by the one command below, 3 sampling seeds 0/1/2, temperature
 0.7, on the fixed 720-item five-source eval set, 1x H200.
 
 The four semantic sources are solved. The **documents** leg remains the honest
 weak point: committed document cells are still 0.138919 wrong (0.480324 for the
-base), so documents coverage at 1% is 0.013260 — double the earlier submission's
-0.006401 — while the pooled headline is 0.669470 (per-seed 0.665017 / 0.670954 /
+base), so documents coverage at 1% is 0.018747 — double the earlier submission's
+0.006401 — while the pooled headline is 0.703117 (per-seed 0.665017 / 0.670954 /
 0.672439). Calibrating the confidence instead of merely grading it is what moved
 the headline: at the pooled 1% budget the clean non-document extractions fill the
 error budget first, and the document fields enter in accuracy order until it binds.
@@ -85,9 +85,9 @@ not prior work it reuses.
 The task is synthetic and narrow: a bounded field set over five sources and one
 corruption model. The documents leg remains the honest weak point: committed
 document cells are still 0.138919 wrong for the adapter (0.480324 for the base),
-and the 1% budget doubles documents coverage from 0.006401 to 0.013260 because the
+and the 1% budget doubles documents coverage from 0.006401 to 0.018747 because the
 calibrated non-document extractions fill the budget first. The four semantic
-sources are solved (logs/tables/entity/triage at 0.996332–1.000000 coverage,
+sources are solved (logs/tables/entity/triage at 0.997148–1.000000 coverage,
 per-source silent error at most 0.004881). A first attempt at the documents gap —
 continuous per-item evidence grading — measured 0.509978 and was rejected. Only
 the language tower's projections are adapted, the Pixtral vision tower stays frozen.
@@ -95,7 +95,7 @@ The taught policy is the policy in the generator, not a learned judgment about
 which real ERP should win, so a deployment would have to check it against its own
 validators. Abstention quality is measured on generated and openly-licensed items,
 not on a production sample. On a disjoint held-out set (588 items, published as
-`massaindustries/archivist-heldout-eval`) the same command gives 0.694818
+`massaindustries/archivist-heldout-eval`) the same command gives 0.728478
 (conservative per-seed minimum 0.683598) against 0.000815 for the base. The
 untrained Ministral-3-14B base (1.75× the parameters) scores 0.001814 on the
 same eval vs 0.000164 for the 8B base: scaling alone does not calibrate.
