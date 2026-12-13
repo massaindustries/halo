@@ -18,7 +18,7 @@ Competition. Base model: `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
 | Code (public fork, branch `work`) | [`massaindustries/halo`](https://github.com/massaindustries/halo/tree/work) |
 | Manifest | [`competition/submission.yaml`](https://github.com/massaindustries/halo/blob/work/competition/submission.yaml) |
 | Trajectories | [`archivist-trajectories`](https://huggingface.co/datasets/massaindustries/archivist-trajectories) |
-| Post | [X](https://x.com/frances23398579/status/2130985673918128288) |
+| Post | [X](https://x.com/frances23398579/status/2132080047238578546) |
 
 ## Benchmarks
 
@@ -416,9 +416,9 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml -- 
 ## Third-party materials
 
 - `mistralai/Ministral-3-8B-Instruct-2512-BF16` (Mistral AI), the frozen base.
-- Halo (White Circle), the training framework, unmodified.
+- Halo (White Circle), commit `2ffbfc15`, image `whitecircle/halo:hopper-1.3.0`, unmodified.
 - `jsdnrs/ICDAR2019-SROIE` (CC-BY-4.0), `adityasuyal/cafe-sales-cleaned` (MIT).
-- HuggingFace Transformers, TRL, Accelerate, PEFT.
+- HuggingFace Transformers, TRL, Accelerate, PEFT, as shipped in that Halo image.
 
 ## Platforms used
 
@@ -426,6 +426,8 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml -- 
   steps), supplier eval 1128 s, held-out eval 1091 s, and the three 900-case
   benchmark runs. Why: the submission is an on-prem 8.9B adapter, so every number
   is measured on the same single H100 a deployment would use.
+- **Regolo API**, served the zero-shot API comparison models and the coding-agent
+  models that built the submission (`glm5.3`, `deepseek-v4.1-flash`).
 - **HuggingFace Hub**, hosting for the model, the datasets, the benchmarks and this
   writeup.
 
