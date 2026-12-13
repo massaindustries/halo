@@ -31,14 +31,14 @@ the submission is a dataset, a recipe and an eval built on stock Halo SFT-VLM.
 720-item five-source supplier eval, 3 seeds, base and adapter by the same command
 and scorer:
 
-- Base `mistralai/Ministral-3-8B-Instruct-2512-BF16`: **0.000165**
-- Archivist v8: **0.667656**
+- Base `mistralai/Ministral-3-8B-Instruct-2512-BF16`: **0.000330**
+- Archivist v8: **0.657760**
 
-Supporting points (base → adapter): coverage @ 0.5% / 2% / 5% 0.000165 → 0.636649 /
-0.790863 / 0.982187; coverage over all decidable cells 0.896586 → 0.982187;
-silent-error rate over commits 0.271561 → 0.045976; risk-coverage AUC 0.177093 →
-0.009042. Per source at 1%: documents 0.000457 → 0.009145, logs 0.011410 → 0.996740,
-tables 0.142857 → 1.000000, entity 0.979798 → 1.000000, triage 0.011765 → 0.997059.
+Supporting points (base → adapter): coverage @ 0.5% / 2% / 5% 0.000330 → 0.635164 /
+0.789378 / 0.980868; coverage over all decidable cells 0.896586 → 0.980868;
+silent-error rate over commits 0.271561 → 0.046201; risk-coverage AUC 0.159445 →
+0.009036. Per source at 1%: documents 0.000914 → 0.010059, logs 0.012225 → 0.995925,
+tables 0.895238 → 1.000000, entity 0.979798 → 1.000000, triage 0.013725 → 0.997059.
 
 Held-out 588 items (disjoint): 0.701142 against 0.000815.
 

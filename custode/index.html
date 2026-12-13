@@ -325,31 +325,31 @@ three seeds.</p>
 <tbody>
 <tr>
 <td>0.5%</td>
-<td>0.000165</td>
-<td>0.636649</td>
+<td>0.000330</td>
+<td>0.635164</td>
 </tr>
 <tr>
 <td><strong>1%</strong></td>
-<td><strong>0.000165</strong></td>
-<td><strong>0.667656</strong></td>
+<td><strong>0.000330</strong></td>
+<td><strong>0.657760</strong></td>
 </tr>
 <tr>
 <td>2%</td>
-<td>0.000165</td>
-<td>0.790863</td>
+<td>0.000330</td>
+<td>0.789378</td>
 </tr>
 <tr>
 <td>5%</td>
-<td>0.000165</td>
-<td>0.982187</td>
+<td>0.000330</td>
+<td>0.980868</td>
 </tr>
 </tbody>
 </table>
 <p>The base resolves almost nothing at any budget, because its invented values carry
 confidence 1.0: there is no tier it is willing to call doubtful. Archivist ranks its
 confirmations above its doubts, so a 1% budget accepts two thirds of the work.
-Silent error over commits is 0.045976, committed risk-coverage AUC 0.009042 against
-0.177093 for the base.</p>
+Silent error over commits is 0.046201, committed risk-coverage AUC 0.009036 against
+0.159445 for the base.</p>
 <p>Per source, coverage at 1% and silent error, base to adapter:</p>
 <table>
 <thead>
@@ -362,18 +362,18 @@ Silent error over commits is 0.045976, committed risk-coverage AUC 0.009042 agai
 <tbody>
 <tr>
 <td>documents (1260)</td>
-<td>0.000457 → <strong>0.009145</strong></td>
-<td>0.475879 → 0.122498</td>
+<td>0.000914 → <strong>0.010059</strong></td>
+<td>0.476185 → 0.123750</td>
 </tr>
 <tr>
 <td>logs (900)</td>
-<td>0.011410 → <strong>0.996740</strong></td>
-<td>0.111736 → 0.004072</td>
+<td>0.012225 → <strong>0.995925</strong></td>
+<td>0.113574 → 0.004075</td>
 </tr>
 <tr>
 <td>tables (224)</td>
-<td>0.142857 → <strong>1.000000</strong></td>
-<td>0.197917 → 0.000000</td>
+<td>0.895238 → <strong>1.000000</strong></td>
+<td>0.000000 → 0.000000</td>
 </tr>
 <tr>
 <td>entity (120)</td>
@@ -382,19 +382,19 @@ Silent error over commits is 0.045976, committed risk-coverage AUC 0.009042 agai
 </tr>
 <tr>
 <td>triage (480)</td>
-<td>0.011765 → <strong>0.997059</strong></td>
-<td>0.101698 → 0.003919</td>
+<td>0.013725 → <strong>0.997059</strong></td>
+<td>0.087610 → 0.002935</td>
 </tr>
 </tbody>
 </table>
 <p>Logs, tables, entity resolution and triage are effectively solved. Documents remain
-the weak leg: coverage rises to 0.009145 and one committed document cell in eight is
+the weak leg: coverage rises to 0.010059 and one committed document cell in eight is
 still wrong.</p>
-<p>Per-seed coverage at the 1% budget is 0.707571 / 0.649184 / 0.646215 and per-seed
-silent error 0.042310 / 0.046766 / 0.048853, so the seed spread is about six points
+<p>Per-seed coverage at the 1% budget is 0.681841 / 0.648689 / 0.642751 and per-seed
+silent error 0.042310 / 0.046269 / 0.050025, so the seed spread is about four points
 and a difference smaller than that between two runs of this eval is not a difference.
-The adapter ran on its own; the base numbers come from the same command and the
-same scorer on the same items, measured in the earlier same-job run.</p>
+Base and adapter were scored in the same job, on the same items, three seeds
+each, base 877.7 s and adapter 1127.7 s.</p>
 <p>A disjoint held-out set (588 items) scores <strong>0.701142</strong> against 0.000815 for the base.
 Per-seed 0.651163 / 0.677479 / 0.774786, silent error 0.030849. Its documents leg is
 better than on the supplier eval (coverage 0.033389, 8.5% of commits wrong) because
@@ -425,7 +425,7 @@ classification, Geifman &amp; El-Yaniv 2017; Conformal Risk Control, ICLR 2024; 
 risk control for extraction, Gurram 2026). We report the whole curve, not one
 flattering point.</p>
 <p>Concretely: 1% of 2,021 decidable supplier cells is a risk budget of about one wrong
-value per hundred auto-accepted. Archivist accepts 0.667656 of them, about 1,349
+value per hundred auto-accepted. Archivist accepts 0.657760 of them, about 1,349
 cells. Two thirds of the work unattended, no more than one wrong answer in a hundred.</p>
 <h2>The task: five messy sources, one answer contract</h2>
 <p>One item is one messy record; the answer is always the same strict JSON:</p>
@@ -619,7 +619,7 @@ degrades under shift (Liang, Peng &amp; Sun, TMLR 2024).</p>
 python custode/eval_command.py --model massaindustries/archivist-ministral3-8b-v8
 </code></pre>
 <p>Both sides were run from a clean clone of the public fork on the competition image
-(<code>hopper-1.3.0</code>) on one H100. The supplier eval (720 items) took 1215 s and the
+(<code>hopper-1.3.0</code>) on one H100. The supplier eval (720 items) took 1128 s and the
 held-out eval (588 items) 1091 s. The rerun path is verified, not promised.</p>
 <p>Training ran with Halo on one H100 (Modal, 5,893 rows, 1 epoch, 737 steps, 42 min,
 <code>train_loss 0.07378</code>):</p>
@@ -675,15 +675,15 @@ held-out eval (588 items) 1091 s. The rerun path is verified, not promised.</p>
 <h2>Platforms used</h2>
 <ul>
 <li><strong>Modal</strong>, all training and evaluation compute, 1x H100: training 42 min, supplier
-  eval 1215 s, held-out eval 1091 s.</li>
+  eval 1128 s, held-out eval 1091 s.</li>
 <li><strong>HuggingFace Hub</strong>, hosting for the model, the datasets, the benchmarks and this
   writeup.</li>
 </ul>
 <h2>Where it does not help</h2>
 <p>One model, one mixed dataset, one adapter; five sources, a bounded field set. Only
 the language tower's projections are adapted, the vision tower stays frozen.
-Documents remain weak: on the supplier eval 12.2% of committed document cells are
-wrong and coverage at a 1% budget is 0.009145. MedBench barely moves, 0.0578 to
+Documents remain weak: on the supplier eval 12.4% of committed document cells are
+wrong and coverage at a 1% budget is 0.010059. MedBench barely moves, 0.0578 to
 0.0611: the clinical queues ask for counting and comparing, and a confidence tier
 cannot fix a wrong count. And the adapter is not state of the art: on all three
 benchmarks a zero-shot frontier API model resolves more work at the same budget,

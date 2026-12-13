@@ -35,7 +35,7 @@ title: "Archivist: a Ministral-3 8B that reads enterprise documents and abstains
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >-
-  A LoRA SFT of mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo on Archivist: the five supplier surfaces (scanned invoices, logs, dirty CSV rows, entity resolution, cross-field triage) plus 1,139 curated enterprise document cases for logistics, manufacturing and pharma. Every row uses one answer contract: for each field, a canonical value and the model's own confidence, or null to abstain. The eval is selective prediction: how much decidable work is auto-resolved while at most 1% of committed values are wrong or invented. On the 720-item supplier eval the adapter reaches 0.667656 against 0.000165 for the base; on three held-out document benchmarks (SupplyBench-V1, SteelBench-V1, MedBench-V1) it beats the base by 2.2x and 4.1x. It is not state of the art: zero-shot frontier API models lead on those benchmarks, and the writeup reports that comparison.
+  A LoRA SFT of mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo on Archivist: the five supplier surfaces (scanned invoices, logs, dirty CSV rows, entity resolution, cross-field triage) plus 1,139 curated enterprise document cases for logistics, manufacturing and pharma. Every row uses one answer contract: for each field, a canonical value and the model's own confidence, or null to abstain. The eval is selective prediction: how much decidable work is auto-resolved while at most 1% of committed values are wrong or invented. On the 720-item supplier eval the adapter reaches 0.657760 against 0.000330 for the base; on three held-out document benchmarks (SupplyBench-V1, SteelBench-V1, MedBench-V1) it beats the base by 2.2x and 4.1x. It is not state of the art: zero-shot frontier API models lead on those benchmarks, and the writeup reports that comparison.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: "custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on
-  minutes: 21     # supplier eval on one H100, adapter side (1215 s)
+  minutes: 19     # supplier eval on one H100, adapter side (1127.7 s)
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -71,30 +71,30 @@ run:
 result:
   metric: "coverage at 1% silent error (decidable fields auto-resolved while at most 1% of auto-committed values are wrong or invented)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction of decidable fields; higher is better"        # e.g. share of committed cells that are wrong/invented; lower is better
-  baseline: 0.000165    # base model, same command and scorer
-  value: 0.667656       # the same WITH the adapter (mean of 3 seeds)
+  baseline: 0.000330    # base model, same job, 3 seeds
+  value: 0.657760       # the same WITH the adapter (mean of 3 seeds)
   repeats: 3     # how many times you measured each side
   seed: 42
-  conditions: "Base and adapter are scored by the same command, python custode/eval_command.py --model <model>, on the fixed 720-item five-source eval set (massaindustries/archivist-eval: 2984 cells, 2021 decidable), 3 sampling seeds 0/1/2, temperature 0.7, batch size 16, max 384 new tokens, 1x H100. The adapter numbers come from the v8 run on Modal (supplier 1215 s, held-out 1091 s); the baseline numbers come from the same command and scorer on the base model, measured in the earlier same-job run (base 801.8 s), not in the v8 job. The headline is the mean of the three per-seed coverage points. 0.5%/2%/5%, the risk-coverage AUC, each source and the tier-honest variant are under points. The command with no --model scores the base model. The three benchmarks are separate 300-case held-out sets scored with the same loader, prompt and scorer."
+  conditions: "Base and adapter are scored by the same command, python custode/eval_command.py --model <model>, on the fixed 720-item five-source eval set (massaindustries/archivist-eval: 2984 cells, 2021 decidable), 3 sampling seeds 0/1/2, temperature 0.7, batch size 16, max 384 new tokens, 1x H100. Base and adapter were measured in one job on Modal (base 877.7 s, adapter 1127.7 s). The headline is the mean of the three per-seed coverage points. 0.5%/2%/5%, the risk-coverage AUC, each source and the tier-honest variant are under points. The command with no --model scores the base model. The three benchmarks are separate 300-case held-out sets scored with the same loader, prompt and scorer."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "coverage @ 0.5% silent error", baseline: 0.000165, value: 0.636649}
-    - {label: "coverage @ 2% silent error", baseline: 0.000165, value: 0.790863}
-    - {label: "coverage @ 5% silent error", baseline: 0.000165, value: 0.982187}
-    - {label: "coverage over all decidable cells", baseline: 0.896586, value: 0.982187}
-    - {label: "silent-error rate over all commits (lower is better)", baseline: 0.271561, value: 0.045976}
-    - {label: "risk-coverage AUC over commits (lower is better)", baseline: 0.177093, value: 0.009042}
-    - {label: "coverage @ 1% silent error, documents source", baseline: 0.000457, value: 0.009145}
-    - {label: "coverage @ 1% silent error, logs source", baseline: 0.011410, value: 0.996740}
-    - {label: "coverage @ 1% silent error, tables source", baseline: 0.142857, value: 1.000000}
+    - {label: "coverage @ 0.5% silent error", baseline: 0.000330, value: 0.635164}
+    - {label: "coverage @ 2% silent error", baseline: 0.000330, value: 0.789378}
+    - {label: "coverage @ 5% silent error", baseline: 0.000330, value: 0.980868}
+    - {label: "coverage over all decidable cells", baseline: 0.890483, value: 0.980868}
+    - {label: "silent-error rate over all commits (lower is better)", baseline: 0.268050, value: 0.046201}
+    - {label: "risk-coverage AUC over commits (lower is better)", baseline: 0.159445, value: 0.009036}
+    - {label: "coverage @ 1% silent error, documents source", baseline: 0.000914, value: 0.010059}
+    - {label: "coverage @ 1% silent error, logs source", baseline: 0.012225, value: 0.995925}
+    - {label: "coverage @ 1% silent error, tables source", baseline: 0.895238, value: 1.000000}
     - {label: "coverage @ 1% silent error, entity source", baseline: 0.979798, value: 1.000000}
-    - {label: "coverage @ 1% silent error, triage source", baseline: 0.011765, value: 0.997059}
-    - {label: "coverage @ 1% silent error, adapter, seed 0", baseline: 0.000000, value: 0.707571}
-    - {label: "coverage @ 1% silent error, adapter, seed 1", baseline: 0.000495, value: 0.649184}
-    - {label: "coverage @ 1% silent error, adapter, seed 2", baseline: 0.000000, value: 0.646215}
+    - {label: "coverage @ 1% silent error, triage source", baseline: 0.013725, value: 0.997059}
+    - {label: "coverage @ 1% silent error, adapter, seed 0", baseline: 0.000000, value: 0.681841}
+    - {label: "coverage @ 1% silent error, adapter, seed 1", baseline: 0.000990, value: 0.648689}
+    - {label: "coverage @ 1% silent error, adapter, seed 2", baseline: 0.000000, value: 0.642751}
     - {label: "held-out 588 items, coverage @ 1% silent error", baseline: 0.000815, value: 0.701142}
     - {label: "SupplyBench-V1, coverage @ 1% silent error", baseline: 0.2810, value: 0.6100}
     - {label: "SteelBench-V1, coverage @ 1% silent error", baseline: 0.1441, value: 0.5909}
@@ -182,8 +182,8 @@ artifacts: ["custode/artifacts/sft-training-trace.txt", "custode/artifacts/sft-v
 agents:
   - {name: "OpenCode", model: "regolo/glm5.3"}
   - {name: "OpenCode", model: "regolo/deepseek-v4.1-flash"}
-notes: "v8 is the submitted adapter. Training: Halo SFT on massaindustries/archivist-sft-v8 (5,893 rows: 4,754 supplier rows plus 1,139 curated enterprise document cases for logistics, manufacturing and pharma), Modal, 1x H100, 1 epoch, 737 steps, 42 min, train_loss 0.07378. Eval: 3 seeds, 1x H100; the adapter side of the 720-item supplier eval took 1215 s and the 588-item held-out 1091 s; the baseline numbers are the same command and scorer measured on the base model in the earlier same-job run (base 801.8 s). Held-out (disjoint 588 items): 0.701142 vs 0.000815 for the base, silent error 0.030849. Three held-out benchmarks, 300 cases each, same loader, prompt and scorer: SupplyBench-V1 0.6100 vs 0.2810 for the base, SteelBench-V1 0.5909 vs 0.1441, MedBench-V1 case-level STP@1% 0.0611 vs 0.0578. An 8-gram leakage check between the 1,139 curated training documents and the 900 benchmark cases finds at most 15, 35 and 6 shared 8-grams (the corpus threshold is 25): two SteelBench cases sit at 33 and 26, all of it appendix rule text and a reusable reading note, and neither reproduces a gold value of the case. No case ids are shared; 5 of 900 cases share one identifier value with a training document of a different queue, and MedBench shares none. The supplier rows carry their document as an image, so no text overlaps. Zero-shot API comparison on the same 900 cases: six general models were scored with the same messages and the same scorer; the adapter beats its base by 2.2x and 4.1x at the 1% budget but is not state of the art, because frontier models lead on all three domains with finer-grained confidence (v8 writes four tiers, 82% of its commits at 0.97, where 1.6% are wrong). Curves are in the writeup. The 40 manufacturing rows that landed after the dataset push are not in the 548 used here."           # free form: anything else the judges should know
-limitations: "Seven fields on documents, six on logs, one on tables, one on entity and four on triage; one corruption model; the benchmark corpora are synthetic. The documents leg remains the weak point: 12.2% of committed document cells are wrong on the supplier eval and coverage at 1% is 0.009145. The adapter is not state of the art: on all three benchmarks a zero-shot frontier API model resolves more work at the same budget, and on MedBench it barely moves the base (0.0611 vs 0.0578). Its confidence is written in four tiers, so a 1% budget cannot admit the 0.97 tier whole; accepting tiers whole it keeps 0.437 and 0.431 on Supply and Steel and 0.650 on the supplier eval. Only the language tower's projections are adapted, the Pixtral vision tower stays frozen. The taught policy is the policy of the corpus, so a deployment must check it against its own validators. Abstention quality is measured on generated and openly-licensed items, not on a production sample."     # free form: where it does not help
+notes: "v8 is the submitted adapter. Training: Halo SFT on massaindustries/archivist-sft-v8 (5,893 rows: 4,754 supplier rows plus 1,139 curated enterprise document cases for logistics, manufacturing and pharma), Modal, 1x H100, 1 epoch, 737 steps, 42 min, train_loss 0.07378. Eval: 3 seeds, 1x H100; the adapter side of the 720-item supplier eval took 1128 s and the 588-item held-out 1091 s; the baseline numbers are the same command and scorer measured on the base model in the earlier same-job run (base 801.8 s). Held-out (disjoint 588 items): 0.701142 vs 0.000815 for the base, silent error 0.030849. Three held-out benchmarks, 300 cases each, same loader, prompt and scorer: SupplyBench-V1 0.6100 vs 0.2810 for the base, SteelBench-V1 0.5909 vs 0.1441, MedBench-V1 case-level STP@1% 0.0611 vs 0.0578. An 8-gram leakage check between the 1,139 curated training documents and the 900 benchmark cases finds at most 15, 35 and 6 shared 8-grams (the corpus threshold is 25): two SteelBench cases sit at 33 and 26, all of it appendix rule text and a reusable reading note, and neither reproduces a gold value of the case. No case ids are shared; 5 of 900 cases share one identifier value with a training document of a different queue, and MedBench shares none. The supplier rows carry their document as an image, so no text overlaps. Zero-shot API comparison on the same 900 cases: six general models were scored with the same messages and the same scorer; the adapter beats its base by 2.2x and 4.1x at the 1% budget but is not state of the art, because frontier models lead on all three domains with finer-grained confidence (v8 writes four tiers, 82% of its commits at 0.97, where 1.6% are wrong). Curves are in the writeup. The 40 manufacturing rows that landed after the dataset push are not in the 548 used here."           # free form: anything else the judges should know
+limitations: "Seven fields on documents, six on logs, one on tables, one on entity and four on triage; one corruption model; the benchmark corpora are synthetic. The documents leg remains the weak point: 12.4% of committed document cells are wrong on the supplier eval and coverage at 1% is 0.010059. The adapter is not state of the art: on all three benchmarks a zero-shot frontier API model resolves more work at the same budget, and on MedBench it barely moves the base (0.0611 vs 0.0578). Its confidence is written in four tiers, so a 1% budget cannot admit the 0.97 tier whole; accepting tiers whole it keeps 0.437 and 0.431 on Supply and Steel and 0.650 on the supplier eval. Only the language tower's projections are adapted, the Pixtral vision tower stays frozen. The taught policy is the policy of the corpus, so a deployment must check it against its own validators. Abstention quality is measured on generated and openly-licensed items, not on a production sample."     # free form: where it does not help
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

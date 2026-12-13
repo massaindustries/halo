@@ -169,36 +169,36 @@ three seeds.
 
 | budget | base | **Archivist v8** |
 | --- | --- | --- |
-| 0.5% | 0.000165 | 0.636649 |
-| **1%** | **0.000165** | **0.667656** |
-| 2% | 0.000165 | 0.790863 |
-| 5% | 0.000165 | 0.982187 |
+| 0.5% | 0.000330 | 0.635164 |
+| **1%** | **0.000330** | **0.657760** |
+| 2% | 0.000330 | 0.789378 |
+| 5% | 0.000330 | 0.980868 |
 
 The base resolves almost nothing at any budget, because its invented values carry
 confidence 1.0: there is no tier it is willing to call doubtful. Archivist ranks its
 confirmations above its doubts, so a 1% budget accepts two thirds of the work.
-Silent error over commits is 0.045976, committed risk-coverage AUC 0.009042 against
-0.177093 for the base.
+Silent error over commits is 0.046201, committed risk-coverage AUC 0.009036 against
+0.159445 for the base.
 
 Per source, coverage at 1% and silent error, base to adapter:
 
 | source (cells) | cov@1% | silent error |
 | --- | --- | --- |
-| documents (1260) | 0.000457 → **0.009145** | 0.475879 → 0.122498 |
-| logs (900) | 0.011410 → **0.996740** | 0.111736 → 0.004072 |
-| tables (224) | 0.142857 → **1.000000** | 0.197917 → 0.000000 |
+| documents (1260) | 0.000914 → **0.010059** | 0.476185 → 0.123750 |
+| logs (900) | 0.012225 → **0.995925** | 0.113574 → 0.004075 |
+| tables (224) | 0.895238 → **1.000000** | 0.000000 → 0.000000 |
 | entity (120) | 0.979798 → **1.000000** | 0.006838 → 0.000000 |
-| triage (480) | 0.011765 → **0.997059** | 0.101698 → 0.003919 |
+| triage (480) | 0.013725 → **0.997059** | 0.087610 → 0.002935 |
 
 Logs, tables, entity resolution and triage are effectively solved. Documents remain
-the weak leg: coverage rises to 0.009145 and one committed document cell in eight is
+the weak leg: coverage rises to 0.010059 and one committed document cell in eight is
 still wrong.
 
-Per-seed coverage at the 1% budget is 0.707571 / 0.649184 / 0.646215 and per-seed
-silent error 0.042310 / 0.046766 / 0.048853, so the seed spread is about six points
+Per-seed coverage at the 1% budget is 0.681841 / 0.648689 / 0.642751 and per-seed
+silent error 0.042310 / 0.046269 / 0.050025, so the seed spread is about four points
 and a difference smaller than that between two runs of this eval is not a difference.
-The adapter ran on its own; the base numbers come from the same command and the
-same scorer on the same items, measured in the earlier same-job run.
+Base and adapter were scored in the same job, on the same items, three seeds
+each, base 877.7 s and adapter 1127.7 s.
 
 A disjoint held-out set (588 items) scores **0.701142** against 0.000815 for the base.
 Per-seed 0.651163 / 0.677479 / 0.774786, silent error 0.030849. Its documents leg is
@@ -239,7 +239,7 @@ risk control for extraction, Gurram 2026). We report the whole curve, not one
 flattering point.
 
 Concretely: 1% of 2,021 decidable supplier cells is a risk budget of about one wrong
-value per hundred auto-accepted. Archivist accepts 0.667656 of them, about 1,349
+value per hundred auto-accepted. Archivist accepts 0.657760 of them, about 1,349
 cells. Two thirds of the work unattended, no more than one wrong answer in a hundred.
 
 ## The task: five messy sources, one answer contract
@@ -390,7 +390,7 @@ python custode/eval_command.py --model massaindustries/archivist-ministral3-8b-v
 ```
 
 Both sides were run from a clean clone of the public fork on the competition image
-(`hopper-1.3.0`) on one H100. The supplier eval (720 items) took 1215 s and the
+(`hopper-1.3.0`) on one H100. The supplier eval (720 items) took 1128 s and the
 held-out eval (588 items) 1091 s. The rerun path is verified, not promised.
 
 Training ran with Halo on one H100 (Modal, 5,893 rows, 1 epoch, 737 steps, 42 min,
@@ -423,7 +423,7 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml -- 
 ## Platforms used
 
 - **Modal**, all training and evaluation compute, 1x H100: training 42 min, supplier
-  eval 1215 s, held-out eval 1091 s.
+  eval 1128 s, held-out eval 1091 s.
 - **HuggingFace Hub**, hosting for the model, the datasets, the benchmarks and this
   writeup.
 
@@ -431,8 +431,8 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml -- 
 
 One model, one mixed dataset, one adapter; five sources, a bounded field set. Only
 the language tower's projections are adapted, the vision tower stays frozen.
-Documents remain weak: on the supplier eval 12.2% of committed document cells are
-wrong and coverage at a 1% budget is 0.009145. MedBench barely moves, 0.0578 to
+Documents remain weak: on the supplier eval 12.4% of committed document cells are
+wrong and coverage at a 1% budget is 0.010059. MedBench barely moves, 0.0578 to
 0.0611: the clinical queues ask for counting and comparing, and a confidence tier
 cannot fix a wrong count. And the adapter is not state of the art: on all three
 benchmarks a zero-shot frontier API model resolves more work at the same budget,
