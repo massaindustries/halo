@@ -674,8 +674,10 @@ held-out eval (588 items) 1091 s. The rerun path is verified, not promised.</p>
 </ul>
 <h2>Platforms used</h2>
 <ul>
-<li><strong>Modal</strong>, all training and evaluation compute, 1x H100: training 42 min, supplier
-  eval 1128 s, held-out eval 1091 s.</li>
+<li><strong>Modal</strong>, every training and evaluation run, 1x H100: training 42 min (737
+  steps), supplier eval 1128 s, held-out eval 1091 s, and the three 900-case
+  benchmark runs. Why: the submission is an on-prem 8.9B adapter, so every number
+  is measured on the same single H100 a deployment would use.</li>
 <li><strong>HuggingFace Hub</strong>, hosting for the model, the datasets, the benchmarks and this
   writeup.</li>
 </ul>

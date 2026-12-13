@@ -422,8 +422,10 @@ halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml -- 
 
 ## Platforms used
 
-- **Modal**, all training and evaluation compute, 1x H100: training 42 min, supplier
-  eval 1128 s, held-out eval 1091 s.
+- **Modal**, every training and evaluation run, 1x H100: training 42 min (737
+  steps), supplier eval 1128 s, held-out eval 1091 s, and the three 900-case
+  benchmark runs. Why: the submission is an on-prem 8.9B adapter, so every number
+  is measured on the same single H100 a deployment would use.
 - **HuggingFace Hub**, hosting for the model, the datasets, the benchmarks and this
   writeup.
 
