@@ -1,0 +1,194 @@
+{
+ "queues": {
+  "invoiceaudit": {
+   "target_hint": "the invoice, metered against billed consumption and dispute state",
+   "fields": {
+    "invoice_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "account": {
+     "type": "string",
+     "nullable": true
+    },
+    "period": {
+     "type": "string",
+     "nullable": true
+    },
+    "metered_kwh": {
+     "type": "number",
+     "nullable": true
+    },
+    "billed_kwh": {
+     "type": "number",
+     "nullable": true
+    },
+    "rate": {
+     "type": "number",
+     "nullable": true
+    },
+    "amount": {
+     "type": "number",
+     "nullable": true
+    },
+    "variance_kwh": {
+     "type": "number",
+     "nullable": true
+    },
+    "dispute": {
+     "type": "enum",
+     "values": [
+      "none",
+      "query",
+      "escalated",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  },
+  "demandresponse": {
+   "target_hint": "the demand-response event, baseline against achieved and performance",
+   "fields": {
+    "event_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "site": {
+     "type": "string",
+     "nullable": true
+    },
+    "window_start": {
+     "type": "date",
+     "nullable": true
+    },
+    "window_end": {
+     "type": "date",
+     "nullable": true
+    },
+    "baseline_kw": {
+     "type": "number",
+     "nullable": true
+    },
+    "achieved_kw": {
+     "type": "number",
+     "nullable": true
+    },
+    "reduction_kw": {
+     "type": "number",
+     "nullable": true
+    },
+    "performance": {
+     "type": "enum",
+     "values": [
+      "met",
+      "partial",
+      "missed",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "settlement": {
+     "type": "number",
+     "nullable": true
+    }
+   }
+  },
+  "inspection": {
+   "target_hint": "the asset inspection, its findings and defect class",
+   "fields": {
+    "inspection_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "asset": {
+     "type": "string",
+     "nullable": true
+    },
+    "method": {
+     "type": "string",
+     "nullable": true
+    },
+    "findings": {
+     "type": "string",
+     "nullable": true
+    },
+    "defect_class": {
+     "type": "enum",
+     "values": [
+      "none",
+      "minor",
+      "major",
+      "safety_critical",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "next_due": {
+     "type": "date",
+     "nullable": true
+    },
+    "engineer": {
+     "type": "string",
+     "nullable": true
+    }
+   }
+  },
+  "connection": {
+   "target_hint": "the connection application, its capacity and status",
+   "fields": {
+    "application_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "applicant": {
+     "type": "string",
+     "nullable": true
+    },
+    "site": {
+     "type": "string",
+     "nullable": true
+    },
+    "capacity_kw": {
+     "type": "number",
+     "nullable": true
+    },
+    "voltage": {
+     "type": "number",
+     "nullable": true
+    },
+    "connection_type": {
+     "type": "enum",
+     "values": [
+      "single_phase",
+      "three_phase",
+      "lv",
+      "hv",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "offer_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "status": {
+     "type": "enum",
+     "values": [
+      "offered",
+      "accepted",
+      "declined",
+      "pending",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  }
+ }
+}

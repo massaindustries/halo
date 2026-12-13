@@ -1,0 +1,196 @@
+{
+ "queues": {
+  "billinganomaly": {
+   "target_hint": "the billing period, consumption against expected and flag",
+   "fields": {
+    "account": {
+     "type": "string",
+     "nullable": true
+    },
+    "meter_id": {
+     "type": "id",
+     "nullable": true
+    },
+    "period": {
+     "type": "string",
+     "nullable": true
+    },
+    "consumption_m3": {
+     "type": "number",
+     "nullable": true
+    },
+    "expected_m3": {
+     "type": "number",
+     "nullable": true
+    },
+    "variance_pct": {
+     "type": "number",
+     "nullable": true
+    },
+    "flag": {
+     "type": "enum",
+     "values": [
+      "normal",
+      "high",
+      "low",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "action": {
+     "type": "enum",
+     "values": [
+      "bill",
+      "estimate",
+      "investigate",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  },
+  "pressure": {
+   "target_hint": "the pressure log, its band and assessment",
+   "fields": {
+    "log_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "zone": {
+     "type": "string",
+     "nullable": true
+    },
+    "log_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "min_pressure_bar": {
+     "type": "number",
+     "nullable": true
+    },
+    "max_pressure_bar": {
+     "type": "number",
+     "nullable": true
+    },
+    "breaks": {
+     "type": "number",
+     "nullable": true
+    },
+    "assessment": {
+     "type": "enum",
+     "values": [
+      "acceptable",
+      "low",
+      "high",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  },
+  "sludge": {
+   "target_hint": "the sludge batch, dry solids and disposal destination",
+   "fields": {
+    "batch_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "plant": {
+     "type": "string",
+     "nullable": true
+    },
+    "sludge_type": {
+     "type": "string",
+     "nullable": true
+    },
+    "dry_solids_pct": {
+     "type": "number",
+     "nullable": true
+    },
+    "quantity_t": {
+     "type": "number",
+     "nullable": true
+    },
+    "dry_tonnes": {
+     "type": "number",
+     "nullable": true
+    },
+    "destination": {
+     "type": "enum",
+     "values": [
+      "land_application",
+      "incineration",
+      "landfill",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "disposal_date": {
+     "type": "date",
+     "nullable": true
+    }
+   }
+  },
+  "sewerinspection": {
+   "target_hint": "the sewer section, defect code and condition grades",
+   "fields": {
+    "inspection_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "section": {
+     "type": "string",
+     "nullable": true
+    },
+    "material": {
+     "type": "enum",
+     "values": [
+      "vitrified_clay",
+      "concrete",
+      "pvc",
+      "cast_iron",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "defect_code": {
+     "type": "string",
+     "nullable": true
+    },
+    "structural_grade": {
+     "type": "enum",
+     "values": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "service_grade": {
+     "type": "enum",
+     "values": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "inspected_date": {
+     "type": "date",
+     "nullable": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "queues": {
+  "calibration": {
+   "target_hint": "the instrument calibration, its error against tolerance and result",
+   "fields": {
+    "asset_id": {
+     "type": "id",
+     "nullable": true
+    },
+    "instrument": {
+     "type": "string",
+     "nullable": true
+    },
+    "standard": {
+     "type": "string",
+     "nullable": true
+    },
+    "calibration_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "due_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "as_found_error": {
+     "type": "number",
+     "nullable": true
+    },
+    "tolerance": {
+     "type": "number",
+     "nullable": true
+    },
+    "result": {
+     "type": "enum",
+     "values": [
+      "pass",
+      "fail",
+      "inconclusive",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "technician": {
+     "type": "string",
+     "nullable": true
+    }
+   }
+  },
+  "envmonitoring": {
+   "target_hint": "the environmental sample, its counts against limits and result",
+   "fields": {
+    "sample_id": {
+     "type": "id",
+     "nullable": true
+    },
+    "location": {
+     "type": "string",
+     "nullable": true
+    },
+    "grade": {
+     "type": "string",
+     "nullable": true
+    },
+    "organism": {
+     "type": "string",
+     "nullable": true
+    },
+    "cfu": {
+     "type": "number",
+     "nullable": true
+    },
+    "alert_limit": {
+     "type": "number",
+     "nullable": true
+    },
+    "action_limit": {
+     "type": "number",
+     "nullable": true
+    },
+    "result": {
+     "type": "enum",
+     "values": [
+      "within",
+      "near",
+      "exceeded",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "sampled_date": {
+     "type": "date",
+     "nullable": true
+    }
+   }
+  },
+  "complaint": {
+   "target_hint": "the complaint, its severity and investigation state",
+   "fields": {
+    "complaint_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "product": {
+     "type": "string",
+     "nullable": true
+    },
+    "batch": {
+     "type": "string",
+     "nullable": true
+    },
+    "category": {
+     "type": "string",
+     "nullable": true
+    },
+    "severity": {
+     "type": "enum",
+     "values": [
+      "critical",
+      "major",
+      "minor",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "reported_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "investigation": {
+     "type": "enum",
+     "values": [
+      "confirmed",
+      "unconfirmed",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "capa_ref": {
+     "type": "id",
+     "nullable": true
+    }
+   }
+  },
+  "supplieraudit": {
+   "target_hint": "the supplier audit finding, its class and CAPA status",
+   "fields": {
+    "audit_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "supplier": {
+     "type": "string",
+     "nullable": true
+    },
+    "site": {
+     "type": "string",
+     "nullable": true
+    },
+    "audit_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "finding_class": {
+     "type": "enum",
+     "values": [
+      "critical",
+      "major",
+      "minor",
+      "observation",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "finding_area": {
+     "type": "string",
+     "nullable": true
+    },
+    "capa_due": {
+     "type": "date",
+     "nullable": true
+    },
+    "status": {
+     "type": "enum",
+     "values": [
+      "open",
+      "closed",
+      "overdue",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  }
+ }
+}

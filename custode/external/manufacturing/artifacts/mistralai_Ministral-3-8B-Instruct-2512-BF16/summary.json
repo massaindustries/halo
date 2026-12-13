@@ -1,0 +1,28 @@
+{
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "queues": {
+  "trace": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.68,
+     "coverage_at_0.01": 0.0909,
+     "silent_error_rate": 0.027,
+     "seconds": 240.2
+    },
+    "1": {
+     "case_correct_rate": 0.68,
+     "coverage_at_0.01": 0.0909,
+     "silent_error_rate": 0.027,
+     "seconds": 165.2
+    },
+    "2": {
+     "case_correct_rate": 0.68,
+     "coverage_at_0.01": 0.0909,
+     "silent_error_rate": 0.027,
+     "seconds": 167.7
+    }
+   }
+  }
+ }
+}

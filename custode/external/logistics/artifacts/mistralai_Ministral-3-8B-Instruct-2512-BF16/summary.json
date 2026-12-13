@@ -1,0 +1,143 @@
+{
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "queues": {
+  "booking": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.32,
+     "coverage_at_0.01": 0.0041,
+     "silent_error_rate": 0.1209,
+     "seconds": 255.6
+    },
+    "1": {
+     "case_correct_rate": 0.32,
+     "coverage_at_0.01": 0.0041,
+     "silent_error_rate": 0.1209,
+     "seconds": 185.4
+    },
+    "2": {
+     "case_correct_rate": 0.32,
+     "coverage_at_0.01": 0.0041,
+     "silent_error_rate": 0.1209,
+     "seconds": 183.1
+    }
+   }
+  },
+  "asn": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.58,
+     "coverage_at_0.01": 0.0446,
+     "silent_error_rate": 0.0297,
+     "seconds": 191.3
+    },
+    "1": {
+     "case_correct_rate": 0.58,
+     "coverage_at_0.01": 0.0446,
+     "silent_error_rate": 0.0297,
+     "seconds": 191.2
+    },
+    "2": {
+     "case_correct_rate": 0.58,
+     "coverage_at_0.01": 0.0446,
+     "silent_error_rate": 0.0297,
+     "seconds": 193.4
+    }
+   }
+  },
+  "bol": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.72,
+     "coverage_at_0.01": 0.2579,
+     "silent_error_rate": 0.0148,
+     "seconds": 179.2
+    },
+    "1": {
+     "case_correct_rate": 0.72,
+     "coverage_at_0.01": 0.2579,
+     "silent_error_rate": 0.0148,
+     "seconds": 180.0
+    },
+    "2": {
+     "case_correct_rate": 0.72,
+     "coverage_at_0.01": 0.2579,
+     "silent_error_rate": 0.0148,
+     "seconds": 182.0
+    }
+   }
+  },
+  "warehouse": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.76,
+     "coverage_at_0.01": 1.0,
+     "silent_error_rate": 0.0056,
+     "seconds": 187.6
+    },
+    "1": {
+     "case_correct_rate": 0.76,
+     "coverage_at_0.01": 1.0,
+     "silent_error_rate": 0.0056,
+     "seconds": 186.1
+    },
+    "2": {
+     "case_correct_rate": 0.76,
+     "coverage_at_0.01": 1.0,
+     "silent_error_rate": 0.0056,
+     "seconds": 184.8
+    }
+   }
+  },
+  "customs": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.44,
+     "coverage_at_0.01": 0.1859,
+     "silent_error_rate": 0.0428,
+     "seconds": 185.7
+    },
+    "1": {
+     "case_correct_rate": 0.44,
+     "coverage_at_0.01": 0.1859,
+     "silent_error_rate": 0.0428,
+     "seconds": 196.1
+    },
+    "2": {
+     "case_correct_rate": 0.44,
+     "coverage_at_0.01": 0.1859,
+     "silent_error_rate": 0.0428,
+     "seconds": 189.3
+    }
+   }
+  },
+  "pod": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.28,
+     "coverage_at_0.01": 0.1933,
+     "silent_error_rate": 0.0215,
+     "seconds": 180.4
+    },
+    "1": {
+     "case_correct_rate": 0.28,
+     "coverage_at_0.01": 0.1933,
+     "silent_error_rate": 0.0215,
+     "seconds": 182.7
+    },
+    "2": {
+     "case_correct_rate": 0.28,
+     "coverage_at_0.01": 0.1933,
+     "silent_error_rate": 0.0215,
+     "seconds": 184.8
+    }
+   }
+  }
+ }
+}

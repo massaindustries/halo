@@ -1,0 +1,143 @@
+{
+ "model": "massaindustries/archivist-ministral3-8b-v8",
+ "queues": {
+  "po": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.64,
+     "coverage_at_0.01": 0.8722,
+     "silent_error_rate": 0.0148,
+     "seconds": 410.3
+    },
+    "1": {
+     "case_correct_rate": 0.64,
+     "coverage_at_0.01": 0.8722,
+     "silent_error_rate": 0.0148,
+     "seconds": 288.1
+    },
+    "2": {
+     "case_correct_rate": 0.64,
+     "coverage_at_0.01": 0.8722,
+     "silent_error_rate": 0.0148,
+     "seconds": 292.1
+    }
+   }
+  },
+  "bom": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.66,
+     "coverage_at_0.01": 0.5367,
+     "silent_error_rate": 0.0123,
+     "seconds": 285.8
+    },
+    "1": {
+     "case_correct_rate": 0.66,
+     "coverage_at_0.01": 0.5367,
+     "silent_error_rate": 0.0123,
+     "seconds": 284.9
+    },
+    "2": {
+     "case_correct_rate": 0.66,
+     "coverage_at_0.01": 0.5367,
+     "silent_error_rate": 0.0123,
+     "seconds": 287.7
+    }
+   }
+  },
+  "routing": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.78,
+     "coverage_at_0.01": 1.0,
+     "silent_error_rate": 0.0045,
+     "seconds": 246.8
+    },
+    "1": {
+     "case_correct_rate": 0.78,
+     "coverage_at_0.01": 1.0,
+     "silent_error_rate": 0.0045,
+     "seconds": 245.1
+    },
+    "2": {
+     "case_correct_rate": 0.78,
+     "coverage_at_0.01": 1.0,
+     "silent_error_rate": 0.0045,
+     "seconds": 243.8
+    }
+   }
+  },
+  "quality": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.56,
+     "coverage_at_0.01": 0.8245,
+     "silent_error_rate": 0.0408,
+     "seconds": 270.1
+    },
+    "1": {
+     "case_correct_rate": 0.56,
+     "coverage_at_0.01": 0.8245,
+     "silent_error_rate": 0.0408,
+     "seconds": 269.7
+    },
+    "2": {
+     "case_correct_rate": 0.56,
+     "coverage_at_0.01": 0.8245,
+     "silent_error_rate": 0.0408,
+     "seconds": 271.5
+    }
+   }
+  },
+  "trace": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.68,
+     "coverage_at_0.01": 0.2955,
+     "silent_error_rate": 0.0182,
+     "seconds": 287.1
+    },
+    "1": {
+     "case_correct_rate": 0.68,
+     "coverage_at_0.01": 0.2955,
+     "silent_error_rate": 0.0182,
+     "seconds": 286.3
+    },
+    "2": {
+     "case_correct_rate": 0.68,
+     "coverage_at_0.01": 0.2955,
+     "silent_error_rate": 0.0182,
+     "seconds": 285.9
+    }
+   }
+  },
+  "ship": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.46,
+     "coverage_at_0.01": 0.0163,
+     "silent_error_rate": 0.0531,
+     "seconds": 296.7
+    },
+    "1": {
+     "case_correct_rate": 0.46,
+     "coverage_at_0.01": 0.0163,
+     "silent_error_rate": 0.0531,
+     "seconds": 295.2
+    },
+    "2": {
+     "case_correct_rate": 0.46,
+     "coverage_at_0.01": 0.0163,
+     "silent_error_rate": 0.0531,
+     "seconds": 296.0
+    }
+   }
+  }
+ }
+}

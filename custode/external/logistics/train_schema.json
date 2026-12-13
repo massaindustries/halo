@@ -1,0 +1,178 @@
+{
+ "queues": {
+  "quote": {
+   "target_hint": "the freight rate quotation, its lane, charges and validity",
+   "fields": {
+    "quote_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "shipper": {
+     "type": "string",
+     "nullable": true
+    },
+    "lane": {
+     "type": "string",
+     "nullable": true
+    },
+    "equipment": {
+     "type": "enum",
+     "values": [
+      "dry_van",
+      "reefer",
+      "flatbed",
+      "tanker",
+      "unknown"
+     ],
+     "nullable": false
+    },
+    "chargeable_weight_kg": {
+     "type": "number",
+     "nullable": true
+    },
+    "base_rate": {
+     "type": "number",
+     "nullable": true
+    },
+    "fuel_surcharge": {
+     "type": "number",
+     "nullable": true
+    },
+    "total_amount": {
+     "type": "number",
+     "nullable": true
+    },
+    "currency": {
+     "type": "string",
+     "nullable": true
+    },
+    "validity_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "status": {
+     "type": "enum",
+     "values": [
+      "quoted",
+      "accepted",
+      "expired",
+      "declined",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  },
+  "returns": {
+   "target_hint": "the return authorisation, its reason, disposition and credit",
+   "fields": {
+    "rma_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "customer": {
+     "type": "string",
+     "nullable": true
+    },
+    "original_order": {
+     "type": "id",
+     "nullable": true
+    },
+    "item_sku": {
+     "type": "id",
+     "nullable": true
+    },
+    "quantity": {
+     "type": "number",
+     "nullable": true
+    },
+    "reason": {
+     "type": "enum",
+     "values": [
+      "damaged",
+      "wrong_item",
+      "not_ordered",
+      "late_delivery",
+      "quality_defect",
+      "unknown"
+     ],
+     "nullable": false
+    },
+    "disposition": {
+     "type": "enum",
+     "values": [
+      "refund",
+      "replace",
+      "repair",
+      "scrap",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "received_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "credit_amount": {
+     "type": "number",
+     "nullable": true
+    },
+    "currency": {
+     "type": "string",
+     "nullable": true
+    }
+   }
+  },
+  "coldchain": {
+   "target_hint": "the cold-chain log, its temperature excursion and action",
+   "fields": {
+    "shipment_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "product": {
+     "type": "string",
+     "nullable": true
+    },
+    "required_range": {
+     "type": "string",
+     "nullable": true
+    },
+    "min_temp_c": {
+     "type": "number",
+     "nullable": true
+    },
+    "max_temp_c": {
+     "type": "number",
+     "nullable": true
+    },
+    "excursion_minutes": {
+     "type": "number",
+     "nullable": true
+    },
+    "excursion_degree_minutes": {
+     "type": "number",
+     "nullable": true
+    },
+    "action": {
+     "type": "enum",
+     "values": [
+      "released",
+      "quarantined",
+      "destroyed",
+      "investigation",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "log_date": {
+     "type": "date",
+     "nullable": true
+    }
+   }
+  }
+ }
+}

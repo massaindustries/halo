@@ -1,0 +1,28 @@
+{
+ "model": "massaindustries/archivist-ministral3-8b-v7",
+ "queues": {
+  "trace": {
+   "cases": 50,
+   "seeds": {
+    "0": {
+     "case_correct_rate": 0.64,
+     "coverage_at_0.01": 0.0659,
+     "silent_error_rate": 0.0185,
+     "seconds": 326.8
+    },
+    "1": {
+     "case_correct_rate": 0.64,
+     "coverage_at_0.01": 0.0659,
+     "silent_error_rate": 0.0185,
+     "seconds": 252.1
+    },
+    "2": {
+     "case_correct_rate": 0.64,
+     "coverage_at_0.01": 0.0659,
+     "silent_error_rate": 0.0185,
+     "seconds": 256.9
+    }
+   }
+  }
+ }
+}

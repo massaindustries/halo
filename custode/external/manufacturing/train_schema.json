@@ -1,0 +1,216 @@
+{
+ "queues": {
+  "maintenance": {
+   "target_hint": "the maintenance work order, its type, priority and status",
+   "fields": {
+    "work_order": {
+     "type": "id",
+     "nullable": true
+    },
+    "asset": {
+     "type": "string",
+     "nullable": true
+    },
+    "type": {
+     "type": "enum",
+     "values": [
+      "preventive",
+      "corrective",
+      "predictive",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "priority": {
+     "type": "enum",
+     "values": [
+      "low",
+      "medium",
+      "high",
+      "emergency",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "opened_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "due_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "status": {
+     "type": "enum",
+     "values": [
+      "open",
+      "in_progress",
+      "closed",
+      "overdue",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "downtime_h": {
+     "type": "number",
+     "nullable": true
+    }
+   }
+  },
+  "downtime": {
+   "target_hint": "the downtime event, cause category and impact",
+   "fields": {
+    "event_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "asset": {
+     "type": "string",
+     "nullable": true
+    },
+    "cause": {
+     "type": "string",
+     "nullable": true
+    },
+    "category": {
+     "type": "enum",
+     "values": [
+      "mechanical",
+      "electrical",
+      "material",
+      "changeover",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "start": {
+     "type": "date",
+     "nullable": true
+    },
+    "end": {
+     "type": "date",
+     "nullable": true
+    },
+    "duration_min": {
+     "type": "number",
+     "nullable": true
+    },
+    "impact": {
+     "type": "enum",
+     "values": [
+      "none",
+      "partial",
+      "full",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  },
+  "supplierclaim": {
+   "target_hint": "the supplier claim, defect class and disposition",
+   "fields": {
+    "claim_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "supplier": {
+     "type": "string",
+     "nullable": true
+    },
+    "part": {
+     "type": "string",
+     "nullable": true
+    },
+    "po_ref": {
+     "type": "id",
+     "nullable": true
+    },
+    "quantity": {
+     "type": "number",
+     "nullable": true
+    },
+    "defect_class": {
+     "type": "enum",
+     "values": [
+      "critical",
+      "major",
+      "minor",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "disposition": {
+     "type": "enum",
+     "values": [
+      "return",
+      "replace",
+      "rework",
+      "credit",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    },
+    "claim_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "value": {
+     "type": "number",
+     "nullable": true
+    }
+   }
+  },
+  "calibration": {
+   "target_hint": "the gauge calibration, its deviation against tolerance and verdict",
+   "fields": {
+    "gauge_id": {
+     "type": "id",
+     "nullable": true
+    },
+    "gauge_type": {
+     "type": "string",
+     "nullable": true
+    },
+    "standard": {
+     "type": "string",
+     "nullable": true
+    },
+    "calibrated_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "due_date": {
+     "type": "date",
+     "nullable": true
+    },
+    "deviation": {
+     "type": "number",
+     "nullable": true
+    },
+    "tolerance": {
+     "type": "number",
+     "nullable": true
+    },
+    "verdict": {
+     "type": "enum",
+     "values": [
+      "pass",
+      "fail",
+      "limited",
+      "unknown"
+     ],
+     "nullable": false,
+     "derived": true
+    }
+   }
+  }
+ }
+}
