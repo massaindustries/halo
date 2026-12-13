@@ -1,4 +1,4 @@
-# MfgBench — a manufacturing document benchmark
+# SteelBench — a manufacturing document benchmark
 
 Six queues of plant paperwork, 50 cases each, 300 total. Every case is one document
 packet, one question a planner would actually ask, and a gold answer with a written
@@ -45,7 +45,7 @@ member, so it stays measurable.
 ## Balance
 
 50 cases per queue: 18 clean, 18 with a real fault, 10 controlled stress, 4 compound.
-That is 36% clean against ClinicBench-V1's 42.7%, because that benchmark's own card
+That is 36% clean against MedBench-V1's 42.7%, because that benchmark's own card
 says its clean-heavy mix flatters every model on the abstention classes.
 
 ## The gate

@@ -11,10 +11,10 @@ tags:
   - calibration
   - selective-prediction
   - white-circle-halo
-pretty_name: MfgBench-V1
+pretty_name: SteelBench-V1
 ---
 
-# MfgBench-V1
+# SteelBench-V1
 
 **300 manufacturing document packets across six plant queues, each with a frozen
 field schema, a gold answer, and a documented reason for every abstention.**
@@ -48,7 +48,7 @@ wins, how a tolerance is applied, or when a value cannot be settled.
 | controlled stress | 20% | an adjacent digit, an ambiguous unit, an illegible stamp, a lookalike part |
 | compound | 8% | one real fault stacked on one controlled stress |
 
-ClinicBench-V1 ended at 42.7% clean and 14% controlled stress, and its card says that
+MedBench-V1 ended at 42.7% clean and 14% controlled stress, and its card says that
 makes the aggregate optimistic. This one is deliberately harder on the classes that
 measure abstention.
 

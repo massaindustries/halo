@@ -129,7 +129,7 @@ finetune:
                         # make it public for your final submission.
   recipe: "custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml"            # path of the Halo config you trained with
   command: "halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml -- --output_dir=/outputs/custode-mixed-lora-v8 --report_to=none"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""
+  dataset: "massaindustries/archivist-sft-v8"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "custode/mix.py and custode/external/to_sft_cases.py"      # corpus generator and curated-case converter
   generated_with: ["regolo: deepseek-v4.1-flash"]    # the curated cases were written by subagents on this model
   eval_command: "python custode/eval_command.py --model massaindustries/archivist-ministral3-8b-v8"      # ONE command that scores a model

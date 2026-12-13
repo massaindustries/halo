@@ -6,7 +6,7 @@
     "controlled": 10,
     "compound": 4
   },
-  "note": "50 cases per queue. The balance is deliberate: ClinicBench-V1 ended up at 42.7% clean and 14% controlled stress, and its own card says that makes the aggregate optimistic. Here clean is 36% and controlled stress plus compound is 28%. Every tag must be visible in the document text, not only in the metadata: the gate looks for the marker.",
+  "note": "50 cases per queue. The balance is deliberate: MedBench-V1 ended up at 42.7% clean and 14% controlled stress, and its own card says that makes the aggregate optimistic. Here clean is 36% and controlled stress plus compound is 28%. Every tag must be visible in the document text, not only in the metadata: the gate looks for the marker.",
   "classes": {
     "clean": {
       "share": 0.36,

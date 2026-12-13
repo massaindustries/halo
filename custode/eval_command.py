@@ -11,7 +11,7 @@ risk-coverage area) averaged over seeds.
     python custode/eval_command.py mistralai/Ministral-3-8B-Instruct-2512-BF16
 
     # a trained checkpoint, LoRA adapter directory or a merged model
-    python custode/eval_command.py massaindustries/custode-ministral3-8b-lora
+    python custode/eval_command.py massaindustries/archivist-ministral3-8b-v8
 
     # one seed, few items, machine-readable
     python custode/eval_command.py <model> --seeds 0 --limit 20 --json
