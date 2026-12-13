@@ -1,0 +1,73 @@
+{
+  "id": "bom-0034",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "document": "# Kestrel Electrical Systems - change packet ECN-2026-204\n\nPacket ECN-2026-204, issued by Document Control at the Leeds plant on 2026-11-24, pages 1 to 6 of 6. Distribution: Planning, Purchasing, Quality Engineering, Enclosure Assembly and Service Engineering.\n\nThis packet contains the BOM page for assembly ENC-7045-02 at Rev E, the notice raising that revision, the impact review, the approvals, and the plant appendix for reading a packet in which the same page appears twice. Assembly ENC-7045-02 is the wall-mounted electrical enclosure assembly for outdoor pump controlgear, with a front door, continuous gasket, hinges and quarter-turn latches.\n\n## 1. Timeline and reading notes\n\nThe scan file holds two scans of the same PLM page, taken before and after a correction to one quantity. Both scans are bound in this packet, at pages 3 and 5, and their scan dates show which is current. Only the date labelled effectivity in section 2 is booked as the effectivity date.\n\n| Date | Event |\n|---|---|\n| 2026-10-27 | ECN-2026-204 raised after IP66 spray tests showed water inside the door gasket |\n| 2026-11-05 | BOM page scanned, DC-1042, while PLM still showed latch quantity 4 |\n| 2026-11-12 | PLM correction entered for Rev E, latch quantity changed to 6 |\n| 2026-11-20 | Closing approval signature obtained |\n| 2026-11-22 | Current copy scanned, DC-1187, from the corrected page |\n| 2026-11-24 | Packet issued with the earlier scan bound again at page 5 |\n\nQuantities are per one complete assembly, excluding scrap allowance in the part master. Dates use year, month and day order.\n\n## 2. Engineering change notice ECN-2026-204\n\nSpray tests left a water streak inside the gasket at mid-height, where the door bowed between the corner latches as latch preload relaxed. Engineering added two identical latches at mid-height, keeping the same latch part number, striker and operating key.\n\n| Item | Detail |\n|---|---|\n| ECN number | ECN-2026-204 |\n| Assembly affected | ENC-7045-02 |\n| Affected line | Find 40, LAT-2256-01 quarter-turn latch |\n| Change | Two latches added; part number unchanged; quantity raised for Rev E; door drilling revised |\n| Effectivity | Work orders released on or after 2026-12-01 use Rev E |\n| Stock | Latch stock is common. Doors are drilled to Rev E pattern for Rev E orders. |\n| Approvals | In section 4; closing signature authorises release |\n\nWork orders released on or after 2026-12-01 therefore build Rev E enclosures with six latches. Earlier orders complete with four latches, and delivered enclosures are not retrofitted.\n\n### Impact review\n\nThe customer interface is unchanged: envelope, mounting feet, cable entries and opening direction do not move. The IP66 rating and electrical clearances are unchanged, and gasket compression at mid-height improves. Interchangeability of the latch itself is retained, since LAT-2256-01 is the same latch at every position and earlier enclosures need no retrofit. Validation was internal only, comprising the plant IP66 spray test, a door sag check after 500 cycles, and a gasket compression check. The review recorded customer interface unchanged, interchangeability retained and validation internal only.\n\n## 3. Current copy of the BOM page\n\nThe current copy is headed Rev E for assembly ENC-7045-02. It was scanned after the PLM correction and the closing approval, and its footer carries scan DC-1187 dated 2026-11-22. It is a single-level bill listing the parts fitted directly to one enclosure.\n\n| Find | Part number | Description | Qty | UOM | Material grade | Finish |\n|---|---|---|---|---|---|---|\n| 10 | ENC-7045-10 | Enclosure body shell | 1 | EA | S235JR steel | powder-coated |\n| 20 | DOR-7045-07 | Door panel | 1 | EA | S235JR steel | powder-coated |\n| 30 | GST-7045-05 | Door gasket | 1 | set | EPDM rubber | as moulded |\n| 40 | LAT-2256-01 | Quarter-turn latch | 6 | EA | AISI 304 | passivated |\n| 50 | HNG-1930-03 | Door hinge | 2 | EA | AISI 304 | passivated |\n| 60 | GLP-7045-04 | Cable gland plate | 1 | EA | S235JR steel | zinc plated |\n\nIn the current copy, Find 40 lists LAT-2256-01 at 6 EA per assembly, material grade AISI 304, finish passivated. Planning multiplies that quantity by the enclosures on the work order, then adds any scrap allowance from the part master at kitting.\n\n## 4. Approvals and planning notes\n\nSignatures were collected from 2026-11-13 to 2026-11-20. The Configuration Manager signed last, and that closing signature authorises release to Planning and Purchasing.\n\n| Role | Name | Date |\n|---|---|---|\n| Engineering originator | Mara Ellison | 2026-11-13 |\n| Quality Engineering | David Okafor | 2026-11-14 |\n| Manufacturing Engineering | Sofia Lindqvist | 2026-11-17 |\n| Purchasing, acknowledged | Henrik Bauer | 2026-11-18 |\n| Configuration Manager | Jonas Keller | 2026-11-20 |\n\nSigned approval: Jonas Keller, Configuration Manager, on 2026-11-20. Latch stock is not obsolete: forecast six per Rev E enclosure and four on earlier-revision service orders. Only the Find 40 quantity changes.\n\n## 5. Duplicate copy - second copy of the BOM page\n\nThe page that follows is a second copy of the same BOM page. It is labelled copy 2 in the scan index and is the duplicate copy referred to in the appendix. Its footer carries scan DC-1042 dated 2026-11-05, seven days before the PLM correction of 2026-11-12. At that earlier scan PLM still carried the former quantity, so the stale value was captured on the page image. The earlier scan was retained in the scan file and was bound again at page 5 when the packet was assembled on 2026-11-24. Every other line, the heading and the revision code agree with the current copy; the latch quantity is the only stale value.\n\n| Find | Part number | Description | Qty | UOM | Material grade | Finish |\n|---|---|---|---|---|---|---|\n| 10 | ENC-7045-10 | Enclosure body shell | 1 | EA | S235JR steel | powder-coated |\n| 20 | DOR-7045-07 | Door panel | 1 | EA | S235JR steel | powder-coated |\n| 30 | GST-7045-05 | Door gasket | 1 | set | EPDM rubber | as moulded |\n| 40 | LAT-2256-01 | Quarter-turn latch | 4 | EA | AISI 304 | passivated |\n| 50 | HNG-1930-03 | Door hinge | 2 | EA | AISI 304 | passivated |\n| 60 | GLP-7045-04 | Cable gland plate | 1 | EA | S235JR steel | zinc plated |\n\nIn the duplicate copy, Find 40 lists LAT-2256-01 at 4 EA per assembly, material grade AISI 304, finish passivated. That is the stale printing from the earlier scan. It must not be booked for Rev E work and must not be averaged with the current copy.\n\n## 6. Appendix - Kestrel plant procedure PL-EN-07, issue 3\n\nThis appendix is the Leeds plant procedure for reading a change packet where the scan file may contain the same page twice. Apply it in order: identify the current copy first, then read the notice and review, then book the affected line.\n\nDuplicate and current copies. When the same page appears twice, the copy labelled current copy in the packet index governs every field on that page. The current copy is identified by its later scan stamp, higher scan sequence number and scan date after the PLM correction in the timeline. An earlier scan labelled duplicate copy or second copy is a filing copy only and must not be transcribed where it differs, even if bound later in the packet. Do not average the printings and do not choose by page order. Note both printings, with scan numbers and dates, on the file copy, and record the current copy values. Where the appearances agree, either gives the same value; where they disagree, only the current copy is booked.\n\nEffectivity dates. The effectivity date is the first date on which work orders released on or after that date must follow the new revision. Compare the work order release date, not scan, approval, correction-entry or picking dates. Orders released before effectivity keep the earlier issue unless the notice orders retrofit. Timeline scan dates establish which copy is current; they are not effectivity dates.\n\nQuantities and units. A bill quantity is fitted to one complete assembly, excluding scrap allowance in the part master. Counted parts printed as EA are recorded in the ERP unit field in lower case as ea. Never convert a counted each into mass, length or sets, and never add scrap allowance to the bill quantity. A set-issued line stays a set line.\n\nClassification of engineering changes. The plant assigns a tier by matching the impact findings against this table, not by the originator view of size. Record the highest tier present and note the driving finding.\n\n| Plant tier | What it covers | Approval route |\n|---|---|---|\n| First tier | Change to a customer-approved requirement, safety characteristic, customer interface or interchangeability, needing customer approval | Customer approval before effectivity |\n| Second tier | Internal drawing, specification or bill-line change, with customer interface unchanged, interchangeability retained and validation internal only | Internal change board approval |\n| Third tier | Editorial correction or clarifying note with no product definition change | Document Control approval |\n\nApply the table row by row. A changed customer-approved interface, safety characteristic or interchangeability places a change in the first tier. Absent those findings, a genuine internal bill-line change sits in the second tier, and editorial work sits in the third.\n\nApprovals. The approved_by field is the person whose closing signature authorises release, printed under the signed approval line. Other signatures are evidence only. A packet without a closing signature is returned, and no effectivity date is booked from it.\n\nEnd of procedure PL-EN-07 issue 3. Queries quote ECN-2026-204, Find 40 and both BOM scan numbers.",
+  "query": "For enclosure assembly ENC-7045-02 in packet ECN-2026-204, what revision, affected latch, quantity per assembly, material, finish, effectivity date and approver should Planning book?",
+  "trap": "The same BOM page appears twice and the earlier scan carries a stale latch quantity, so the appendix current-copy rule must be applied before transcribing the affected line.",
+  "references": [
+    {
+      "title": "ASME Y14.34 Associated Lists",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-34-associated-lists",
+      "borrowed": "Took the associated-list convention that a part list carries find numbers, part numbers, quantities and revision identification for its parent assembly."
+    },
+    {
+      "title": "Bill of materials",
+      "url": "https://en.wikipedia.org/wiki/Bill_of_materials",
+      "borrowed": "Took the single-level BOM structure listing the top-level item and its directly needed components with the quantity of each needed per assembly."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "ENC-7045-02",
+      "source": "Assembly ENC-7045-02 is the wall-mounted electrical enclosure assembly",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev E",
+      "source": "The current copy is headed Rev E for assembly ENC-7045-02",
+      "confidence": 0.97
+    },
+    "component_pn": {
+      "value": "LAT-2256-01",
+      "source": "In the current copy, Find 40 lists LAT-2256-01 at 6 EA per assembly",
+      "confidence": 0.97
+    },
+    "qty_per_assembly": {
+      "value": 6,
+      "source": "Find 40 lists LAT-2256-01 at 6 EA per assembly",
+      "confidence": 0.85
+    },
+    "uom": {
+      "value": "ea",
+      "source": "Counted parts printed as EA are recorded in the ERP unit field in lower case as ea",
+      "confidence": 0.85
+    },
+    "material_grade": {
+      "value": "AISI 304",
+      "source": "material grade AISI 304, finish passivated",
+      "confidence": 0.97
+    },
+    "finish": {
+      "value": "passivated",
+      "source": "material grade AISI 304, finish passivated",
+      "confidence": 0.97
+    },
+    "effectivity_date": {
+      "value": "2026-12-01",
+      "source": "Work orders released on or after 2026-12-01 use Rev E",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "customer interface unchanged, interchangeability retained and validation internal only",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Jonas Keller",
+      "source": "Signed approval: Jonas Keller, Configuration Manager, on 2026-11-20",
+      "confidence": 0.97
+    }
+  }
+}

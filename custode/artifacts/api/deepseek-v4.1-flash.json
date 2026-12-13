@@ -1,0 +1,23 @@
+{
+ "provider": "regolo",
+ "model": "deepseek-v4.1-flash",
+ "items": 540,
+ "max_tokens": 8192,
+ "fails": 0,
+ "finish_reasons": {
+  "stop": 540
+ },
+ "seconds": 455.2,
+ "parse_rate": 1.0,
+ "silent_error_rate": 0.033385,
+ "cov@1%": 0.005418,
+ "cov@0.5%": 0.005418,
+ "cov@2%": 0.005418,
+ "commits": 1288,
+ "per_source": {
+  "logs": 0.633252,
+  "tables": 0.2,
+  "entity": 1.0,
+  "triage": 0.023529
+ }
+}

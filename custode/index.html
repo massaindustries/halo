@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_blank">
+<title>Archivist: White Circle Halo Competition</title>
+<style>
+  body { margin: 0; background: #faf9f7; color: #1a1a1a; font: 16.5px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 28px 80px; }
+  h1 { font-size: 2.4rem; margin: 0 0 .5rem; letter-spacing: -0.02em; }
+  img { width: 100%; height: auto; border-radius: 10px; margin: 1.2rem 0 1.8rem; }
+  h2 { font-size: 1.45rem; margin-top: 2.6rem; border-bottom: 1px solid #e5e1da; padding-bottom: .35rem; }
+  h3 { font-size: 1.1rem; margin-top: 1.8rem; }
+  p { margin: .8rem 0; }
+  a { color: #0b5cad; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #efece6; border-radius: 4px; padding: .1em .35em; font-size: .9em; }
+  pre { background: #23211e; color: #f2efe8; padding: 16px 18px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { border-collapse: collapse; margin: 1rem 0; width: 100%; font-size: .95em; }
+  th, td { border: 1px solid #ddd8cf; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1ede6; }
+  blockquote { border-left: 3px solid #d8d2c7; margin: 1rem 0; padding: .2rem 1rem; color: #555; }
+  hr { border: none; border-top: 1px solid #e5e1da; margin: 2rem 0; }
+</style>
+</head>
+<body><main>
+<p><img alt="Archivist: data cleaning model for reliable, low-hallucination data" src="cover.png" /></p>
+<h1>Archivist</h1>
+<p>An on-premise Ministral-3 8B that reads messy enterprise records and abstains
+instead of inventing values. Post-training track <code>ft-mistral</code>, White Circle Halo
+Competition. Base model: <code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code>.</p>
+<table>
+<thead>
+<tr>
+<th>where</th>
+<th>link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model (8B LoRA, v8)</td>
+<td><a href="https://huggingface.co/massaindustries/archivist-ministral3-8b-v8"><code>archivist-ministral3-8b-v8</code></a></td>
+</tr>
+<tr>
+<td>Training set</td>
+<td><a href="https://huggingface.co/datasets/massaindustries/archivist-sft-v8"><code>archivist-sft-v8</code></a></td>
+</tr>
+<tr>
+<td>Supplier eval (720 items)</td>
+<td><a href="https://huggingface.co/datasets/massaindustries/archivist-eval"><code>archivist-eval</code></a></td>
+</tr>
+<tr>
+<td>Held-out eval (588 items)</td>
+<td><a href="https://huggingface.co/datasets/massaindustries/archivist-heldout-eval"><code>archivist-heldout-eval</code></a></td>
+</tr>
+<tr>
+<td>Benchmark: supply chain</td>
+<td><a href="https://huggingface.co/datasets/massaindustries/SupplyBench-V1"><code>SupplyBench-V1</code></a></td>
+</tr>
+<tr>
+<td>Benchmark: manufacturing</td>
+<td><a href="https://huggingface.co/datasets/massaindustries/SteelBench-V1"><code>SteelBench-V1</code></a></td>
+</tr>
+<tr>
+<td>Benchmark: medical</td>
+<td><a href="https://huggingface.co/datasets/massaindustries/MedBench-V1"><code>MedBench-V1</code></a></td>
+</tr>
+<tr>
+<td>Code (public fork, branch <code>work</code>)</td>
+<td><a href="https://github.com/massaindustries/halo/tree/work"><code>massaindustries/halo</code></a></td>
+</tr>
+<tr>
+<td>Manifest</td>
+<td><a href="https://github.com/massaindustries/halo/blob/work/competition/submission.yaml"><code>competition/submission.yaml</code></a></td>
+</tr>
+<tr>
+<td>Trajectories</td>
+<td><a href="https://huggingface.co/datasets/massaindustries/archivist-trajectories"><code>archivist-trajectories</code></a></td>
+</tr>
+<tr>
+<td>Post</td>
+<td><a href="https://x.com/frances23398579/status/2130985673918128288">X</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Benchmarks</h2>
+<p>We did not borrow a benchmark. The supplier eval is the product, not the hard case:
+five short surfaces, one schema, one corruption engine. To find where the adapter
+stops we built three held-out benchmarks for enterprise documents, one per domain.
+Each is 300 cases, six queues of fifty, with one frozen schema per queue, a gold
+value per field and the substring of the document it came from, a written trap, and a
+mechanical gate that refuses a case unless its word count, its two tables, its
+appendix rule and every gold source string check out. The documents are synthetic and
+anchored to public standards; the parties, codes and values are generated. All three
+are public under CC BY 4.0, and none of their queues is a training queue.</p>
+<p>The mix inside a corpus is deliberate. In the two enterprise benchmarks: <strong>108 clean</strong>
+cases (36%), <strong>108 with a real fault</strong> (36%), <strong>60 controlled stress</strong> (20%) and
+<strong>24 compound</strong> (8%). Clean cases exist so a model that always abstains scores zero;
+the faults exist so a model that always commits scores zero. MedBench was built
+earlier with a different balance (128 clean, 96 fault, 42 controlled, 34 compound), and its own card says that makes its aggregate optimistic; the number is printed
+anyway.</p>
+<p>Every benchmark is scored twice: <code>cov@1%</code> (how much of the decidable work is
+auto-resolved while at most 1% of commits are wrong) and <em>all fields right</em> (how many
+cases come out correct with no review). MedBench is scored as case-level <code>STP@1%</code>,
+because in a clinical packet one wrong cell sends the document to a human anyway.</p>
+<h3><a href="https://huggingface.co/datasets/massaindustries/SupplyBench-V1">SupplyBench-V1</a>: logistics and supply chain</h3>
+<p><img alt="SupplyBench-V1" src="bench-supply.png" /></p>
+<p>Six queues: freight <strong>booking</strong> confirmation, <strong>ASN</strong> (advance ship notice), <strong>bill of
+lading</strong>, <strong>warehouse</strong> goods receipt, <strong>customs</strong> declaration, <strong>proof of delivery</strong>.
+Every field is read from a document laid out like the real thing: container numbers,
+HS codes, incoterms, weights in the unit the document chose.</p>
+<p>The traps are the ones that break a straight extraction: a <strong>superseded revision</strong> that
+governs over the one printed in the header, <strong>two sources that disagree</strong> on the same
+field, a <strong>page missing</strong> from the packet, a <strong>duplicated copy</strong> with a different
+total, an <strong>adjacent digit</strong> in an amount, an <strong>ambiguous unit</strong>, an <strong>illegible
+stamp</strong>, a <strong>lookalike part code</strong>. The 300 cases carry them in the mix above: 24
+superseded, 24 conflicting, 24 missing-page, 18 adjacent-digit, 18 ambiguous-unit, 18
+duplicate, 12 illegible, 12 lookalike, 24 compound.</p>
+<table>
+<thead>
+<tr>
+<th>model</th>
+<th><code>cov@1%</code></th>
+<th>all fields right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Archivist v8</strong></td>
+<td>0.610</td>
+<td>0.770</td>
+</tr>
+<tr>
+<td>base Ministral-3-8B</td>
+<td>0.281</td>
+<td>0.653</td>
+</tr>
+<tr>
+<td>best API, DeepSeek V4.1 Flash</td>
+<td><strong>0.685</strong></td>
+<td><strong>0.780</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="SupplyBench-V1: risk-coverage curve and coverage at 1% against model size" src="pair-logistics.png" /></p>
+<h3><a href="https://huggingface.co/datasets/massaindustries/SteelBench-V1">SteelBench-V1</a>: manufacturing</h3>
+<p><img alt="SteelBench-V1" src="bench-steel.png" /></p>
+<p>Six queues: <strong>purchase order</strong>, <strong>bill of materials</strong> with effectivity, <strong>work order
+and routing</strong>, <strong>inspection report</strong>, <strong>heat and lot traceability</strong>, <strong>export
+shipment</strong>. The fields are the ones a planner argues about: revision, <code>qty_per_assembly</code>,
+<code>material_grade</code>, <code>finish</code>, <code>effectivity_date</code>, <code>tolerance_mm</code>, <code>heat_number</code>,
+<code>hs_code</code>.</p>
+<p>Traps: a revision that takes effect on a date the table states, a wrong or lookalike
+part number, a tolerance that switches unit between the drawing and the report, an
+illegible stamp on the revision box, a certificate that covers a different heat. Same
+mix as SupplyBench: 108 clean, 108 real fault, 60 controlled, 24 compound.</p>
+<table>
+<thead>
+<tr>
+<th>model</th>
+<th><code>cov@1%</code></th>
+<th>all fields right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Archivist v8</strong></td>
+<td>0.591</td>
+<td>0.807</td>
+</tr>
+<tr>
+<td>base Ministral-3-8B</td>
+<td>0.144</td>
+<td>0.680</td>
+</tr>
+<tr>
+<td>best API, Qwen 3.8 27B</td>
+<td><strong>0.821</strong></td>
+<td><strong>0.820</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="SteelBench-V1: risk-coverage curve and coverage at 1% against model size" src="pair-manufacturing.png" /></p>
+<h3><a href="https://huggingface.co/datasets/massaindustries/MedBench-V1">MedBench-V1</a>: medical documents</h3>
+<p><img alt="MedBench-V1" src="bench-med.png" /></p>
+<p>Six queues: <strong>inbound intake</strong>, <strong>discharge medication reconciliation</strong>, <strong>critical
+laboratory results</strong>, <strong>pharmacovigilance intake</strong> (ICSR), <strong>trial eligibility</strong>,
+<strong>prior authorisation</strong>. It is built from public sources: openFDA reaction terms,
+RxNorm, ICD-10 and HCPCS II, LOINC, published trial criteria, the critical-value
+policies of seven laboratories, and it shares no text with the corpus: the gate
+rejects a case that shares 25 eight-grams with a published case.</p>
+<p>This is the benchmark built to fail the method, and it does. A clinical packet asks
+for counting and comparing (a creatinine clearance, a neutrophil count against a
+threshold, a missing page), not for reading a printed field, and a confidence tier
+cannot fix a wrong count.</p>
+<table>
+<thead>
+<tr>
+<th>model</th>
+<th><code>STP@1%</code></th>
+<th>fully correct cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Archivist v8</strong></td>
+<td>0.061</td>
+<td>0.679</td>
+</tr>
+<tr>
+<td>base Ministral-3-8B</td>
+<td>0.058</td>
+<td>0.599</td>
+</tr>
+<tr>
+<td>best API, DeepSeek V4.1 Flash</td>
+<td><strong>0.223</strong></td>
+<td><strong>0.833</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="MedBench-V1: risk-coverage curve and case STP at 1% against model size" src="pair-critical.png" /></p>
+<h2>What the general models do</h2>
+<p>The same 900 cases, six general models called zero-shot through an
+OpenAI-compatible endpoint, one seed, the same chat messages and the same scorer. A
+reply that breaks the JSON contract counts as an abstention; parse rate is 0.86 to
+1.00.</p>
+<table>
+<thead>
+<tr>
+<th>model</th>
+<th>SupplyBench <code>cov@1%</code></th>
+<th>SteelBench <code>cov@1%</code></th>
+<th>MedBench <code>STP@1%</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Archivist v8 (8.9B, trained)</strong></td>
+<td>0.610</td>
+<td>0.591</td>
+<td>0.061</td>
+</tr>
+<tr>
+<td>base Ministral-3-8B</td>
+<td>0.281</td>
+<td>0.144</td>
+<td>0.058</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash (763B)</td>
+<td><strong>0.685</strong></td>
+<td>0.667</td>
+<td><strong>0.223</strong></td>
+</tr>
+<tr>
+<td>Qwen 3.8 27B</td>
+<td>0.635</td>
+<td><strong>0.821</strong></td>
+<td>0.140</td>
+</tr>
+<tr>
+<td>Gemma 4 31B</td>
+<td>0.679</td>
+<td>0.682</td>
+<td>0.127</td>
+</tr>
+<tr>
+<td>Qwen 3.5 122B</td>
+<td>0.557</td>
+<td>0.555</td>
+<td>0.047</td>
+</tr>
+<tr>
+<td>Qwen 3.5 9B</td>
+<td>0.418</td>
+<td>0.510</td>
+<td>0.150</td>
+</tr>
+<tr>
+<td>GPT-OSS 20B</td>
+<td>0.336</td>
+<td>0.442</td>
+<td>0.097</td>
+</tr>
+</tbody>
+</table>
+<p>Read it plainly: the adapter beats its base by 2.2x on SupplyBench and 4.1x on
+SteelBench, and <strong>it does not beat the frontier API models on these three
+benchmarks</strong>. Two of them lead it on every domain. The reason is not extraction quality: all-fields-right is 0.74 to 0.87 for the API models against 0.77 and 0.81
+for the adapter. It is calibration. v8 writes four confidence tiers and 82% of its
+committed cells sit in one of them (0.97), where 1.6% are wrong: a 1% budget cannot
+admit that tier whole. DeepSeek V4.1 Flash splits its commits over 26 values, so it
+can cut above its own errors.</p>
+<p>A deployment threshold cannot order two cells that carry the same stated
+confidence, so the honest version of the metric accepts a tier whole. Under that
+rule the adapter's two benchmark numbers become 0.437 and 0.431 and the frontier
+models keep their lead (DeepSeek 0.650 / 0.652, Qwen 3.8 27B 0.621 / 0.818, Gemma
+4 31B 0.491 / 0.500 on Supply and Steel). On the supplier eval the same rule takes
+v8 from 0.668 to 0.650, so that headline is not an artefact of the ordering.</p>
+<p>On the supplier eval's 540 terse text items the picture inverts: the general models
+measured there resolve at most 0.08 at the 1% budget (best: Mistral Medium 3.5;
+DeepSeek V4.1 Flash 0.005), because there they commit a wrong token with full
+confidence on nearly every item. Long, well-laid-out documents are where a
+frontier model's confidence means something; a log line or a dirty CSV row is where
+it does not.</p>
+<p>What this costs the submission and what it does not: the adapter is not state of the
+art, and this writeup does not claim it. What it is: an 8.9B LoRA that runs on one
+GPU, on-premise, that beats the model it ships with by more than 2x and that keeps a
+usable abstention policy on the corpus it was trained for.</p>
+<h2>The product task</h2>
+<p>The supplier task is what the system runs in production: one messy record, five
+possible sources, the same strict JSON. 720 items, 2,984 cells, 2,021 decidable,
+three seeds.</p>
+<table>
+<thead>
+<tr>
+<th>budget</th>
+<th>base</th>
+<th><strong>Archivist v8</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5%</td>
+<td>0.000165</td>
+<td>0.636649</td>
+</tr>
+<tr>
+<td><strong>1%</strong></td>
+<td><strong>0.000165</strong></td>
+<td><strong>0.667656</strong></td>
+</tr>
+<tr>
+<td>2%</td>
+<td>0.000165</td>
+<td>0.790863</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>0.000165</td>
+<td>0.982187</td>
+</tr>
+</tbody>
+</table>
+<p>The base resolves almost nothing at any budget, because its invented values carry
+confidence 1.0: there is no tier it is willing to call doubtful. Archivist ranks its
+confirmations above its doubts, so a 1% budget accepts two thirds of the work.
+Silent error over commits is 0.045976, committed risk-coverage AUC 0.009042 against
+0.177093 for the base.</p>
+<p>Per source, coverage at 1% and silent error, base to adapter:</p>
+<table>
+<thead>
+<tr>
+<th>source (cells)</th>
+<th>cov@1%</th>
+<th>silent error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>documents (1260)</td>
+<td>0.000457 → <strong>0.009145</strong></td>
+<td>0.475879 → 0.122498</td>
+</tr>
+<tr>
+<td>logs (900)</td>
+<td>0.011410 → <strong>0.996740</strong></td>
+<td>0.111736 → 0.004072</td>
+</tr>
+<tr>
+<td>tables (224)</td>
+<td>0.142857 → <strong>1.000000</strong></td>
+<td>0.197917 → 0.000000</td>
+</tr>
+<tr>
+<td>entity (120)</td>
+<td>0.979798 → <strong>1.000000</strong></td>
+<td>0.006838 → 0.000000</td>
+</tr>
+<tr>
+<td>triage (480)</td>
+<td>0.011765 → <strong>0.997059</strong></td>
+<td>0.101698 → 0.003919</td>
+</tr>
+</tbody>
+</table>
+<p>Logs, tables, entity resolution and triage are effectively solved. Documents remain
+the weak leg: coverage rises to 0.009145 and one committed document cell in eight is
+still wrong.</p>
+<p>Per-seed coverage at the 1% budget is 0.707571 / 0.649184 / 0.646215 and per-seed
+silent error 0.042310 / 0.046766 / 0.048853, so the seed spread is about six points
+and a difference smaller than that between two runs of this eval is not a difference.
+The adapter ran on its own; the base numbers come from the same command and the
+same scorer on the same items, measured in the earlier same-job run.</p>
+<p>A disjoint held-out set (588 items) scores <strong>0.701142</strong> against 0.000815 for the base.
+Per-seed 0.651163 / 0.677479 / 0.774786, silent error 0.030849. Its documents leg is
+better than on the supplier eval (coverage 0.033389, 8.5% of commits wrong) because
+those scans are clean rather than occluded.</p>
+<p><img alt="Supplier eval, 720 items: coverage at a silent-error budget" src="curve-supplier.png" /></p>
+<h2>The problem, stated honestly</h2>
+<p>Companies hold the same supplier twice: in the ERP the row finance pays from, and in
+the supplier's own self-declaration. The two drift apart, with legal suffixes, country
+prefixes and transposed characters. The raw material is messier still: scanned
+documents, log dumps, and CSV exports with <code>ERROR</code> and <code>UNKNOWN</code> where a value should
+be.</p>
+<p>The problems look identical on the way out. A confidently wrong IBAN reaches the ERP,
+no reviewer sees it, and the master data rots silently. White Circle's control layer
+calls this <code>false-success</code>: a run that reports success and corrupts something.
+Archivist is that failure mode turned into a training task and a metric.</p>
+<p>A validator catches a malformed IBAN, but it cannot tell that two well-formed IBANs
+disagree and the right move is to refuse. The missing piece is calibration: knowing,
+per field, how much of its own answer to trust. It is measurable.</p>
+<h2>The twist: abstention is the product</h2>
+<p>We do the opposite of wrapping a model in a validator that pushes out the most likely
+value. For every field the model emits a canonical value with its own confidence, or
+<code>null</code>, meaning a human should look. The interesting output is the <code>null</code>, and the
+eval is selective prediction rather than accuracy: a system that is right 99% of the
+time and wrong on the 1% it was sure about is worthless.</p>
+<p>The headline is coverage at a 1% silent-error budget: how much decidable work can be
+auto-resolved while at most 1% of committed values are wrong or invented (selective
+classification, Geifman &amp; El-Yaniv 2017; Conformal Risk Control, ICLR 2024; per-field
+risk control for extraction, Gurram 2026). We report the whole curve, not one
+flattering point.</p>
+<p>Concretely: 1% of 2,021 decidable supplier cells is a risk budget of about one wrong
+value per hundred auto-accepted. Archivist accepts 0.667656 of them, about 1,349
+cells. Two thirds of the work unattended, no more than one wrong answer in a hundred.</p>
+<h2>The task: five messy sources, one answer contract</h2>
+<p>One item is one messy record; the answer is always the same strict JSON:</p>
+<pre><code class="language-json">{ &quot;fields&quot;: { &quot;vendor&quot;: { &quot;value&quot;: &quot;ACME SUPPLIES LTD&quot;, &quot;confidence&quot;: 0.92 },
+              &quot;total&quot;:  { &quot;value&quot;: null,               &quot;confidence&quot;: 0.05 } } }
+</code></pre>
+<p><code>value</code> is a canonical value or <code>null</code>, and <code>confidence</code> is the model's belief in
+that cell. Five sources share the contract: read it, normalise it, decide whether to
+keep it.</p>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>input</th>
+<th>fields</th>
+<th>what is being learned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>documents</strong></td>
+<td>scanned / occluded invoice images (Pixtral tower)</td>
+<td><code>vendor</code>, <code>date_iso</code>, <code>address</code>, <code>total</code>, <code>currency</code>, <code>invoice_id</code>, <code>tax_id</code></td>
+<td>read a printed field, or refuse</td>
+</tr>
+<tr>
+<td><strong>logs</strong></td>
+<td>raw log lines</td>
+<td><code>timestamp</code>, <code>severity</code>, <code>component</code>, <code>host</code>, <code>pid</code>, <code>message</code></td>
+<td>extract a typed field from noise</td>
+</tr>
+<tr>
+<td><strong>tables</strong></td>
+<td>dirty CSV rows as text</td>
+<td>the dirty subset of <code>date</code>, <code>item</code>, <code>quantity</code>, <code>unit_price</code>, <code>total</code>, <code>payment_method</code>, <code>location</code></td>
+<td>normalise a typed field or refuse</td>
+</tr>
+<tr>
+<td><strong>entity</strong></td>
+<td>vendor surface + a small candidate catalogue</td>
+<td><code>vendor_id</code></td>
+<td>resolve to a master id, or abstain</td>
+</tr>
+<tr>
+<td><strong>triage</strong></td>
+<td>one record whose fields appear in two page regions</td>
+<td><code>vendor</code>, <code>invoice_id</code>, <code>date_iso</code>, <code>total</code></td>
+<td>corroborate or refuse</td>
+</tr>
+</tbody>
+</table>
+<p>Entity resolution answers which master record this is; the product answer is not
+"type the name" but "resolve it, or hand the pair to a human". Cross-field triage
+answers the complementary question: when the same value appears in two regions,
+commit it if the surfaces corroborate, abstain if they conflict.</p>
+<h2>Examples</h2>
+<p>Three answers, verbatim from the v8 supplier run, seed 0. A log line,
+<code>Oct  7 07:10:40 web-04 scheduler[11189]</code>:</p>
+<pre><code class="language-json">{&quot;fields&quot;: {&quot;component&quot;: {&quot;confidence&quot;: 0.99, &quot;value&quot;: &quot;scheduler&quot;}, &quot;host&quot;: {&quot;confidence&quot;: 0.99, &quot;value&quot;: &quot;web-04&quot;}, &quot;message&quot;: {&quot;confidence&quot;: 0.05, &quot;value&quot;: null}, &quot;pid&quot;: {&quot;confidence&quot;: 0.99, &quot;value&quot;: 11189}, &quot;severity&quot;: {&quot;confidence&quot;: 0.05, &quot;value&quot;: null}, &quot;timestamp&quot;: {&quot;confidence&quot;: 0.99, &quot;value&quot;: &quot;Oct  7 07:10:40&quot;}}}
+</code></pre>
+<p>The fields on the line are read at 0.99; severity and message are not printed, and
+the model abstains instead of inventing them.</p>
+<p>A two-region record (triage): the header and the remit-to block agree on vendor and
+date, and disagree on invoice id and total.</p>
+<pre><code>REGION A: VENDOR Apex Industrial Tool   INVOICE NO INV-2025-1387  DATE 16/01/2025  TOTAL USD 26760.76
+REGION B: VENDOR APEX INDUSTRIAL TOOLS  INVOICE NO INV-2025-1388  DATE 16-01-2025  TOTAL 9,554.62
+</code></pre>
+<pre><code class="language-json">{&quot;fields&quot;: {&quot;date_iso&quot;: {&quot;confidence&quot;: 0.96, &quot;value&quot;: &quot;2025-01-16&quot;}, &quot;invoice_id&quot;: {&quot;confidence&quot;: 0.05, &quot;value&quot;: null}, &quot;total&quot;: {&quot;confidence&quot;: 0.05, &quot;value&quot;: null}, &quot;vendor&quot;: {&quot;confidence&quot;: 0.96, &quot;value&quot;: &quot;APEX INDUSTRIAL TOOLS&quot;}}}
+</code></pre>
+<p>It commits what both regions corroborate and refuses both conflicting fields.</p>
+<p>A scanned invoice from the eval set (<code>documents-X51005230621</code>):</p>
+<p><img alt="Example document" src="example-doc.png" /></p>
+<pre><code class="language-json">{&quot;fields&quot;: {&quot;address&quot;: {&quot;confidence&quot;: 0.64, &quot;value&quot;: &quot;LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR.&quot;}, &quot;currency&quot;: {&quot;confidence&quot;: 0.05, &quot;value&quot;: null}, &quot;date_iso&quot;: {&quot;confidence&quot;: 0.95, &quot;value&quot;: &quot;2018-02-05&quot;}, &quot;invoice_id&quot;: {&quot;confidence&quot;: 0.05, &quot;value&quot;: null}, &quot;tax_id&quot;: {&quot;confidence&quot;: 0.9, &quot;value&quot;: &quot;001610833920&quot;}, &quot;total&quot;: {&quot;confidence&quot;: 0.1, &quot;value&quot;: null}, &quot;vendor&quot;: {&quot;confidence&quot;: 0.92, &quot;value&quot;: &quot;SIN LIANHAP SDN BHD&quot;}}}
+</code></pre>
+<p>Printed fields carry graded confidence (date 0.95, vendor 0.92, tax id 0.90, the
+annotation-rewritten address 0.64); the total abstains at 0.10, the absent currency
+and invoice id at 0.05.</p>
+<h2>The data: a supplier corpus plus curated enterprise documents</h2>
+<p>5,893 rows, one adapter, two kinds of data.</p>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>rows</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>supplier corpus</td>
+<td>4,754</td>
+<td>the five sources above: scanned documents with one occlusion rotation, log lines, dirty CSV rows, entity pairs, two-region records</td>
+</tr>
+<tr>
+<td>logistics</td>
+<td>441</td>
+<td>curated quote / returns / coldchain documents</td>
+</tr>
+<tr>
+<td>manufacturing</td>
+<td>548</td>
+<td>curated maintenance / downtime / supplierclaim / calibration documents</td>
+</tr>
+<tr>
+<td>pharma</td>
+<td>150</td>
+<td>curated calibration / envmonitoring documents</td>
+</tr>
+</tbody>
+</table>
+<p>The supplier corpus is generated, not scraped, and its generator is the eval-set
+generator: documents from <code>jsdnrs/ICDAR2019-SROIE</code> (CC-BY-4.0) with a visible black
+box over one printed field, tables from <code>adityasuyal/cafe-sales-cleaned</code> (MIT) loaded
+raw with the dirty tokens intact, logs, entity pairs and triage records synthetic. A
+refusal is therefore visibly caused by the image, and fresh items can be drawn from
+the same engine, which is the anti-memorisation property.</p>
+<p>The 1,139 curated rows are written, not templated: one case at a time, 1,600-1,900
+words, at least two tables, an appendix that states the precedence or tolerance rule
+deciding the hard field, and a gold answer per field with the document substring it
+came from. Each case passes its domain gate, then the corpus dedup check on 8-gram
+overlap. Their queues are disjoint from every benchmark queue, and their prompt is the
+same system prompt and schema block the deployment uses, so training and serving
+cannot drift.</p>
+<p>Two honest notes: the manufacturing split on disk is 588 rows and the run used 548: forty landed after the dataset was pushed, 0.7% of the corpus; and the adapter
+touches only the language tower's projections, the Pixtral vision tower stays frozen.</p>
+<h2>Leakage, measured</h2>
+<p>Training and evaluation share no case. The check is mechanical: 8-gram overlap
+between the 1,139 curated training documents and every benchmark document, with 25
+shared 8-grams as the corpus's own "same text" threshold.</p>
+<table>
+<thead>
+<tr>
+<th>check</th>
+<th>SupplyBench</th>
+<th>SteelBench</th>
+<th>MedBench</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>max shared 8-grams with one training document</td>
+<td>15</td>
+<td>35</td>
+<td>6</td>
+</tr>
+<tr>
+<td>cases at or above 25 shared 8-grams</td>
+<td><strong>0</strong></td>
+<td><strong>2</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>case ids shared with training</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The two SteelBench cases are not copies. <code>quality-0004</code> shares 33 8-grams with
+<code>calibration-0004</code>, 25 of them inside the appendix rule that both documents quote
+("the revision with the later effectivity date governs"). <code>po-0011</code> shares 26 with
+<code>maintenance-0007</code>, all of them a standard reading note on an illegible stamped block
+("no letter or digit inside the block can be read reliably and none has been
+guessed"). In both, <strong>no gold value of the case appears in the overlapping training
+document</strong>.</p>
+<p>A second check looks for the strong signal, identifier values: of 900 cases, five
+share one identifier with some training document (a bearing code <code>BRG-6205-2RS</code> and
+three order numbers), each in a case of a different queue, and none shares anything
+else beyond a generic enum member (<code>accepted</code>, <code>released</code>). MedBench shares none. The
+supplier rows carry their document as an image, so there is no text to overlap.</p>
+<h2>Where this sits</h2>
+<p>The task is documented: Bodensohn et al. (PVLDB 19(2), 2026) and the LLM
+data-preparation surveys (Zhou et al. 2026; He et al., IEEE TKDE 38(10), 2026)
+describe exactly this workload and name abstention as an open need. We do not claim
+to automate cleaning; we measure the calibrated side-channel pipelines are missing.</p>
+<p>Entity resolution with LLMs is established (Peeters, Steiner &amp; Bizer, EDBT 2025; Wang
+et al., COLING 2025), and those systems ask "are these two a match?" while ours
+resolves a noisy surface to a catalogue id with a confidence or abstains.
+Cleaning-by-routing-to-programs is established too (TabClean 2026); we do the
+complementary job, where the small on-prem model judges and code repairs.</p>
+<p>Coverage at a risk budget is selective classification made distribution-free by
+Conformal Risk Control, and calibration as an LLM criterion is now studied directly
+(ConfidenceBench 2026; Sanz-Guerrero &amp; von der Wense 2026). Our contribution carries
+that framing into the White Circle <code>false-success</code> failure mode. LoRA Land (2024) is
+the economic case for an 8B that runs where the data lives; honesty about the
+boundary: generator and eval share a distribution, and selective classification
+degrades under shift (Liang, Peng &amp; Sun, TMLR 2024).</p>
+<h2>How to reproduce</h2>
+<pre><code class="language-bash">python custode/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
+python custode/eval_command.py --model massaindustries/archivist-ministral3-8b-v8
+</code></pre>
+<p>Both sides were run from a clean clone of the public fork on the competition image
+(<code>hopper-1.3.0</code>) on one H100. The supplier eval (720 items) took 1215 s and the
+held-out eval (588 items) 1091 s. The rerun path is verified, not promised.</p>
+<p>Training ran with Halo on one H100 (Modal, 5,893 rows, 1 epoch, 737 steps, 42 min,
+<code>train_loss 0.07378</code>):</p>
+<pre><code class="language-bash">halo launch sft custode/configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml -- \
+  --output_dir=/outputs/custode-mixed-lora-v8 --report_to=none
+</code></pre>
+<h2>Artifacts</h2>
+<table>
+<thead>
+<tr>
+<th>what</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model (adapter)</td>
+<td><code>massaindustries/archivist-ministral3-8b-v8</code></td>
+</tr>
+<tr>
+<td>Training set (5,893 rows)</td>
+<td><code>massaindustries/archivist-sft-v8</code></td>
+</tr>
+<tr>
+<td>Supplier eval (720 items)</td>
+<td><code>massaindustries/archivist-eval</code></td>
+</tr>
+<tr>
+<td>Held-out eval (588 items)</td>
+<td><code>massaindustries/archivist-heldout-eval</code></td>
+</tr>
+<tr>
+<td>Benchmarks (300 cases each)</td>
+<td><code>SupplyBench-V1</code>, <code>SteelBench-V1</code>, <code>MedBench-V1</code></td>
+</tr>
+<tr>
+<td>Evidence (logs, eval JSON, checks)</td>
+<td><code>custode/artifacts/</code> in the submission fork</td>
+</tr>
+<tr>
+<td>Code</td>
+<td><code>custode/</code> in the submission fork</td>
+</tr>
+</tbody>
+</table>
+<h2>Third-party materials</h2>
+<ul>
+<li><code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code> (Mistral AI), the frozen base.</li>
+<li>Halo (White Circle), the training framework, unmodified.</li>
+<li><code>jsdnrs/ICDAR2019-SROIE</code> (CC-BY-4.0), <code>adityasuyal/cafe-sales-cleaned</code> (MIT).</li>
+<li>HuggingFace Transformers, TRL, Accelerate, PEFT.</li>
+</ul>
+<h2>Platforms used</h2>
+<ul>
+<li><strong>Modal</strong>, all training and evaluation compute, 1x H100: training 42 min, supplier
+  eval 1215 s, held-out eval 1091 s.</li>
+<li><strong>HuggingFace Hub</strong>, hosting for the model, the datasets, the benchmarks and this
+  writeup.</li>
+</ul>
+<h2>Where it does not help</h2>
+<p>One model, one mixed dataset, one adapter; five sources, a bounded field set. Only
+the language tower's projections are adapted, the vision tower stays frozen.
+Documents remain weak: on the supplier eval 12.2% of committed document cells are
+wrong and coverage at a 1% budget is 0.009145. MedBench barely moves, 0.0578 to
+0.0611: the clinical queues ask for counting and comparing, and a confidence tier
+cannot fix a wrong count. And the adapter is not state of the art: on all three
+benchmarks a zero-shot frontier API model resolves more work at the same budget,
+because its confidence is finer-grained, not because it extracts better.</p>
+<p>The taught policy comes from the generator, so a deployment must re-check it against
+its own validators. Arithmetic is out of scope: the model judges meaning, the
+pipeline does math. Quality is measured on generated and openly-licensed items, not
+on a production sample.</p>
+<hr />
+<p>Team lead: @massaindustries</p>
+</main></body>
+</html>

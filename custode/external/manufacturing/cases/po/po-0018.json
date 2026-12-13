@@ -1,0 +1,83 @@
+{
+  "id": "po-0018",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "document": "# Order Intake Packet — Customer Purchase Order and Supplier Acknowledgement\n\n| Packet control | Entry |\n| --- | --- |\n| Packet reference | OI-2026-0718 |\n| Packet assembled | 2026-07-31 |\n| Pages reproduced | Page 1 of 4 to page 4 of 4, complete |\n| Received by | Order Intake, Vistula Precision Hydraulics Sp. z o.o., Toruń, Poland |\n| Source document 1 | Customer purchase order printout, transmitted 2026-07-28 |\n| Source document 2 | Supplier order acknowledgement copy, sent 2026-07-30 |\n| Plant procedure | INT-07, issue 4, reproduced as Appendix A |\n\n## 1. Purpose of this packet\n\nThis packet was assembled on 2026-07-31 so that Planning, Logistics and Finance can book one customer order from the papers exactly as exchanged. Section 2 reproduces the customer's purchase order as received from its ordering portal. Section 3 reproduces the acknowledgement our Sales Administration sent back two days later. Section 4 is the intake clerk's comparison note. Appendix A is our plant's booking procedure, INT-07 issue 4, and it states how booked values are chosen when two papers do not say the same thing.\n\nReaders should not assume that the later paper is safer to copy. An acknowledgement may be produced from a house template or a re-keying step, and either can carry a default term into a field the customer stated differently on the order itself. Section 4 lists the fields checked, including those that agree.\n\n## 2. Customer purchase order as received\n\nNordlicht Rail Systems GmbH buys machined hydraulic components for rail vehicle test equipment assembled at Hamburg. The order was transmitted through the customer's portal on 2026-07-28, after quotation Q-1187. The printout preserves the customer's heading elements first and the order line second: parties, currency and delivery instructions in the heading, part number, quantity and requested date on the line.\n\n| Purchase-order heading | Entry as transmitted |\n| --- | --- |\n| Buyer (customer) | Nordlicht Rail Systems GmbH |\n| Buyer plant | Hamburg, Germany |\n| Seller | Vistula Precision Hydraulics Sp. z o.o., Toruń, Poland |\n| Purchase order No. | 4500781934 |\n| Purchase-order revision | D |\n| Order date | 2026-07-28 |\n| Currency | EUR |\n| Delivery term | DAP Hamburg (customer distribution centre), Incoterms 2020 |\n| Carriage arrangement | Seller arranges carriage to Hamburg; goods arrive on the seller's vehicle ready for unloading at the named place |\n| Payment terms | Net 30 days from invoice date |\n| Prices | Exclusive of VAT |\n| Buyer contact | Ewa Kaminska, Materials Manager |\n\nThe named place matters as much as the three-letter code. The customer named its Hamburg distribution centre, gate 4, where the seller's vehicle presents the goods. We therefore contract and pay for carriage from Toruń to Hamburg and carry transit risk until the goods are at the customer's disposal on the arriving vehicle, ready for unloading. The customer unloads at Hamburg. That division is the commercial content of the heading entry; it cannot be read from the part description.\n\n### 2.1 Order line\n\n| Line | Part number | Description | Part revision | Quantity | Unit price | Requested delivery date |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | HB-4471-02 | Machined hydraulic valve manifold block, anodised aluminium, for rail brake test rigs | D | 480 EA | EUR 126.40 | 2026-09-18 |\n\nThe portal's line extension is EUR 60,672.00, which agrees with 480 units at EUR 126.40 each. Intake treats the extension as an arithmetic check only; quantity and unit price on the line remain the values sent to Planning.\n\n### 2.2 Buyer's covering message\n\n> Line 3 test rig stopped on 27 July 2026 awaiting first HB-4471-02 valves. Premium freight and seller overtime are authorised to hold 2026-09-18. Please confirm capacity on receipt and advise the carrier booking reference as soon as the Hamburg vehicle is reserved.\n\nEwa Kaminska, Materials Manager, Nordlicht Rail Systems GmbH, 2026-07-28.\n\nThe buyer reports a stopped test rig, names the missing part, and authorises premium freight and overtime for the purpose of holding the requested date printed on the line. Who arranges the Hamburg carriage under the governing delivery term decides whether that authorisation is exercised by us or handed back to the customer's own carrier.\n\n### 2.3 Delivery and document notes\n\nShip to Nordlicht Rail Systems GmbH, distribution centre gate 4, Hamburg. Mark every crate with the purchase order number, part number HB-4471-02 and delivery-note number. Put a packing list stating the crate quantity inside each crate, and cover the consignment with one consignment note referencing purchase order 4500781934, line 1. The customer unloads; palletise cartons for direct forklift handling from the vehicle.\n\n## 3. Supplier order acknowledgement sent by Vistula\n\nThe acknowledgement below was sent to Nordlicht on 2026-07-30, generated from the standard template, checked against the order line, signed by T. Weber, and filed by Order Intake on 2026-07-31. Its delivery-term field is populated from the selling terms normally used for collections at our Toruń dock, and that field was not re-read against the customer's order heading before dispatch.\n\n| Acknowledgement element | Entry as sent |\n| --- | --- |\n| Acknowledgement No. | OA-2026-1184 |\n| Acknowledgement date | 2026-07-30 |\n| Your purchase order No. | 4500781934 |\n| Part number | HB-4471-02 |\n| Part revision | D |\n| Quantity | 480 EA |\n| Unit price | EUR 126.40 |\n| Currency | EUR |\n| Requested delivery date | 2026-09-18 |\n| Delivery term | EXW Toruń plant dock, Incoterms 2020 |\n| Carriage arrangement | Freight collect; buyer or its carrier collects the goods at the seller's dock |\n| Signed | T. Weber, Sales Administration, 2026-07-30 |\n\nHere the seller merely makes goods available at its Toruń dock: the customer or its carrier collects them, and carriage cost and transit risk pass to the customer from that point. No vehicle to Hamburg would be booked by us. The rest of the acknowledgement faithfully restates section 2: order number, part and revision, quantity, price, currency and requested date all match.\n\n## 4. Intake comparison note, 2026-07-31\n\nI compared the acknowledgement against the purchase-order printout before filing. Part HB-4471-02, revision D, quantity 480 EA, unit price EUR 126.40, currency EUR and requested date 2026-09-18 are identical in both papers. The delivery term is not. The purchase order names a delivered term at Hamburg; our acknowledgement names collection at Toruń. That is a direct conflict on who arranges carriage, who pays the premium freight the buyer authorised, and where transit risk passes.\n\nNo corrected acknowledgement has been sent and no written change from the customer has been received. Booking therefore waits for Appendix A, which states which paper governs a restated commercial term. Logistics has been asked not to book a collection time until the governed term is entered.\n\nM. Novak, Order Intake Clerk, 2026-07-31.\n\nSignature: ______________________\n\n[1] Portal spacing has been normalised for filing; codes, dates and amounts are unchanged.\n\n[2] Amounts are exclusive of VAT. The line extension is only the arithmetic check in section 2.1.\n\n[3] Section 3 copies the acknowledgement as dispatched, including the field queried in section 4.\n\n## Appendix A — Plant procedure INT-07, issue 4: booking from an order packet\n\nThis appendix is the Toruń plant's own intake procedure. It governs how Order Intake books a customer order when the packet contains both the customer's purchase order and our acknowledgement. Its values are those entered in the planning system.\n\n### A.1 Which paper governs a disputed element\n\nBook the commercial terms from the customer's transmitted purchase order. Where our acknowledgement restates an element differently — delivery term and named place, currency, unit price, quantity and unit, part number and revision, or requested delivery date — the purchase-order value is the booked value, and the acknowledgement value is a transcription difference, not an amendment. The acknowledgement remains evidence that the order was accepted; it does not rewrite the terms the customer transmitted.\n\nAn amendment requires a written change from the customer, or a corrected acknowledgement countersigned by the customer before release. A template default or a re-keyed restatement has none of that standing, however recently issued. Where the papers agree, either may be used for the entry check, and the purchase order remains the reference copy.\n\n### A.2 Reading the delivery term\n\nRecord the three-letter code printed on the governing purchase order, with its named place and edition, in the logistics note; do not substitute a code the plant uses more often. Under a delivered-to-place term such as the Hamburg entry here, the seller arranges and pays for carriage to the named place and bears transit risk until the goods are at the buyer's disposal on the arriving vehicle, ready for unloading; the buyer unloads. Under an ex-works term at the seller's dock, the buyer collects, arranges carriage and takes transit risk from the dock. The readings allocate the same freight bill to opposite parties, so A.1 fixes the source before anyone books a vehicle or a collection slot.\n\n### A.3 Dates, quantities and money\n\nRecord the requested delivery date from the purchase-order line in ISO form YYYY-MM-DD. Record quantity with the line unit, canonicalised for the planning system: a piece quantity printed as EA is booked as ea. Record currency as the three-letter heading code and unit price as the line amount. Multiply quantity by price as a check against any printed extension; a failed check is queried with the buyer, but it does not change the quantity or price A.1 has fixed.\n\n### A.4 Handling classification\n\nClassify an order for expedited handling when the customer's own message shows operational urgency tied to the requested date: a stopped production or test line awaiting the ordered part, together with express authorisation of premium freight, overtime, or both, to protect that date. Routine replenishment wording, a short lead time alone, and urgency appearing only in our acknowledgement do not meet the test. Orders meeting neither that test nor a customer instruction to pause are booked on standard lead time.\n\n### A.5 Clearing a difference\n\nWhen intake finds a conflict under A.1, it books the purchase-order values, raises a clarification with the customer quoting both entries and the rule applied, and files the corrected acknowledgement when it issues. Booking is not delayed where the governing paper already decides the element, but dispatch instructions depending on the disputed element follow the booked value only.\n\n— End of packet —",
+  "query": "From this order packet, what are the booked PO and part numbers, revision, quantity, price, currency, delivery term and date, and handling classification?",
+  "trap": "The supplier acknowledgement restates the delivery term differently from the customer purchase order, so the booked incoterm follows the appendix precedence rule, not the later acknowledgement.",
+  "references": [
+    {
+      "title": "Incoterms rules - ICC - International Chamber of Commerce",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/",
+      "borrowed": "Used the ICC list of the eleven rules and its short DAP and EXW descriptions to state named-place, carriage and risk differences correctly in the plant's own words."
+    },
+    {
+      "title": "HPE RSP EDI Implementation Guide X12 850 Purchase Order",
+      "url": "https://h22238.www2.hpe.com/EDI_Guidelines/RSP/850/IIH_RSP_850.pdf",
+      "borrowed": "Borrowed the EDI 850 heading-versus-line layout, with currency and FOB delivery terms in the heading and quantity and date on the line, to structure the portal printout."
+    },
+    {
+      "title": "Dueling, Dickering, and Delivering: UCC Battles of the Forms in Manufacturing Contracts",
+      "url": "https://www.michbar.org/file/barjournal/article/documents/pdf4article2465.pdf",
+      "borrowed": "Borrowed the manufacturing battle-of-the-forms framing, in which order and acknowledgement papers state different terms, as the reason this plant needs a written precedence rule."
+    }
+  ],
+  "gold": {
+    "po_number": {
+      "value": "4500781934",
+      "source": "Purchase order No. | 4500781934",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "D",
+      "source": "Purchase-order revision | D",
+      "confidence": 0.97
+    },
+    "part_number": {
+      "value": "HB-4471-02",
+      "source": "1 | HB-4471-02",
+      "confidence": 0.97
+    },
+    "quantity": {
+      "value": 480,
+      "source": "480 EA | EUR 126.40 | 2026-09-18",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "ea",
+      "source": "480 EA | EUR 126.40",
+      "confidence": 0.97
+    },
+    "unit_price": {
+      "value": 126.4,
+      "source": "480 EA | EUR 126.40 | 2026-09-18",
+      "confidence": 0.97
+    },
+    "currency": {
+      "value": "EUR",
+      "source": "Currency | EUR",
+      "confidence": 0.97
+    },
+    "incoterm": {
+      "value": "DAP",
+      "source": "Delivery term | DAP Hamburg (customer distribution centre), Incoterms 2020",
+      "confidence": 0.85
+    },
+    "requested_date": {
+      "value": "2026-09-18",
+      "source": "480 EA | EUR 126.40 | 2026-09-18",
+      "confidence": 0.97
+    },
+    "customer": {
+      "value": "Nordlicht Rail Systems GmbH",
+      "source": "Buyer (customer) | Nordlicht Rail Systems GmbH",
+      "confidence": 0.97
+    },
+    "priority": {
+      "value": "expedite",
+      "source": "Line 3 test rig stopped on 27 July 2026 awaiting first HB-4471-02 valves. Premium freight and seller overtime are authorised to hold 2026-09-18",
+      "confidence": 0.85
+    }
+  }
+}

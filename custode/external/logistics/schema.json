@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "frozen": "2026-12-12",
+  "note": "Logistics & supply-chain document queues. A field marked derived:true must be concluded from evidence and the packet's appendix rule; it must not be printed next to its own field name. SSCC/GTIN values must carry a valid GS1 check digit; container_id an ISO 6346 check digit.",
+  "queues": {
+    "booking": {
+      "title": "Transport booking / shipping instruction",
+      "anchor": "shipping instruction and carrier booking confirmation",
+      "target_hint": "the booked movement, its parties, places and equipment",
+      "fields": {
+        "booking_ref": {"type": "id", "nullable": true},
+        "mode": {"type": "enum", "nullable": false, "values": ["road", "sea", "air", "rail", "intermodal", "unknown"]},
+        "shipper": {"type": "text", "nullable": true},
+        "consignee": {"type": "text", "nullable": true},
+        "origin": {"type": "text", "nullable": true},
+        "destination": {"type": "text", "nullable": true},
+        "ready_date": {"type": "date", "nullable": true},
+        "equipment": {"type": "text", "nullable": true},
+        "freight_terms": {"type": "enum", "nullable": false, "values": ["prepaid", "collect", "unknown"]},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["confirmed", "pending", "cancelled", "unknown"]}
+      }
+    },
+    "asn": {
+      "title": "Advance shipping notice",
+      "anchor": "EDI 856 ASN / DESADV shipment notice",
+      "target_hint": "what was announced, in which logistic units, for which shipment",
+      "fields": {
+        "asn_id": {"type": "id", "nullable": true},
+        "shipment_ref": {"type": "id", "nullable": true},
+        "sscc": {"type": "id", "nullable": true},
+        "gtin": {"type": "id", "nullable": true},
+        "packages": {"type": "number", "nullable": true},
+        "qty_units": {"type": "number", "nullable": true},
+        "uom": {"type": "text", "nullable": true},
+        "lot": {"type": "id", "nullable": true},
+        "expected_date": {"type": "date", "nullable": true},
+        "carrier": {"type": "text", "nullable": true},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["expected", "partially_received", "received", "discrepancy", "unknown"]}
+      }
+    },
+    "bol": {
+      "title": "Bill of lading / consignment note",
+      "anchor": "ocean bill of lading, road consignment note (CMR), air waybill data",
+      "target_hint": "the carrier's receipt: goods, equipment, places and freight terms",
+      "fields": {
+        "bl_number": {"type": "id", "nullable": true},
+        "carrier": {"type": "text", "nullable": true},
+        "origin": {"type": "text", "nullable": true},
+        "destination": {"type": "text", "nullable": true},
+        "container_id": {"type": "id", "nullable": true},
+        "seal_number": {"type": "id", "nullable": true},
+        "pieces": {"type": "number", "nullable": true},
+        "gross_weight_kg": {"type": "number", "nullable": true},
+        "freight_terms": {"type": "enum", "nullable": false, "values": ["prepaid", "collect", "unknown"]},
+        "issued_date": {"type": "date", "nullable": true},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["issued", "surrendered", "void", "unknown"]}
+      }
+    },
+    "warehouse": {
+      "title": "Warehouse receipt and WMS task",
+      "anchor": "goods receipt note, putaway/pick task from a WMS",
+      "target_hint": "expected against received, and the disposition of the goods",
+      "fields": {
+        "task_id": {"type": "id", "nullable": true},
+        "facility": {"type": "text", "nullable": true},
+        "location": {"type": "id", "nullable": true},
+        "shipment_ref": {"type": "id", "nullable": true},
+        "item_code": {"type": "id", "nullable": true},
+        "qty_expected": {"type": "number", "nullable": true},
+        "qty_received": {"type": "number", "nullable": true},
+        "uom": {"type": "text", "nullable": true},
+        "receipt_date": {"type": "date", "nullable": true},
+        "operator": {"type": "text", "nullable": true},
+        "inspection_result": {"type": "enum", "nullable": false, "derived": true, "values": ["accepted", "quarantine", "rejected", "unknown"]}
+      }
+    },
+    "customs": {
+      "title": "Customs declaration",
+      "anchor": "import/export customs declaration data set",
+      "target_hint": "the declared goods, value, origin and procedure",
+      "fields": {
+        "mrn": {"type": "id", "nullable": true},
+        "declaration_type": {"type": "enum", "nullable": false, "values": ["import", "export", "transit", "unknown"]},
+        "customs_office": {"type": "text", "nullable": true},
+        "declarant": {"type": "text", "nullable": true},
+        "hs_code": {"type": "id", "nullable": true},
+        "country_of_origin": {"type": "text", "nullable": true},
+        "customs_value": {"type": "number", "nullable": true},
+        "currency": {"type": "text", "nullable": true},
+        "procedure_code": {"type": "text", "nullable": true},
+        "submission_date": {"type": "date", "nullable": true},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["accepted", "held", "rejected", "unknown"]}
+      }
+    },
+    "pod": {
+      "title": "Proof of delivery and freight invoice audit",
+      "anchor": "signed POD, delivery exception note and carrier invoice",
+      "target_hint": "what was actually delivered and whether the freight bill should be paid",
+      "fields": {
+        "delivery_id": {"type": "id", "nullable": true},
+        "carrier": {"type": "text", "nullable": true},
+        "delivered_date": {"type": "date", "nullable": true},
+        "pod_signatory": {"type": "text", "nullable": true},
+        "packages_delivered": {"type": "number", "nullable": true},
+        "temperature_c": {"type": "number", "nullable": true},
+        "exception_code": {"type": "enum", "nullable": false, "derived": true, "values": ["none", "damaged", "shortage", "refused", "delayed", "unknown"]},
+        "freight_amount": {"type": "number", "nullable": true},
+        "currency": {"type": "text", "nullable": true},
+        "invoice_ref": {"type": "id", "nullable": true},
+        "payment_recommendation": {"type": "enum", "nullable": false, "derived": true, "values": ["pay", "hold", "dispute", "unknown"]}
+      }
+    }
+  }
+}

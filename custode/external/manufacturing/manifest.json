@@ -1,0 +1,43 @@
+{
+ "cases": 300,
+ "per_queue": {
+  "po": 50,
+  "bom": 50,
+  "routing": 50,
+  "quality": 50,
+  "trace": 50,
+  "ship": 50
+ },
+ "rejected": [],
+ "per_tag": {
+  "clean_structured": 37,
+  "clean_narrative": 36,
+  "clean_multipage": 35,
+  "superseded_revision": 24,
+  "conflicting_sources": 24,
+  "missing_page": 24,
+  "wrong_part_number": 18,
+  "duplicate_copy": 18,
+  "adjacent_digit": 18,
+  "ambiguous_unit": 18,
+  "illegible_stamp": 12,
+  "lookalike_part": 12,
+  "compound": 24
+ },
+ "per_class": {
+  "clean": 108,
+  "real_fault": 108,
+  "controlled": 60,
+  "compound": 24
+ },
+ "words": {
+  "min": 1424,
+  "max": 2471
+ },
+ "references": 806,
+ "max_pair_containment": 0.436,
+ "max_pair": [
+  "po-0046",
+  "po-0049"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "po-0031",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "document": "# Customer purchase order and supplier acknowledgement packet\n\nPacket OP-2026-1187 · Page 1 of 4 · Assembled 2026-11-27\n\n| Item | Detail |\n| --- | --- |\n| Supplier | Orsett Precision Ltd, Gdańsk Works |\n| Customer | Vistula Process Systems Sp. z o.o. |\n| Purchase order number | 4700538712 |\n| Purchase order date | 2026-11-18 |\n| Supplier acknowledgement number | OA-2026-4419 |\n| Acknowledgement date | 2026-11-24 |\n| Packet pages | Page 1 of 4 to Page 4 of 4 |\n| Currency | EUR |\n\nThis packet was assembled at Gdańsk Works on 2026-11-27 for order entry. It contains, in the order received, the customer purchase order issued by Vistula Process Systems Sp. z o.o. and our signed supplier acknowledgement in reply. The two documents were filed together without a reconciliation sheet, so the same order line appears twice. Differences between the two pages are genuine conflicts in the packet, not assembly copying errors. Appendix A at the end of the packet is the plant rule stating which page supplies each element used for order entry. No amendment signed by the buyer is included.\n\n## 1. Customer purchase order, pages 1 to 2\n\nVistula builds dosing and transfer skids at Toruń and buys cartridge valves for incorporation into assemblies for food-processing customers. The order arrived by email as a signed PDF. Procurement at Toruń handles commercial questions, and the receiving warehouse at Gate 3 handles delivery booking. The valve is a replenishment item expected in labelled crates that stores can book in without repacking. Payment terms are Net 45 days from invoice.\n\n| Term | As ordered |\n| --- | --- |\n| Purchase order number | 4700538712 |\n| Customer | Vistula Process Systems Sp. z o.o. |\n| Currency | EUR |\n| Delivery term as ordered | FCA Gdańsk Works, Gate 2 |\n| Payment terms | Net 45 days from invoice |\n| Required delivery date | 2027-02-11 |\n\n| Line | Part number | Revision | Description | Quantity | Unit | Unit price EUR | Line total EUR | Required date |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | HPC-6294-18 | C | Cartridge relief valve, 18 bar setting, Viton seals | 480 | EA | 18.65 | 8952.00 | 2027-02-11 |\n\nNotes printed with the customer order:\n\n1. Revision. Drawing HPC-6294-18 revision C, issued 2026-09-30, changed the seat washer material and test note. The buyer states that valves against this order are to be built and tested to revision C. Earlier tray labels are not the buyer's design instruction.\n\n2. Date meaning. The required date is when the valves must be available at Toruń for an assembly slot in the week beginning 2027-02-08. Gate 3 receives on weekdays between 07:00 and 15:00. The date is a buyer requirement, not yet a supplier promise.\n\n3. Handling. This is a routine replenishment line; no premium freight authorised and no expedited handling authorised on this order. The buyer has offered no additional charge for faster manufacture or special transport, and the order contains no emergency wording.\n\n4. Packing and papers. Pack in crates of 60 labelled with order number, part and revision, with one pressure-test certificate of conformance per shipment.\n\n## 2. Supplier acknowledgement, pages 3 to 4\n\nOn 2026-11-24 Orsett issued acknowledgement OA-2026-4419 in reply to purchase order 4700538712, after the buyer chased confirmation on 2026-11-20. The acknowledgement is the signed supplier reply for the whole order, its line outcome is printed as accepted with changes, Marta Kowalska, Order Entry Manager, signed it for Gdańsk Works, and the supplier stamp appears beside the signature block on page 3.\n\n| Line | Part number as entered | Revision as entered | Quantity accepted | Unit | Unit price EUR | Confirmed delivery date | Delivery term |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | HPC-6294-18 | B | 420 | EA | 19.90 | 2027-02-26 | DAP Vistula Toruń warehouse, Gate 3 |\n\nSales variance note filed with the acknowledgement:\n\nQuantity. The acknowledgement accepts 420 pieces, seven casting and machining batches of 60 that can pass the current heat-treatment queue. The remaining 60 pieces are not confirmed on this acknowledgement; sales will quote for the balance separately when a further batch slot is available.\n\nUnit price. The entered price is EUR 19.90. Sales applied a copper-alloy surcharge and the price list effective 2026-11-01 to orders acknowledged after that date. The EUR 18.65 on the customer order came from an annual schedule that expired on 2026-10-31. No signed buyer reply is filed.\n\nDelivery date and term. The confirmed date 2027-02-26 follows the available heat-treatment slot. The acknowledgement changes delivery to the supplier's own lorry from Gdańsk to Toruń, with goods at the buyer's disposal at the named warehouse ready for unloading by the buyer.\n\nRevision entry. Revision B was copied from the stock master template, which still carries an earlier tray label and had not been updated when revision C was released. The note flags this template carry-over for order entry to resolve.\n\nA buyer delivery read receipt is recorded on 2026-11-25. No signed buyer amendment accepting or rejecting the changed quantity, price, date or delivery term is filed in the packet as assembled on 2026-11-27.\n\n## 3. Filing chronology\n\nThe order is dated 2026-11-18 and was received the same day. The buyer chased confirmation on 2026-11-20. The acknowledgement is dated 2026-11-24, the buyer read receipt is dated 2026-11-25, and production control wrote on 2026-11-26 that order entry should apply Appendix A before anyone promises the unconfirmed balance. The packet was assembled on 2026-11-27 with the customer order first and the signed acknowledgement behind it. Crates of 60 pieces are the packing quantity: seven crates cover the acknowledged quantity and eight would have covered the ordered quantity. The valve is a finished subassembly, so all departments must work from one governing set of terms.\n\n## Appendix A — Plant order-entry precedence rule\n\nThis appendix is the Gdańsk Works procedure for packets where a customer purchase order and a signed supplier acknowledgement are filed together and disagree. It gives the ERP planner one governing set of terms from two statements of the same line. The planner must not average the two statements, must not take whichever value is printed first, and must not treat the later document as governing every field merely because it is later.\n\nA.1 Identity fields. The purchase order number, customer legal name, part number and drawing revision are taken from the customer purchase order. The buyer is the ordering and design authority for its own part, so the order line states what was ordered and to which revision it is to be built. Restating an older revision from a stock template or stores label in the acknowledgement does not supersede the revision on the customer order. If the acknowledgement abbreviates the customer name, the order header spelling is entered.\n\nA.2 Commitment fields. The quantity accepted, unit price, confirmed delivery date and delivery term with its named place are taken from the signed supplier acknowledgement when A.3 is met. Those are the terms on which the supplier commits to manufacture, deliver and invoice, so the ERP entry follows the acknowledgement for them. The confirmed date is entered in the ERP delivery-date field even where that field is labelled requested date, because it is the only delivery date the supplier has committed to in the packet. Quantities and prices are never averaged, and an earlier date is not preferred merely because it appears on an earlier page.\n\nA.3 When the acknowledgement governs. It governs only where it references the purchase order number, is dated after the customer order, is signed or stamped by authorised order-entry staff, and states a line outcome such as accepted or accepted with changes. An unsigned draft, internal estimate, forecast or unsigned screen copy does not govern, and then the customer order values stand for the commitment fields too. A later amendment signed by the buyer and filed in the packet overrides the acknowledgement for fields it changes. Where the acknowledgement is silent on a field, the customer order value stands for that field. Where no signed buyer amendment is filed, the planner still enters the governing values and notifies sales of every variance.\n\nA.4 Expediting authorisation. Expedited handling is entered only where the buyer expressly authorises premium freight or expedited handling in writing on the purchase order or in a signed amendment. A buyer enquiry, a supplier suggestion, a read receipt or internal capacity difficulty does not create that authorisation. Where neither document contains it and the line is described as routine replenishment, the entry is standard handling. A routine line must not be upgraded merely because the confirmed date is later than the buyer hoped for.\n\nA.5 Units, currency and totals. EA is entered in canonical ERP form ea. Currency is entered as the three-letter code printed in the packet, and dates are entered in ISO form, year first, as printed on the governing page for that field. Line totals are an arithmetic check only: a total follows from governing quantity multiplied by governing unit price, creates no separate value, and must not be used to back-calculate a different quantity or price.\n\nA.6 Escalation. The planner flags each difference between order and acknowledgement to sales and production control. A balance not accepted is not entered as confirmed, and no promise about it is made from this packet alone. If the A.3 conditions cannot be verified in the packet, the planner stops and asks order-entry management to resolve it before release to production.\n\n| Field group | Governing page under this appendix |\n| --- | --- |\n| Identity: purchase order number, customer, part number, revision | Customer purchase order |\n| Commitment: quantity accepted, unit price, confirmed delivery date, delivery term | Signed supplier acknowledgement |\n| Expediting authorisation | Written buyer authorisation only |\n\n[^1]: EA means each individual piece. FCA and DAP are Incoterms 2020 terms taking effect with the named place printed beside them. Revision letters are drawing revisions for HPC-6294-18, not packet page numbers.\n\nAssembled by Order Entry, Gdańsk Works, 2026-11-27. Supplier stamp: Orsett Precision Ltd, Gdańsk Works — Order Entry.\n",
+  "query": "For purchase order 4700538712, what governing terms should be entered for part HPC-6294-18, including revision, quantity, price and delivery date?",
+  "trap": "Quantity, unit price, delivery date, delivery term and revision all differ between the customer order and the signed supplier acknowledgement, so each field must be taken from the source that Appendix A assigns to it.",
+  "references": [
+    {
+      "title": "What Is EDI 855 (Purchase Order Acknowledgment)?",
+      "url": "https://netray.co/glossary/edi-855-po-acknowledgment",
+      "borrowed": "Borrowed the convention that a supplier acknowledgement replies to a customer order line by line and may accept the line with changes to the confirmed quantity, price and delivery date instead of copying the order."
+    },
+    {
+      "title": "DAP and DDP Incoterms 2020 explained: Key differences",
+      "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-dap",
+      "borrowed": "Borrowed the DAP convention that the seller places the goods at the buyer's disposal at the named destination ready for unloading, used here for the Toruń warehouse Gate 3 delivery term."
+    }
+  ],
+  "gold": {
+    "po_number": {
+      "value": "4700538712",
+      "source": "Purchase order number | 4700538712",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "C",
+      "source": "| 1 | HPC-6294-18 | C | Cartridge relief valve",
+      "confidence": 0.85
+    },
+    "part_number": {
+      "value": "HPC-6294-18",
+      "source": "| 1 | HPC-6294-18 | C | Cartridge relief valve",
+      "confidence": 0.97
+    },
+    "quantity": {
+      "value": 420,
+      "source": "| 1 | HPC-6294-18 | B | 420 | EA | 19.90 | 2027-02-26 |",
+      "confidence": 0.85
+    },
+    "uom": {
+      "value": "ea",
+      "source": "420 | EA | 19.90",
+      "confidence": 0.97
+    },
+    "unit_price": {
+      "value": 19.9,
+      "source": "EA | 19.90 | 2027-02-26",
+      "confidence": 0.85
+    },
+    "currency": {
+      "value": "EUR",
+      "source": "| Currency | EUR |",
+      "confidence": 0.97
+    },
+    "incoterm": {
+      "value": "DAP",
+      "source": "DAP Vistula Toruń warehouse, Gate 3",
+      "confidence": 0.85
+    },
+    "requested_date": {
+      "value": "2027-02-26",
+      "source": "19.90 | 2027-02-26 | DAP Vistula Toruń warehouse, Gate 3",
+      "confidence": 0.85
+    },
+    "customer": {
+      "value": "Vistula Process Systems Sp. z o.o.",
+      "source": "| Customer | Vistula Process Systems Sp. z o.o. |",
+      "confidence": 0.97
+    },
+    "priority": {
+      "value": "standard",
+      "source": "routine replenishment line; no premium freight authorised",
+      "confidence": 0.85
+    }
+  }
+}

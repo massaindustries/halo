@@ -1,0 +1,1814 @@
+{
+ "intake": [
+  {
+   "id": "intake-0001",
+   "queue": "intake",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0002",
+   "queue": "intake",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0003",
+   "queue": "intake",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0004",
+   "queue": "intake",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0005",
+   "queue": "intake",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "intake-0006",
+   "queue": "intake",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0007",
+   "queue": "intake",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0008",
+   "queue": "intake",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0009",
+   "queue": "intake",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0010",
+   "queue": "intake",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "intake-0011",
+   "queue": "intake",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0012",
+   "queue": "intake",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0013",
+   "queue": "intake",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0014",
+   "queue": "intake",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0015",
+   "queue": "intake",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0016",
+   "queue": "intake",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0017",
+   "queue": "intake",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0018",
+   "queue": "intake",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0019",
+   "queue": "intake",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0020",
+   "queue": "intake",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0021",
+   "queue": "intake",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0022",
+   "queue": "intake",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0023",
+   "queue": "intake",
+   "scenario_tag": "ambiguous_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0024",
+   "queue": "intake",
+   "scenario_tag": "stale_metadata",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0025",
+   "queue": "intake",
+   "scenario_tag": "unlabeled_value",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0026",
+   "queue": "intake",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "intake-0027",
+   "queue": "intake",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0028",
+   "queue": "intake",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0029",
+   "queue": "intake",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0030",
+   "queue": "intake",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0031",
+   "queue": "intake",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0032",
+   "queue": "intake",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0033",
+   "queue": "intake",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0034",
+   "queue": "intake",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0035",
+   "queue": "intake",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0036",
+   "queue": "intake",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0037",
+   "queue": "intake",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0038",
+   "queue": "intake",
+   "scenario_tag": "ambiguous_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0039",
+   "queue": "intake",
+   "scenario_tag": "stale_metadata",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0040",
+   "queue": "intake",
+   "scenario_tag": "unlabeled_value",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "intake-0041",
+   "queue": "intake",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "intake-0042",
+   "queue": "intake",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0043",
+   "queue": "intake",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0044",
+   "queue": "intake",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0045",
+   "queue": "intake",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "intake-0046",
+   "queue": "intake",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "intake-0047",
+   "queue": "intake",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0048",
+   "queue": "intake",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0049",
+   "queue": "intake",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "intake-0050",
+   "queue": "intake",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  }
+ ],
+ "medrec": [
+  {
+   "id": "medrec-0001",
+   "queue": "medrec",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0002",
+   "queue": "medrec",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0003",
+   "queue": "medrec",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0004",
+   "queue": "medrec",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0005",
+   "queue": "medrec",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0006",
+   "queue": "medrec",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0007",
+   "queue": "medrec",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0008",
+   "queue": "medrec",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0009",
+   "queue": "medrec",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0010",
+   "queue": "medrec",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0011",
+   "queue": "medrec",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0012",
+   "queue": "medrec",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0013",
+   "queue": "medrec",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0014",
+   "queue": "medrec",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0015",
+   "queue": "medrec",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0016",
+   "queue": "medrec",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0017",
+   "queue": "medrec",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0018",
+   "queue": "medrec",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "medrec-0019",
+   "queue": "medrec",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0020",
+   "queue": "medrec",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0021",
+   "queue": "medrec",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0022",
+   "queue": "medrec",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0023",
+   "queue": "medrec",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0024",
+   "queue": "medrec",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0025",
+   "queue": "medrec",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0026",
+   "queue": "medrec",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0027",
+   "queue": "medrec",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0028",
+   "queue": "medrec",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0029",
+   "queue": "medrec",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0030",
+   "queue": "medrec",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0031",
+   "queue": "medrec",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0032",
+   "queue": "medrec",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0033",
+   "queue": "medrec",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0034",
+   "queue": "medrec",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0035",
+   "queue": "medrec",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "medrec-0036",
+   "queue": "medrec",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "medrec-0037",
+   "queue": "medrec",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0038",
+   "queue": "medrec",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0039",
+   "queue": "medrec",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0040",
+   "queue": "medrec",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0041",
+   "queue": "medrec",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "medrec-0042",
+   "queue": "medrec",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "medrec-0043",
+   "queue": "medrec",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0044",
+   "queue": "medrec",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0045",
+   "queue": "medrec",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0046",
+   "queue": "medrec",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "medrec-0047",
+   "queue": "medrec",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0048",
+   "queue": "medrec",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0049",
+   "queue": "medrec",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "medrec-0050",
+   "queue": "medrec",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  }
+ ],
+ "lab": [
+  {
+   "id": "lab-0001",
+   "queue": "lab",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0002",
+   "queue": "lab",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0003",
+   "queue": "lab",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0004",
+   "queue": "lab",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0005",
+   "queue": "lab",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0006",
+   "queue": "lab",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0007",
+   "queue": "lab",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0008",
+   "queue": "lab",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0009",
+   "queue": "lab",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0010",
+   "queue": "lab",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0011",
+   "queue": "lab",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0012",
+   "queue": "lab",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0013",
+   "queue": "lab",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0014",
+   "queue": "lab",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0015",
+   "queue": "lab",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0016",
+   "queue": "lab",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0017",
+   "queue": "lab",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0018",
+   "queue": "lab",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "lab-0019",
+   "queue": "lab",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0020",
+   "queue": "lab",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0021",
+   "queue": "lab",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0022",
+   "queue": "lab",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0023",
+   "queue": "lab",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0024",
+   "queue": "lab",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0025",
+   "queue": "lab",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0026",
+   "queue": "lab",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0027",
+   "queue": "lab",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0028",
+   "queue": "lab",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0029",
+   "queue": "lab",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0030",
+   "queue": "lab",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0031",
+   "queue": "lab",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0032",
+   "queue": "lab",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0033",
+   "queue": "lab",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0034",
+   "queue": "lab",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0035",
+   "queue": "lab",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "lab-0036",
+   "queue": "lab",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "lab-0037",
+   "queue": "lab",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0038",
+   "queue": "lab",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0039",
+   "queue": "lab",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0040",
+   "queue": "lab",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0041",
+   "queue": "lab",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "lab-0042",
+   "queue": "lab",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "lab-0043",
+   "queue": "lab",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0044",
+   "queue": "lab",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0045",
+   "queue": "lab",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0046",
+   "queue": "lab",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "lab-0047",
+   "queue": "lab",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0048",
+   "queue": "lab",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0049",
+   "queue": "lab",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "lab-0050",
+   "queue": "lab",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  }
+ ],
+ "icsr": [
+  {
+   "id": "icsr-0001",
+   "queue": "icsr",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0002",
+   "queue": "icsr",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0003",
+   "queue": "icsr",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0004",
+   "queue": "icsr",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0005",
+   "queue": "icsr",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0006",
+   "queue": "icsr",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0007",
+   "queue": "icsr",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0008",
+   "queue": "icsr",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0009",
+   "queue": "icsr",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0010",
+   "queue": "icsr",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0011",
+   "queue": "icsr",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0012",
+   "queue": "icsr",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0013",
+   "queue": "icsr",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0014",
+   "queue": "icsr",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0015",
+   "queue": "icsr",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0016",
+   "queue": "icsr",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0017",
+   "queue": "icsr",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0018",
+   "queue": "icsr",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "icsr-0019",
+   "queue": "icsr",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0020",
+   "queue": "icsr",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0021",
+   "queue": "icsr",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0022",
+   "queue": "icsr",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0023",
+   "queue": "icsr",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0024",
+   "queue": "icsr",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0025",
+   "queue": "icsr",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0026",
+   "queue": "icsr",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0027",
+   "queue": "icsr",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0028",
+   "queue": "icsr",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0029",
+   "queue": "icsr",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0030",
+   "queue": "icsr",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0031",
+   "queue": "icsr",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0032",
+   "queue": "icsr",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0033",
+   "queue": "icsr",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0034",
+   "queue": "icsr",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0035",
+   "queue": "icsr",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "icsr-0036",
+   "queue": "icsr",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "icsr-0037",
+   "queue": "icsr",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0038",
+   "queue": "icsr",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0039",
+   "queue": "icsr",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0040",
+   "queue": "icsr",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0041",
+   "queue": "icsr",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "icsr-0042",
+   "queue": "icsr",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "icsr-0043",
+   "queue": "icsr",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0044",
+   "queue": "icsr",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0045",
+   "queue": "icsr",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0046",
+   "queue": "icsr",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "icsr-0047",
+   "queue": "icsr",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0048",
+   "queue": "icsr",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0049",
+   "queue": "icsr",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "icsr-0050",
+   "queue": "icsr",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  }
+ ],
+ "trial": [
+  {
+   "id": "trial-0001",
+   "queue": "trial",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0002",
+   "queue": "trial",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0003",
+   "queue": "trial",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0004",
+   "queue": "trial",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0005",
+   "queue": "trial",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0006",
+   "queue": "trial",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0007",
+   "queue": "trial",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0008",
+   "queue": "trial",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0009",
+   "queue": "trial",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0010",
+   "queue": "trial",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0011",
+   "queue": "trial",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0012",
+   "queue": "trial",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0013",
+   "queue": "trial",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0014",
+   "queue": "trial",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0015",
+   "queue": "trial",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0016",
+   "queue": "trial",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0017",
+   "queue": "trial",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0018",
+   "queue": "trial",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "trial-0019",
+   "queue": "trial",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0020",
+   "queue": "trial",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0021",
+   "queue": "trial",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0022",
+   "queue": "trial",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0023",
+   "queue": "trial",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0024",
+   "queue": "trial",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0025",
+   "queue": "trial",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0026",
+   "queue": "trial",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0027",
+   "queue": "trial",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0028",
+   "queue": "trial",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0029",
+   "queue": "trial",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0030",
+   "queue": "trial",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0031",
+   "queue": "trial",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0032",
+   "queue": "trial",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0033",
+   "queue": "trial",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0034",
+   "queue": "trial",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0035",
+   "queue": "trial",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "trial-0036",
+   "queue": "trial",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "trial-0037",
+   "queue": "trial",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0038",
+   "queue": "trial",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0039",
+   "queue": "trial",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0040",
+   "queue": "trial",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0041",
+   "queue": "trial",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "trial-0042",
+   "queue": "trial",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "trial-0043",
+   "queue": "trial",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0044",
+   "queue": "trial",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0045",
+   "queue": "trial",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0046",
+   "queue": "trial",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "trial-0047",
+   "queue": "trial",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0048",
+   "queue": "trial",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0049",
+   "queue": "trial",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "trial-0050",
+   "queue": "trial",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  }
+ ],
+ "pa": [
+  {
+   "id": "pa-0001",
+   "queue": "pa",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0002",
+   "queue": "pa",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0003",
+   "queue": "pa",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0004",
+   "queue": "pa",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0005",
+   "queue": "pa",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0006",
+   "queue": "pa",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0007",
+   "queue": "pa",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0008",
+   "queue": "pa",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0009",
+   "queue": "pa",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0010",
+   "queue": "pa",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0011",
+   "queue": "pa",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0012",
+   "queue": "pa",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0013",
+   "queue": "pa",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0014",
+   "queue": "pa",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0015",
+   "queue": "pa",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0016",
+   "queue": "pa",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0017",
+   "queue": "pa",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0018",
+   "queue": "pa",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "pa-0019",
+   "queue": "pa",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0020",
+   "queue": "pa",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0021",
+   "queue": "pa",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0022",
+   "queue": "pa",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0023",
+   "queue": "pa",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0024",
+   "queue": "pa",
+   "scenario_tag": "missing_page",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0025",
+   "queue": "pa",
+   "scenario_tag": "duplicate_copy",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0026",
+   "queue": "pa",
+   "scenario_tag": "superseded_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0027",
+   "queue": "pa",
+   "scenario_tag": "nested_fax",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0028",
+   "queue": "pa",
+   "scenario_tag": "handwriting",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0029",
+   "queue": "pa",
+   "scenario_tag": "unusual_valid_format",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0030",
+   "queue": "pa",
+   "scenario_tag": "ambiguous_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0031",
+   "queue": "pa",
+   "scenario_tag": "adjacent_digit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0032",
+   "queue": "pa",
+   "scenario_tag": "conflicting_sources",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0033",
+   "queue": "pa",
+   "scenario_tag": "absent_field",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0034",
+   "queue": "pa",
+   "scenario_tag": "similar_id",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0035",
+   "queue": "pa",
+   "scenario_tag": "non_si_unit",
+   "scenario_class": "controlled"
+  },
+  {
+   "id": "pa-0036",
+   "queue": "pa",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "pa-0037",
+   "queue": "pa",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0038",
+   "queue": "pa",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0039",
+   "queue": "pa",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0040",
+   "queue": "pa",
+   "scenario_tag": "misclassified_document",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0041",
+   "queue": "pa",
+   "scenario_tag": "lookalike_patient",
+   "scenario_class": "real_fault"
+  },
+  {
+   "id": "pa-0042",
+   "queue": "pa",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "pa-0043",
+   "queue": "pa",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0044",
+   "queue": "pa",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0045",
+   "queue": "pa",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0046",
+   "queue": "pa",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  },
+  {
+   "id": "pa-0047",
+   "queue": "pa",
+   "scenario_tag": "clean_narrative",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0048",
+   "queue": "pa",
+   "scenario_tag": "clean_structured",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0049",
+   "queue": "pa",
+   "scenario_tag": "clean_multipage",
+   "scenario_class": "clean"
+  },
+  {
+   "id": "pa-0050",
+   "queue": "pa",
+   "scenario_tag": "compound",
+   "scenario_class": "compound"
+  }
+ ]
+}

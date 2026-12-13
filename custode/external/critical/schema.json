@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "frozen": true,
+  "note": "Frozen field contract for the high-stakes benchmark. No agent may add, remove or rename a field. A nullable field returns null when the document does not carry the value; a non-nullable enum field instead carries an explicit abstention member (unknown / cannot_determine), so that abstention stays measurable.",
+  "queues": {
+    "intake": {
+      "title": "Inbound document intake (referral / fax queue)",
+      "anchor": "CMS-1500 claim form layout, fax cover sheet, referral packet headers",
+      "target_hint": "classify the document and route it; match the patient",
+      "fields": {
+        "document_type": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "referral",
+            "prior_auth_approval",
+            "prior_auth_denial",
+            "lab_result",
+            "imaging_report",
+            "pathology_report",
+            "records_request",
+            "discharge_summary",
+            "other"
+          ],
+          "note": "classify by what the document does, not by any label it prints"
+        },
+        "patient_name": {
+          "type": "text",
+          "nullable": true
+        },
+        "patient_dob": {
+          "type": "date",
+          "nullable": true
+        },
+        "mrn": {
+          "type": "id",
+          "nullable": true
+        },
+        "referring_provider": {
+          "type": "person",
+          "nullable": true,
+          "note": "the person who signed the referral; the name only"
+        },
+        "payer": {
+          "type": "text",
+          "nullable": true
+        },
+        "auth_number": {
+          "type": "id",
+          "nullable": true
+        },
+        "urgency": {
+          "type": "enum",
+          "nullable": true,
+          "values": [
+            "routine",
+            "urgent"
+          ]
+        },
+        "pages_declared": {
+          "type": "int",
+          "nullable": true
+        }
+      }
+    },
+    "medrec": {
+      "title": "Discharge medication reconciliation",
+      "anchor": "RxNorm generic names, standard sig vocabulary (route / frequency)",
+      "target_hint": "the drug that should be on the discharge list, and whether the documents disagree",
+      "fields": {
+        "patient_id": {
+          "type": "id",
+          "nullable": true
+        },
+        "drug_generic": {
+          "type": "text",
+          "nullable": true
+        },
+        "dose": {
+          "type": "number",
+          "nullable": true
+        },
+        "dose_unit": {
+          "type": "enum",
+          "nullable": true,
+          "values": [
+            "mg",
+            "mcg",
+            "g",
+            "units",
+            "IU",
+            "mL"
+          ]
+        },
+        "frequency": {
+          "type": "enum",
+          "nullable": true,
+          "values": [
+            "once_daily",
+            "twice_daily",
+            "three_times_daily",
+            "four_times_daily",
+            "weekly",
+            "as_needed",
+            "other"
+          ]
+        },
+        "route": {
+          "type": "enum",
+          "nullable": true,
+          "values": [
+            "PO",
+            "IV",
+            "IM",
+            "SC",
+            "topical",
+            "inhaled",
+            "other"
+          ]
+        },
+        "discrepancy_type": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "no_discrepancy",
+            "omission",
+            "dose_change",
+            "frequency_change",
+            "duplication",
+            "new_addition",
+            "discontinuation"
+          ]
+        },
+        "discrepancy_severity": {
+          "type": "enum",
+          "nullable": true,
+          "values": [
+            "negligible",
+            "low",
+            "moderate",
+            "severe"
+          ]
+        },
+        "source_of_truth": {
+          "type": "enum",
+          "nullable": true,
+          "values": [
+            "discharge_summary",
+            "pre_admission_list",
+            "pharmacy_fill",
+            "patient_report"
+          ]
+        }
+      }
+    },
+    "lab": {
+      "title": "Critical laboratory result triage",
+      "anchor": "CLIA / CAP report layout, reference intervals from public lab manuals",
+      "target_hint": "the result value and whether it crosses the critical threshold",
+      "fields": {
+        "patient_id": {
+          "type": "id",
+          "nullable": true
+        },
+        "collection_ts": {
+          "type": "timestamp",
+          "nullable": true
+        },
+        "test_name": {
+          "type": "text",
+          "nullable": true
+        },
+        "value": {
+          "type": "number",
+          "nullable": true
+        },
+        "unit": {
+          "type": "text",
+          "nullable": true
+        },
+        "ref_low": {
+          "type": "number",
+          "nullable": true
+        },
+        "ref_high": {
+          "type": "number",
+          "nullable": true
+        },
+        "flag": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "normal",
+            "low",
+            "high",
+            "critical_low",
+            "critical_high",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "icsr": {
+      "title": "Pharmacovigilance case intake (ICSR)",
+      "anchor": "FDA MedWatch 3500A form, ICH E2B(R3) data elements",
+      "target_hint": "the suspect drug, the event, and the seriousness assessment",
+      "fields": {
+        "case_id": {
+          "type": "id",
+          "nullable": true
+        },
+        "patient_age": {
+          "type": "int",
+          "nullable": true
+        },
+        "patient_sex": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "male",
+            "female",
+            "unknown"
+          ]
+        },
+        "suspect_drug": {
+          "type": "text",
+          "nullable": true
+        },
+        "dose": {
+          "type": "number",
+          "nullable": true
+        },
+        "dose_unit": {
+          "type": "text",
+          "nullable": true
+        },
+        "indication": {
+          "type": "text",
+          "nullable": true
+        },
+        "event_term": {
+          "type": "text",
+          "nullable": true
+        },
+        "onset_date": {
+          "type": "date",
+          "nullable": true
+        },
+        "seriousness": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "serious",
+            "non_serious",
+            "unknown"
+          ]
+        },
+        "seriousness_criteria": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "death",
+            "life_threatening",
+            "hospitalization",
+            "disability",
+            "congenital_anomaly",
+            "other_medically_important",
+            "no_criterion",
+            "unknown"
+          ]
+        },
+        "reporter_type": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "physician",
+            "pharmacist",
+            "other_hcp",
+            "consumer",
+            "literature",
+            "other",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "trial": {
+      "title": "Clinical trial eligibility screening",
+      "anchor": "real eligibility criteria text from ClinicalTrials.gov",
+      "target_hint": "one eligibility criterion assessed against the patient record",
+      "fields": {
+        "criterion_id": {
+          "type": "id",
+          "nullable": true,
+          "note": "the id of the quoted criterion; null when the document carries no criterion at all"
+        },
+        "assessment": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "supporting_value": {
+          "type": "text",
+          "nullable": true
+        },
+        "supporting_unit": {
+          "type": "text",
+          "nullable": true
+        },
+        "reason_code": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "value_in_range",
+            "value_out_of_range",
+            "not_documented",
+            "conflicting_documentation",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "pa": {
+      "title": "Prior authorization criteria check",
+      "anchor": "Medicare Local Coverage Determination (LCD) criteria text",
+      "target_hint": "how many payer criteria the chart supports, and the submission decision",
+      "fields": {
+        "cpt": {
+          "type": "id",
+          "nullable": true
+        },
+        "procedure": {
+          "type": "text",
+          "nullable": true
+        },
+        "payer": {
+          "type": "text",
+          "nullable": true
+        },
+        "policy_id": {
+          "type": "id",
+          "nullable": true
+        },
+        "criteria_met": {
+          "type": "int",
+          "nullable": true
+        },
+        "criteria_total": {
+          "type": "int",
+          "nullable": true
+        },
+        "decision": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "submit",
+            "submit_with_gap",
+            "do_not_submit",
+            "cannot_determine"
+          ]
+        },
+        "missing_criterion": {
+          "type": "id",
+          "nullable": true
+        },
+        "auth_required": {
+          "type": "enum",
+          "nullable": false,
+          "values": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        }
+      }
+    }
+  }
+}

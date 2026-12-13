@@ -1,0 +1,10 @@
+== official eval contamination check ==
+{
+ "docs_official": 180,
+ "docs_keys_overlap_train": [],
+ "docs_jaccard_vs_train_max": 0.8974,
+ "docs_jaccard_vs_train_mean": 0.3876,
+ "official_text_ids_overlap_sft": [],
+ "official_items": 720,
+ "text_items": 540
+}

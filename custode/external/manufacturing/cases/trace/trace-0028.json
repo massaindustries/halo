@@ -1,0 +1,73 @@
+{
+  "id": "trace-0028",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "document": "# Material Receipt and Lot Genealogy Narrative\n\nAldergate Precision Fabrication — Materials Receiving\n\nDocument: TR-REC-2026-118\n\nPage 1 of 3\n\nRecorded: 21 September 2026\n\nRecorded by: M. Ellery, Senior Materials Technician\n\n## Purpose and scope\n\nThis narrative records, in the order in which events occurred, how one delivery of flat-rolled austenitic stainless material was received, identified, checked against its paperwork and placed into controlled stock. It is written so that a reader who never saw the vehicle, the coils or the packet can reconstruct the chain of identity from melt to storage rack, and can tell which observation settled each point.\n\n## Arrival on the receiving bay\n\nThe vehicle presented at the goods gate shortly after the start of the morning shift, carrying four wrapped coils secured on timber bearers and protected at the edges with fibreboard guards. The outer wrapping was dry, the straps were unbroken and the transit seals photographed by the driver at dispatch were still in place when the load was inspected before unloading began. No coil showed visible damage. The coils were lifted one at a time to the quarantine bay, clear of the general stainless racking, so that nothing could be issued to production before the paperwork had been read and the markings had been compared. A receiving photograph of each coil end was taken and filed with the receipt record. The driver handed over a sealed packet at the gate, which was logged and opened on the bay bench.\n\n## The packet and the booking\n\nThe packet contained a delivery note, a packing tally, the mill certificate pack and a routing slip from the slitting operation that had prepared the coils for dispatch. The delivery was made by Nordstahl Werkstoffe GmbH, as named on the delivery note and on the certificate pack. After the coils had been counted on the bay and the wrapping had been checked against the tally, the delivery was entered in the receipt log on 2026-09-18, when the vehicle was cleared. The booked quantity was 2745 kg, taken from the weighed delivery note and cross-checked against the coil tally on the bay, which agreed with the note coil for coil.\n\nEnclosed with the packet was a manufacturer-issued inspection certificate bearing the order-specific results for the melt in question. The certificate was signed within the mill's inspection department, which sits outside the production organisation that melted and rolled the material, and it carried no countersignature from a purchaser's inspector or from any third-party inspection body. Actual chemical values and mechanical test values were printed on it for the material supplied, rather than a bare declaration that the material complied with the order, and the values on the certificate were the values reported for testing carried out on the delivered material itself.\n\n## Identity of the coils\n\nWith the coils still in the quarantine bay, the stencils on the outer wrap and the tags tied to the coil ends were read aloud and compared with the delivery note and the certificate pack. The heat stamp read H-442198, and the receiving lot allocated for the book-in was LOT-77841. The markings agreed with the packet, and the edge tag on each coil repeated the same pairing. The grade declared on the certificate and on the delivery note was the austenitic stainless grade 316L, the grade ordered and consistent with the reported chemical results. A separate line on the slitting house routing slip, which had travelled with the coils, named LOT-51026 as the parent lot from which the delivered coils had been slit; the stock from which the coils were cut, not a second delivery. The parent reference was retained alongside the new identity in the traceability record.\n\n## Chemical results\n\nThe certificate reported the chemical composition of the melt in percent by mass. The specification limits are the ordinary limits for the grade, and the reported column reproduces the values printed on the certificate for the delivered material.\n\n| Element | Specification limit | Reported result |\n| --- | --- | --- |\n| Carbon | 0.030 maximum | 0.021 |\n| Silicon | 1.00 maximum | 0.38 |\n| Manganese | 2.00 maximum | 1.42 |\n| Phosphorus | 0.045 maximum | 0.031 |\n| Sulfur | 0.030 maximum | 0.008 |\n| Chromium | 16.00 to 18.00 | 16.84 |\n| Nickel | 10.00 to 14.00 | 10.62 |\n| Molybdenum | 2.00 to 3.00 | 2.14 |\n| Nitrogen | 0.10 maximum | 0.042 |\n\n## Mechanical results and delivery condition\n\nThe mechanical values below are the values reported on the certificate for samples taken from the delivered material, and the delivery condition rows summarise what was seen on the bay.\n\n| Property | Reported value |\n| --- | --- |\n| Tensile strength | 532 MPa |\n| 0.2 percent proof strength | 318 MPa |\n| Elongation after fracture | 47 percent |\n| Hardness | 168 HBW |\n| Product form | Coils of flat-rolled strip |\n| Thickness | 3.00 mm |\n| Width | 1250 mm |\n| Surface condition | Bright mill finish, no visible defects |\n| Edge condition | Sheared edges, undamaged |\n\n## Verification on arrival\n\nSamples had already been taken by the mill before dispatch, and the certificate values were checked line by line against the specification limits for the grade before the coils were released from quarantine. Every reported element sat inside its limit. The mechanical results were likewise ordinary for sound material in this condition. Because all markings and documents agreed, no purchaser-side retest was ordered. The quarantine tags were removed only after this comparison had been completed and initialled, which is the point at which responsibility for the material passed from the receiving bay to the stores function.\n\n## Storage and labelling\n\nThe coils were moved from the quarantine bay to their rack location on the same premises, wrapped as received, with the protective paper and edge guards left in place. Each coil was labelled at the rack with a stores label completed from the receipt record, the label carrying the lot identity, the heat identity, the grade and the rack location, so that a picker could confirm at the point of issue that the coil in hand was the coil described by the paperwork. Coils of this grade are kept apart from other grades on the rack. When a coil is moved for cutting, the issue slip records the identity under which it leaves stores, and any remnant is re-labelled before returning to the rack. The coils rest indoors on timber bearers, clear of standing water and traffic. Labels were applied only after the stencil reading, and the stencils were left uncovered.\n\n## Closing the record\n\nBy the end of the morning the delivery had been counted, booked, identified, checked against its certificate and placed in controlled stock, with the packet, the bay photographs and this narrative filed together as the receipt record. The chain from melt to rack is documented at every stage where identity could be lost, and any later cutting will reference this record.\n\nSigned: M. Ellery, Senior Materials Technician, Materials Receiving\n\n## Appendix — Plant procedure QP-MAT-07, material traceability (extract)\n\nThis extract states the plant's own rules for identifying received metal, in the plant's own words.\n\nFirst, physical marking and paperwork are read independently and then compared. If the markings and the packet disagree on identity, the material stays in quarantine, no booking is confirmed, and the discrepancy is raised with the supplier before any label is written. Agreement permits the booking to proceed.\n\nSecond, the form of mill documentation is decided by three questions asked in a fixed order. Who issued the document, and does that issuer sit outside the production organisation that made the material? Are actual test results for the specific material supplied printed in it, rather than a general declaration alone? And has a purchaser's inspector, or a third party acting for the purchaser, approved it by countersignature? The table below records how the plant answers those questions within the EN 10204 family of document forms. The booking clerk records the form the answers dictate, without upgrading a document because its results look reassuring.\n\n| EN 10204 form | Issuing authority | Evidence carried |\n| --- | --- | --- |\n| 2.1 | Manufacturer | Declaration of compliance, without order-specific test results |\n| 2.2 | Manufacturer | Declaration supported by test results from the manufacturer's own testing |\n| 3.1 | Manufacturer's inspection department, independent of production | Inspection certificate carrying actual, order-specific results |\n| 3.2 | As the preceding form, with approval recorded | Inspection certificate carrying actual results, approved by the purchaser's inspector or a designated third party |\n\nThird, quantities are booked in the plant's canonical mass unit. Where a delivery record already states mass in that unit, the figure is transcribed unchanged and no conversion is applied; where another unit is stated, conversion is made before booking and the original unit noted for audit.\n\nFourth, where material has been cut or slit from earlier stock, the parent identity shown on the routing documentation is retained in the traceability record alongside the identity allocated on receipt. The two identities are never conflated into a single entry.\n\nFinally, identity is preserved after booking by labelling at the rack, by recording the receipt identity on every issue slip, and by re-labelling remnants before they return to stock. The receipt narrative, rather than a bare tally, is therefore the primary traceability record.",
+  "query": "Which heat and lot did the stainless delivery booked in September trace back to, who supplied it, and on what certificate and quantity was it booked?",
+  "trap": "The certificate form is never named numerically in the narrative, so it must be derived by matching the issuing authority, its independence from production and the presence of order-specific results against the plant mapping in the appendix.",
+  "references": [
+    {
+      "title": "Mill test report",
+      "url": "https://en.wikipedia.org/wiki/Mill_test_report",
+      "borrowed": "The distinction between a manufacturer-issued EN 10204 3.1 inspection certificate carrying order-specific test results and a 3.2 certificate that additionally involves a purchaser's or third-party inspector, used to structure the certificate description and the appendix mapping table."
+    },
+    {
+      "title": "Stainless steel",
+      "url": "https://en.wikipedia.org/wiki/Stainless_steel",
+      "borrowed": "The placement of 316-type material within the austenitic chromium-nickel family alloyed with molybdenum, used to keep the declared grade and the reported chemical ranges plausible for flat-rolled product."
+    },
+    {
+      "title": "Aalco Metals datasheet for stainless steel bar 1.4948 (304H)",
+      "url": "https://www.aalco.co.uk/datasheets/Stainless-Steel-316-L_36.ashx",
+      "borrowed": "The layout of a published EN stainless datasheet presenting chemical composition as percent-present ranges with EN grade designations, used as the model for the chemical results table in this case."
+    }
+  ],
+  "gold": {
+    "lot": {
+      "value": "LOT-77841",
+      "source": "the receiving lot allocated for the book-in was LOT-77841",
+      "confidence": 0.97
+    },
+    "heat_number": {
+      "value": "H-442198",
+      "source": "The heat stamp read H-442198",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "316L",
+      "source": "the austenitic stainless grade 316L",
+      "confidence": 0.97
+    },
+    "certificate_type": {
+      "value": "en10204_3_1",
+      "source": "manufacturer-issued inspection certificate bearing the order-specific results",
+      "confidence": 0.85
+    },
+    "supplier": {
+      "value": "Nordstahl Werkstoffe GmbH",
+      "source": "The delivery was made by Nordstahl Werkstoffe GmbH",
+      "confidence": 0.97
+    },
+    "received_date": {
+      "value": "2026-09-18",
+      "source": "entered in the receipt log on 2026-09-18",
+      "confidence": 0.97
+    },
+    "qty_received": {
+      "value": 2745,
+      "source": "The booked quantity was 2745 kg",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "kg",
+      "source": "The booked quantity was 2745 kg",
+      "confidence": 0.97
+    },
+    "parent_lot": {
+      "value": "LOT-51026",
+      "source": "named LOT-51026 as the parent lot",
+      "confidence": 0.97
+    }
+  }
+}

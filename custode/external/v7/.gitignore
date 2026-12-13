@@ -1,0 +1,7 @@
+# Synthea binaries and raw output are reproducible, not source.
+sources/synthea/*.jar
+sources/synthea/*.zip
+sources/synthea/out*/
+# Intermediate artefacts
+data/*.tmp
+__pycache__/

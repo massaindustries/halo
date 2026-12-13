@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "frozen": "2026-12-12",
+  "note": "Water utility operations document queues. A field marked derived:true must be concluded from evidence and the utility procedure in the appendix.",
+  "queues": {
+    "quality": {
+      "title": "Drinking-water quality result",
+      "anchor": "potable water sampling result against regulatory standards",
+      "target_hint": "the parameter result against its standard limit",
+      "fields": {
+        "sample_id": {"type": "id", "nullable": true},
+        "parameter": {"type": "text", "nullable": true},
+        "location": {"type": "text", "nullable": true},
+        "sample_date": {"type": "date", "nullable": true},
+        "result_value": {"type": "number", "nullable": true},
+        "limit_value": {"type": "number", "nullable": true},
+        "unit": {"type": "text", "nullable": true},
+        "lab": {"type": "text", "nullable": true},
+        "result": {"type": "enum", "nullable": false, "derived": true, "values": ["pass", "fail", "unknown"]}
+      }
+    },
+    "plantlog": {
+      "title": "Treatment plant daily operations log",
+      "anchor": "water treatment works shift log with process readings",
+      "target_hint": "the day's process readings and whether operation was normal",
+      "fields": {
+        "log_id": {"type": "id", "nullable": true},
+        "plant": {"type": "text", "nullable": true},
+        "operating_date": {"type": "date", "nullable": true},
+        "flow_mld": {"type": "number", "nullable": true},
+        "turbidity_ntu": {"type": "number", "nullable": true},
+        "chlorine_mg_l": {"type": "number", "nullable": true},
+        "alarms_count": {"type": "number", "nullable": true},
+        "shift_supervisor": {"type": "text", "nullable": true},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["normal", "abnormal", "no_sample", "unknown"]}
+      }
+    },
+    "compliance": {
+      "title": "Regulatory compliance sampling report",
+      "anchor": "period compliance return to the drinking-water regulator",
+      "target_hint": "samples taken and failed, and the compliance position for the zone",
+      "fields": {
+        "report_id": {"type": "id", "nullable": true},
+        "supply_zone": {"type": "text", "nullable": true},
+        "period_start": {"type": "date", "nullable": true},
+        "period_end": {"type": "date", "nullable": true},
+        "samples_taken": {"type": "number", "nullable": true},
+        "samples_failed": {"type": "number", "nullable": true},
+        "submitted_date": {"type": "date", "nullable": true},
+        "regulator": {"type": "text", "nullable": true},
+        "compliance": {"type": "enum", "nullable": false, "derived": true, "values": ["compliant", "breach", "action_required", "unknown"]}
+      }
+    },
+    "leak": {
+      "title": "Leak / burst main work order",
+      "anchor": "customer-reported leak through to repair and closure",
+      "target_hint": "the asset, timeline, water lost and cause class",
+      "fields": {
+        "work_order": {"type": "id", "nullable": true},
+        "asset_or_main": {"type": "text", "nullable": true},
+        "reported_date": {"type": "date", "nullable": true},
+        "located_date": {"type": "date", "nullable": true},
+        "repaired_date": {"type": "date", "nullable": true},
+        "water_lost_m3": {"type": "number", "nullable": true},
+        "crew": {"type": "text", "nullable": true},
+        "cause": {"type": "enum", "nullable": false, "derived": true, "values": ["corrosion", "frost", "third_party", "joint_failure", "unknown"]},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["reported", "located", "repaired", "closed", "unknown"]}
+      }
+    },
+    "discharge": {
+      "title": "Wastewater discharge monitoring",
+      "anchor": "final effluent sampling against environmental permit limits",
+      "target_hint": "effluent quality against permit limits",
+      "fields": {
+        "discharge_id": {"type": "id", "nullable": true},
+        "facility": {"type": "text", "nullable": true},
+        "permit_ref": {"type": "id", "nullable": true},
+        "sample_date": {"type": "date", "nullable": true},
+        "bod_mg_l": {"type": "number", "nullable": true},
+        "cod_mg_l": {"type": "number", "nullable": true},
+        "suspended_solids_mg_l": {"type": "number", "nullable": true},
+        "limit_bod": {"type": "number", "nullable": true},
+        "result": {"type": "enum", "nullable": false, "derived": true, "values": ["compliant", "exceeded", "unknown"]}
+      }
+    },
+    "dosing": {
+      "title": "Chemical dosing record",
+      "anchor": "treatment chemical dosing log with tank levels",
+      "target_hint": "dose and flow for the shift and whether dosing was in range",
+      "fields": {
+        "record_id": {"type": "id", "nullable": true},
+        "plant_or_stage": {"type": "text", "nullable": true},
+        "chemical": {"type": "text", "nullable": true},
+        "dose_mg_l": {"type": "number", "nullable": true},
+        "flow_mld": {"type": "number", "nullable": true},
+        "tank_level_pct": {"type": "number", "nullable": true},
+        "operator": {"type": "text", "nullable": true},
+        "record_date": {"type": "date", "nullable": true},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["normal", "high", "low", "no_dose", "unknown"]}
+      }
+    }
+  }
+}

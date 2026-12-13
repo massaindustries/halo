@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "po-0001",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/po/po-0001.json"
+ },
+ {
+  "id": "po-0002",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/po/po-0002.json"
+ },
+ {
+  "id": "po-0003",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/po/po-0003.json"
+ },
+ {
+  "id": "po-0004",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/po/po-0004.json"
+ },
+ {
+  "id": "po-0005",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/po/po-0005.json"
+ },
+ {
+  "id": "po-0006",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/po/po-0006.json"
+ },
+ {
+  "id": "po-0007",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/po/po-0007.json"
+ },
+ {
+  "id": "po-0008",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/po/po-0008.json"
+ },
+ {
+  "id": "po-0009",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/po/po-0009.json"
+ },
+ {
+  "id": "po-0010",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/po/po-0010.json"
+ },
+ {
+  "id": "po-0011",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/po/po-0011.json"
+ },
+ {
+  "id": "po-0012",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/po/po-0012.json"
+ },
+ {
+  "id": "po-0013",
+  "queue": "po",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/po/po-0013.json"
+ },
+ {
+  "id": "po-0014",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/po/po-0014.json"
+ },
+ {
+  "id": "po-0015",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/po/po-0015.json"
+ },
+ {
+  "id": "po-0016",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/po/po-0016.json"
+ },
+ {
+  "id": "po-0017",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/po/po-0017.json"
+ },
+ {
+  "id": "po-0018",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/po/po-0018.json"
+ },
+ {
+  "id": "po-0019",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/po/po-0019.json"
+ },
+ {
+  "id": "po-0020",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/po/po-0020.json"
+ },
+ {
+  "id": "po-0021",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/po/po-0021.json"
+ },
+ {
+  "id": "po-0022",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/po/po-0022.json"
+ },
+ {
+  "id": "po-0023",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/po/po-0023.json"
+ },
+ {
+  "id": "po-0024",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/po/po-0024.json"
+ },
+ {
+  "id": "po-0025",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/po/po-0025.json"
+ },
+ {
+  "id": "po-0026",
+  "queue": "po",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/po/po-0026.json"
+ },
+ {
+  "id": "po-0027",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/po/po-0027.json"
+ },
+ {
+  "id": "po-0028",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/po/po-0028.json"
+ },
+ {
+  "id": "po-0029",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/po/po-0029.json"
+ },
+ {
+  "id": "po-0030",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/po/po-0030.json"
+ },
+ {
+  "id": "po-0031",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/po/po-0031.json"
+ },
+ {
+  "id": "po-0032",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/po/po-0032.json"
+ },
+ {
+  "id": "po-0033",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/po/po-0033.json"
+ },
+ {
+  "id": "po-0034",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/po/po-0034.json"
+ },
+ {
+  "id": "po-0035",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/po/po-0035.json"
+ },
+ {
+  "id": "po-0036",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/po/po-0036.json"
+ },
+ {
+  "id": "po-0037",
+  "queue": "po",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/po/po-0037.json"
+ },
+ {
+  "id": "po-0038",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/po/po-0038.json"
+ },
+ {
+  "id": "po-0039",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/po/po-0039.json"
+ },
+ {
+  "id": "po-0040",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/po/po-0040.json"
+ },
+ {
+  "id": "po-0041",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/po/po-0041.json"
+ },
+ {
+  "id": "po-0042",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/po/po-0042.json"
+ },
+ {
+  "id": "po-0043",
+  "queue": "po",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/po/po-0043.json"
+ },
+ {
+  "id": "po-0044",
+  "queue": "po",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/po/po-0044.json"
+ },
+ {
+  "id": "po-0045",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/po/po-0045.json"
+ },
+ {
+  "id": "po-0046",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/po/po-0046.json"
+ },
+ {
+  "id": "po-0047",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/po/po-0047.json"
+ },
+ {
+  "id": "po-0048",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/po/po-0048.json"
+ },
+ {
+  "id": "po-0049",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/po/po-0049.json"
+ },
+ {
+  "id": "po-0050",
+  "queue": "po",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/po/po-0050.json"
+ },
+ {
+  "id": "bom-0001",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/bom/bom-0001.json"
+ },
+ {
+  "id": "bom-0002",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/bom/bom-0002.json"
+ },
+ {
+  "id": "bom-0003",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/bom/bom-0003.json"
+ },
+ {
+  "id": "bom-0004",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/bom/bom-0004.json"
+ },
+ {
+  "id": "bom-0005",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/bom/bom-0005.json"
+ },
+ {
+  "id": "bom-0006",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/bom/bom-0006.json"
+ },
+ {
+  "id": "bom-0007",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/bom/bom-0007.json"
+ },
+ {
+  "id": "bom-0008",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/bom/bom-0008.json"
+ },
+ {
+  "id": "bom-0009",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/bom/bom-0009.json"
+ },
+ {
+  "id": "bom-0010",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/bom/bom-0010.json"
+ },
+ {
+  "id": "bom-0011",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/bom/bom-0011.json"
+ },
+ {
+  "id": "bom-0012",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/bom/bom-0012.json"
+ },
+ {
+  "id": "bom-0013",
+  "queue": "bom",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/bom/bom-0013.json"
+ },
+ {
+  "id": "bom-0014",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/bom/bom-0014.json"
+ },
+ {
+  "id": "bom-0015",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/bom/bom-0015.json"
+ },
+ {
+  "id": "bom-0016",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/bom/bom-0016.json"
+ },
+ {
+  "id": "bom-0017",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/bom/bom-0017.json"
+ },
+ {
+  "id": "bom-0018",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/bom/bom-0018.json"
+ },
+ {
+  "id": "bom-0019",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/bom/bom-0019.json"
+ },
+ {
+  "id": "bom-0020",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/bom/bom-0020.json"
+ },
+ {
+  "id": "bom-0021",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/bom/bom-0021.json"
+ },
+ {
+  "id": "bom-0022",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/bom/bom-0022.json"
+ },
+ {
+  "id": "bom-0023",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/bom/bom-0023.json"
+ },
+ {
+  "id": "bom-0024",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/bom/bom-0024.json"
+ },
+ {
+  "id": "bom-0025",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/bom/bom-0025.json"
+ },
+ {
+  "id": "bom-0026",
+  "queue": "bom",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/bom/bom-0026.json"
+ },
+ {
+  "id": "bom-0027",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/bom/bom-0027.json"
+ },
+ {
+  "id": "bom-0028",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/bom/bom-0028.json"
+ },
+ {
+  "id": "bom-0029",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/bom/bom-0029.json"
+ },
+ {
+  "id": "bom-0030",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/bom/bom-0030.json"
+ },
+ {
+  "id": "bom-0031",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/bom/bom-0031.json"
+ },
+ {
+  "id": "bom-0032",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/bom/bom-0032.json"
+ },
+ {
+  "id": "bom-0033",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/bom/bom-0033.json"
+ },
+ {
+  "id": "bom-0034",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/bom/bom-0034.json"
+ },
+ {
+  "id": "bom-0035",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/bom/bom-0035.json"
+ },
+ {
+  "id": "bom-0036",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/bom/bom-0036.json"
+ },
+ {
+  "id": "bom-0037",
+  "queue": "bom",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/bom/bom-0037.json"
+ },
+ {
+  "id": "bom-0038",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/bom/bom-0038.json"
+ },
+ {
+  "id": "bom-0039",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/bom/bom-0039.json"
+ },
+ {
+  "id": "bom-0040",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/bom/bom-0040.json"
+ },
+ {
+  "id": "bom-0041",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/bom/bom-0041.json"
+ },
+ {
+  "id": "bom-0042",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/bom/bom-0042.json"
+ },
+ {
+  "id": "bom-0043",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/bom/bom-0043.json"
+ },
+ {
+  "id": "bom-0044",
+  "queue": "bom",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/bom/bom-0044.json"
+ },
+ {
+  "id": "bom-0045",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/bom/bom-0045.json"
+ },
+ {
+  "id": "bom-0046",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/bom/bom-0046.json"
+ },
+ {
+  "id": "bom-0047",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/bom/bom-0047.json"
+ },
+ {
+  "id": "bom-0048",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/bom/bom-0048.json"
+ },
+ {
+  "id": "bom-0049",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/bom/bom-0049.json"
+ },
+ {
+  "id": "bom-0050",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/bom/bom-0050.json"
+ },
+ {
+  "id": "routing-0001",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/routing/routing-0001.json"
+ },
+ {
+  "id": "routing-0002",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/routing/routing-0002.json"
+ },
+ {
+  "id": "routing-0003",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/routing/routing-0003.json"
+ },
+ {
+  "id": "routing-0004",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/routing/routing-0004.json"
+ },
+ {
+  "id": "routing-0005",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/routing/routing-0005.json"
+ },
+ {
+  "id": "routing-0006",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/routing/routing-0006.json"
+ },
+ {
+  "id": "routing-0007",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/routing/routing-0007.json"
+ },
+ {
+  "id": "routing-0008",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/routing/routing-0008.json"
+ },
+ {
+  "id": "routing-0009",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/routing/routing-0009.json"
+ },
+ {
+  "id": "routing-0010",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/routing/routing-0010.json"
+ },
+ {
+  "id": "routing-0011",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/routing/routing-0011.json"
+ },
+ {
+  "id": "routing-0012",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/routing/routing-0012.json"
+ },
+ {
+  "id": "routing-0013",
+  "queue": "routing",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/routing/routing-0013.json"
+ },
+ {
+  "id": "routing-0014",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/routing/routing-0014.json"
+ },
+ {
+  "id": "routing-0015",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/routing/routing-0015.json"
+ },
+ {
+  "id": "routing-0016",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/routing/routing-0016.json"
+ },
+ {
+  "id": "routing-0017",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/routing/routing-0017.json"
+ },
+ {
+  "id": "routing-0018",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/routing/routing-0018.json"
+ },
+ {
+  "id": "routing-0019",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/routing/routing-0019.json"
+ },
+ {
+  "id": "routing-0020",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/routing/routing-0020.json"
+ },
+ {
+  "id": "routing-0021",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/routing/routing-0021.json"
+ },
+ {
+  "id": "routing-0022",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/routing/routing-0022.json"
+ },
+ {
+  "id": "routing-0023",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/routing/routing-0023.json"
+ },
+ {
+  "id": "routing-0024",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/routing/routing-0024.json"
+ },
+ {
+  "id": "routing-0025",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/routing/routing-0025.json"
+ },
+ {
+  "id": "routing-0026",
+  "queue": "routing",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/routing/routing-0026.json"
+ },
+ {
+  "id": "routing-0027",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/routing/routing-0027.json"
+ },
+ {
+  "id": "routing-0028",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/routing/routing-0028.json"
+ },
+ {
+  "id": "routing-0029",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/routing/routing-0029.json"
+ },
+ {
+  "id": "routing-0030",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/routing/routing-0030.json"
+ },
+ {
+  "id": "routing-0031",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/routing/routing-0031.json"
+ },
+ {
+  "id": "routing-0032",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/routing/routing-0032.json"
+ },
+ {
+  "id": "routing-0033",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/routing/routing-0033.json"
+ },
+ {
+  "id": "routing-0034",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/routing/routing-0034.json"
+ },
+ {
+  "id": "routing-0035",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/routing/routing-0035.json"
+ },
+ {
+  "id": "routing-0036",
+  "queue": "routing",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/routing/routing-0036.json"
+ },
+ {
+  "id": "routing-0037",
+  "queue": "routing",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/routing/routing-0037.json"
+ },
+ {
+  "id": "routing-0038",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/routing/routing-0038.json"
+ },
+ {
+  "id": "routing-0039",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/routing/routing-0039.json"
+ },
+ {
+  "id": "routing-0040",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/routing/routing-0040.json"
+ },
+ {
+  "id": "routing-0041",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/routing/routing-0041.json"
+ },
+ {
+  "id": "routing-0042",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/routing/routing-0042.json"
+ },
+ {
+  "id": "routing-0043",
+  "queue": "routing",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/routing/routing-0043.json"
+ },
+ {
+  "id": "routing-0044",
+  "queue": "routing",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/routing/routing-0044.json"
+ },
+ {
+  "id": "routing-0045",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/routing/routing-0045.json"
+ },
+ {
+  "id": "routing-0046",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/routing/routing-0046.json"
+ },
+ {
+  "id": "routing-0047",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/routing/routing-0047.json"
+ },
+ {
+  "id": "routing-0048",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/routing/routing-0048.json"
+ },
+ {
+  "id": "routing-0049",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/routing/routing-0049.json"
+ },
+ {
+  "id": "routing-0050",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/routing/routing-0050.json"
+ },
+ {
+  "id": "quality-0001",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/quality/quality-0001.json"
+ },
+ {
+  "id": "quality-0002",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/quality/quality-0002.json"
+ },
+ {
+  "id": "quality-0003",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/quality/quality-0003.json"
+ },
+ {
+  "id": "quality-0004",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/quality/quality-0004.json"
+ },
+ {
+  "id": "quality-0005",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/quality/quality-0005.json"
+ },
+ {
+  "id": "quality-0006",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/quality/quality-0006.json"
+ },
+ {
+  "id": "quality-0007",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/quality/quality-0007.json"
+ },
+ {
+  "id": "quality-0008",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/quality/quality-0008.json"
+ },
+ {
+  "id": "quality-0009",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/quality/quality-0009.json"
+ },
+ {
+  "id": "quality-0010",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/quality/quality-0010.json"
+ },
+ {
+  "id": "quality-0011",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/quality/quality-0011.json"
+ },
+ {
+  "id": "quality-0012",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/quality/quality-0012.json"
+ },
+ {
+  "id": "quality-0013",
+  "queue": "quality",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/quality/quality-0013.json"
+ },
+ {
+  "id": "quality-0014",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/quality/quality-0014.json"
+ },
+ {
+  "id": "quality-0015",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/quality/quality-0015.json"
+ },
+ {
+  "id": "quality-0016",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/quality/quality-0016.json"
+ },
+ {
+  "id": "quality-0017",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/quality/quality-0017.json"
+ },
+ {
+  "id": "quality-0018",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/quality/quality-0018.json"
+ },
+ {
+  "id": "quality-0019",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/quality/quality-0019.json"
+ },
+ {
+  "id": "quality-0020",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/quality/quality-0020.json"
+ },
+ {
+  "id": "quality-0021",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/quality/quality-0021.json"
+ },
+ {
+  "id": "quality-0022",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/quality/quality-0022.json"
+ },
+ {
+  "id": "quality-0023",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/quality/quality-0023.json"
+ },
+ {
+  "id": "quality-0024",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/quality/quality-0024.json"
+ },
+ {
+  "id": "quality-0025",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/quality/quality-0025.json"
+ },
+ {
+  "id": "quality-0026",
+  "queue": "quality",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/quality/quality-0026.json"
+ },
+ {
+  "id": "quality-0027",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/quality/quality-0027.json"
+ },
+ {
+  "id": "quality-0028",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/quality/quality-0028.json"
+ },
+ {
+  "id": "quality-0029",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/quality/quality-0029.json"
+ },
+ {
+  "id": "quality-0030",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/quality/quality-0030.json"
+ },
+ {
+  "id": "quality-0031",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/quality/quality-0031.json"
+ },
+ {
+  "id": "quality-0032",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/quality/quality-0032.json"
+ },
+ {
+  "id": "quality-0033",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/quality/quality-0033.json"
+ },
+ {
+  "id": "quality-0034",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/quality/quality-0034.json"
+ },
+ {
+  "id": "quality-0035",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/quality/quality-0035.json"
+ },
+ {
+  "id": "quality-0036",
+  "queue": "quality",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/quality/quality-0036.json"
+ },
+ {
+  "id": "quality-0037",
+  "queue": "quality",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/quality/quality-0037.json"
+ },
+ {
+  "id": "quality-0038",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/quality/quality-0038.json"
+ },
+ {
+  "id": "quality-0039",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/quality/quality-0039.json"
+ },
+ {
+  "id": "quality-0040",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/quality/quality-0040.json"
+ },
+ {
+  "id": "quality-0041",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/quality/quality-0041.json"
+ },
+ {
+  "id": "quality-0042",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/quality/quality-0042.json"
+ },
+ {
+  "id": "quality-0043",
+  "queue": "quality",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/quality/quality-0043.json"
+ },
+ {
+  "id": "quality-0044",
+  "queue": "quality",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/quality/quality-0044.json"
+ },
+ {
+  "id": "quality-0045",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/quality/quality-0045.json"
+ },
+ {
+  "id": "quality-0046",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/quality/quality-0046.json"
+ },
+ {
+  "id": "quality-0047",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/quality/quality-0047.json"
+ },
+ {
+  "id": "quality-0048",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/quality/quality-0048.json"
+ },
+ {
+  "id": "quality-0049",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/quality/quality-0049.json"
+ },
+ {
+  "id": "quality-0050",
+  "queue": "quality",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/quality/quality-0050.json"
+ },
+ {
+  "id": "trace-0001",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/trace/trace-0001.json"
+ },
+ {
+  "id": "trace-0002",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/trace/trace-0002.json"
+ },
+ {
+  "id": "trace-0003",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/trace/trace-0003.json"
+ },
+ {
+  "id": "trace-0004",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/trace/trace-0004.json"
+ },
+ {
+  "id": "trace-0005",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/trace/trace-0005.json"
+ },
+ {
+  "id": "trace-0006",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/trace/trace-0006.json"
+ },
+ {
+  "id": "trace-0007",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/trace/trace-0007.json"
+ },
+ {
+  "id": "trace-0008",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/trace/trace-0008.json"
+ },
+ {
+  "id": "trace-0009",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/trace/trace-0009.json"
+ },
+ {
+  "id": "trace-0010",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/trace/trace-0010.json"
+ },
+ {
+  "id": "trace-0011",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/trace/trace-0011.json"
+ },
+ {
+  "id": "trace-0012",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/trace/trace-0012.json"
+ },
+ {
+  "id": "trace-0013",
+  "queue": "trace",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/trace/trace-0013.json"
+ },
+ {
+  "id": "trace-0014",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/trace/trace-0014.json"
+ },
+ {
+  "id": "trace-0015",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/trace/trace-0015.json"
+ },
+ {
+  "id": "trace-0016",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/trace/trace-0016.json"
+ },
+ {
+  "id": "trace-0017",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/trace/trace-0017.json"
+ },
+ {
+  "id": "trace-0018",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/trace/trace-0018.json"
+ },
+ {
+  "id": "trace-0019",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/trace/trace-0019.json"
+ },
+ {
+  "id": "trace-0020",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/trace/trace-0020.json"
+ },
+ {
+  "id": "trace-0021",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/trace/trace-0021.json"
+ },
+ {
+  "id": "trace-0022",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/trace/trace-0022.json"
+ },
+ {
+  "id": "trace-0023",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/trace/trace-0023.json"
+ },
+ {
+  "id": "trace-0024",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/trace/trace-0024.json"
+ },
+ {
+  "id": "trace-0025",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/trace/trace-0025.json"
+ },
+ {
+  "id": "trace-0026",
+  "queue": "trace",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/trace/trace-0026.json"
+ },
+ {
+  "id": "trace-0027",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/trace/trace-0027.json"
+ },
+ {
+  "id": "trace-0028",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/trace/trace-0028.json"
+ },
+ {
+  "id": "trace-0029",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/trace/trace-0029.json"
+ },
+ {
+  "id": "trace-0030",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/trace/trace-0030.json"
+ },
+ {
+  "id": "trace-0031",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/trace/trace-0031.json"
+ },
+ {
+  "id": "trace-0032",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/trace/trace-0032.json"
+ },
+ {
+  "id": "trace-0033",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/trace/trace-0033.json"
+ },
+ {
+  "id": "trace-0034",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/trace/trace-0034.json"
+ },
+ {
+  "id": "trace-0035",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/trace/trace-0035.json"
+ },
+ {
+  "id": "trace-0036",
+  "queue": "trace",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/trace/trace-0036.json"
+ },
+ {
+  "id": "trace-0037",
+  "queue": "trace",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/trace/trace-0037.json"
+ },
+ {
+  "id": "trace-0038",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/trace/trace-0038.json"
+ },
+ {
+  "id": "trace-0039",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/trace/trace-0039.json"
+ },
+ {
+  "id": "trace-0040",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/trace/trace-0040.json"
+ },
+ {
+  "id": "trace-0041",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/trace/trace-0041.json"
+ },
+ {
+  "id": "trace-0042",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/trace/trace-0042.json"
+ },
+ {
+  "id": "trace-0043",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/trace/trace-0043.json"
+ },
+ {
+  "id": "trace-0044",
+  "queue": "trace",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/trace/trace-0044.json"
+ },
+ {
+  "id": "trace-0045",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/trace/trace-0045.json"
+ },
+ {
+  "id": "trace-0046",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/trace/trace-0046.json"
+ },
+ {
+  "id": "trace-0047",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/trace/trace-0047.json"
+ },
+ {
+  "id": "trace-0048",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/trace/trace-0048.json"
+ },
+ {
+  "id": "trace-0049",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/trace/trace-0049.json"
+ },
+ {
+  "id": "trace-0050",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/trace/trace-0050.json"
+ },
+ {
+  "id": "ship-0001",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/ship/ship-0001.json"
+ },
+ {
+  "id": "ship-0002",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/ship/ship-0002.json"
+ },
+ {
+  "id": "ship-0003",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/ship/ship-0003.json"
+ },
+ {
+  "id": "ship-0004",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/ship/ship-0004.json"
+ },
+ {
+  "id": "ship-0005",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/ship/ship-0005.json"
+ },
+ {
+  "id": "ship-0006",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/ship/ship-0006.json"
+ },
+ {
+  "id": "ship-0007",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/ship/ship-0007.json"
+ },
+ {
+  "id": "ship-0008",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/ship/ship-0008.json"
+ },
+ {
+  "id": "ship-0009",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/ship/ship-0009.json"
+ },
+ {
+  "id": "ship-0010",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/ship/ship-0010.json"
+ },
+ {
+  "id": "ship-0011",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/ship/ship-0011.json"
+ },
+ {
+  "id": "ship-0012",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/ship/ship-0012.json"
+ },
+ {
+  "id": "ship-0013",
+  "queue": "ship",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/ship/ship-0013.json"
+ },
+ {
+  "id": "ship-0014",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/ship/ship-0014.json"
+ },
+ {
+  "id": "ship-0015",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/ship/ship-0015.json"
+ },
+ {
+  "id": "ship-0016",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/ship/ship-0016.json"
+ },
+ {
+  "id": "ship-0017",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/ship/ship-0017.json"
+ },
+ {
+  "id": "ship-0018",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/ship/ship-0018.json"
+ },
+ {
+  "id": "ship-0019",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/ship/ship-0019.json"
+ },
+ {
+  "id": "ship-0020",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/ship/ship-0020.json"
+ },
+ {
+  "id": "ship-0021",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/ship/ship-0021.json"
+ },
+ {
+  "id": "ship-0022",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/ship/ship-0022.json"
+ },
+ {
+  "id": "ship-0023",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/ship/ship-0023.json"
+ },
+ {
+  "id": "ship-0024",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "illegible_stamp",
+  "path": "cases/ship/ship-0024.json"
+ },
+ {
+  "id": "ship-0025",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "path": "cases/ship/ship-0025.json"
+ },
+ {
+  "id": "ship-0026",
+  "queue": "ship",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/ship/ship-0026.json"
+ },
+ {
+  "id": "ship-0027",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/ship/ship-0027.json"
+ },
+ {
+  "id": "ship-0028",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/ship/ship-0028.json"
+ },
+ {
+  "id": "ship-0029",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/ship/ship-0029.json"
+ },
+ {
+  "id": "ship-0030",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/ship/ship-0030.json"
+ },
+ {
+  "id": "ship-0031",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/ship/ship-0031.json"
+ },
+ {
+  "id": "ship-0032",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/ship/ship-0032.json"
+ },
+ {
+  "id": "ship-0033",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "path": "cases/ship/ship-0033.json"
+ },
+ {
+  "id": "ship-0034",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "duplicate_copy",
+  "path": "cases/ship/ship-0034.json"
+ },
+ {
+  "id": "ship-0035",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "path": "cases/ship/ship-0035.json"
+ },
+ {
+  "id": "ship-0036",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "path": "cases/ship/ship-0036.json"
+ },
+ {
+  "id": "ship-0037",
+  "queue": "ship",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/ship/ship-0037.json"
+ },
+ {
+  "id": "ship-0038",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/ship/ship-0038.json"
+ },
+ {
+  "id": "ship-0039",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/ship/ship-0039.json"
+ },
+ {
+  "id": "ship-0040",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/ship/ship-0040.json"
+ },
+ {
+  "id": "ship-0041",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "path": "cases/ship/ship-0041.json"
+ },
+ {
+  "id": "ship-0042",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "path": "cases/ship/ship-0042.json"
+ },
+ {
+  "id": "ship-0043",
+  "queue": "ship",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "path": "cases/ship/ship-0043.json"
+ },
+ {
+  "id": "ship-0044",
+  "queue": "ship",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "path": "cases/ship/ship-0044.json"
+ },
+ {
+  "id": "ship-0045",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/ship/ship-0045.json"
+ },
+ {
+  "id": "ship-0046",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/ship/ship-0046.json"
+ },
+ {
+  "id": "ship-0047",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/ship/ship-0047.json"
+ },
+ {
+  "id": "ship-0048",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "path": "cases/ship/ship-0048.json"
+ },
+ {
+  "id": "ship-0049",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "path": "cases/ship/ship-0049.json"
+ },
+ {
+  "id": "ship-0050",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "path": "cases/ship/ship-0050.json"
+ }
+]

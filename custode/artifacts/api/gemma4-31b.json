@@ -1,0 +1,19 @@
+{
+ "provider": "regolo",
+ "model": "gemma4-31b",
+ "items": 540,
+ "fails": 0,
+ "seconds": 268.9,
+ "parse_rate": 1.0,
+ "silent_error_rate": 0.068027,
+ "cov@1%": 0.001548,
+ "cov@0.5%": 0.001548,
+ "cov@2%": 0.001548,
+ "auc_committed": 0.097077,
+ "per_source": {
+  "logs": 0.022005,
+  "tables": 0.057143,
+  "entity": 1.0,
+  "triage": 0.026471
+ }
+}

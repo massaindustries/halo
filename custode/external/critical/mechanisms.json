@@ -1,0 +1,51 @@
+{
+ "Archivist": {
+  "field_omitted": 42,
+  "wrong_enum": 67,
+  "over_abstention": 525,
+  "near_miss_string": 35,
+  "invented": 62,
+  "truncated_string": 129,
+  "wrong_number": 31,
+  "other": 43,
+  "unit_conversion": 3,
+  "date_shift": 3,
+  "parse_failure": 4,
+  "swapped_field": 10
+ },
+ "Archivist v7": {
+  "invented": 161,
+  "wrong_enum": 44,
+  "truncated_string": 156,
+  "wrong_number": 19,
+  "near_miss_string": 63,
+  "over_abstention": 20,
+  "other": 63,
+  "swapped_field": 3
+ },
+ "base 8B": {
+  "invented": 46,
+  "truncated_string": 164,
+  "parse_failure": 625,
+  "wrong_enum": 54,
+  "over_abstention": 108,
+  "other": 29,
+  "unit_conversion": 2,
+  "field_omitted": 1,
+  "swapped_field": 5,
+  "wrong_number": 26,
+  "date_shift": 2,
+  "near_miss_string": 1
+ },
+ "DeepSeek": {
+  "truncated_string": 115,
+  "parse_failure": 86,
+  "over_abstention": 19,
+  "invented": 16,
+  "other": 11,
+  "wrong_number": 5,
+  "unit_conversion": 2,
+  "wrong_enum": 7,
+  "swapped_field": 2
+ }
+}

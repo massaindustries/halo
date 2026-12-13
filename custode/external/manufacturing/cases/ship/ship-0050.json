@@ -1,0 +1,78 @@
+{
+  "id": "ship-0050",
+  "queue": "ship",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "document": "# Export shipment packet\n\nDocument: Packing list and commercial invoice set\nRevision: B\nIssue date: 2026-12-09\nPage 1 of 4\n\n## 1. Identification and parties\n\nThis packet travels with one road freight shipment of centrifugal pump assemblies and spare kits from the Stuttgart works of the exporter named below to a process equipment customer in the Netherlands. It contains four numbered pages that form one continuous set. Page 1 identifies the shipment, the parties and the transport arrangement. Page 2 is the packing list and records what was placed in each package and the total physical figures as loaded. Page 3 is the commercial invoice and customs summary for the same goods, with the sales lines, classification, origin and single invoice total. Page 4 gives handling and receipt instructions, the signature block and the plant appendix, which states which entry governs each kind of data when the packet is transcribed, so the pages must be read together in order.\n\nExporter: Rheinpumpen Antriebstechnik GmbH, Moehringer Strasse 48, 70563 Stuttgart, Germany. The exporter manufactures the pump assemblies at Stuttgart, assembles and tests them there, packs them in its export workshop and prepares this packet after final inspection. Correspondence about packing, weights and invoice lines should be addressed to the export department and should quote the shipment identifier printed in the shipment summary on page 2.\n\nConsignee: Meridian Process Systems BV, Keileweg 14, 3029 BS Rotterdam, Netherlands. The party named in this block is the buyer to which delivery is to be made and which will present the invoice page to its customs broker on arrival. The notify party is the same party at the same address, so no separate notify address is printed. Marks should be checked against page 2 before signing the carrier receipt, and any shortage or damage should be noted at unloading. A change of consignee or delivery address after loading requires a revised page from the exporter.\n\nThe goods move by road from Stuttgart to Rotterdam in a vehicle booked for the morning collection window. Crates and the pallet are strapped to the vehicle bed and protected from shifting by load bars and anti-slip mats. The driver carries this packet and the carrier note in a document wallet, handed to the consignee with the freight papers at destination. Vehicle registration, trailer identification and the loading seal are recorded on the carrier own note and are not repeated here, because the carrier may substitute equipment without changing the goods, packing or invoice data.\n\nPage 2 of 4\n\n## 2. Packing list\n\nPage 2 records the physical shipment. Each package is listed once in the table below, in the order in which the packages were closed and labelled. The quantity column counts the saleable units inside the package, not the packages themselves. Pump assemblies in the first three packages stand on screwed timber skids, are film wrapped, have their open flanges capped and are strapped over soft packing strips so the strap does not mark machined faces. The fourth package is a braced wooden crate holding the spare kits in sealed bags labelled with the line number used on page 3. Desiccant bags are placed in every closed package.\n\n| Package mark | Contents | Quantity of goods | Packing notes |\n|---|---|---|---|\n| RP-CR-01 | Centrifugal pump assemblies on skid | 2 ea | Film wrapped, flanges capped, strapped to skid |\n| RP-CR-02 | Centrifugal pump assemblies on skid | 2 ea | Film wrapped, flanges capped, strapped to skid |\n| RP-PL-03 | Centrifugal pump assemblies on pallet skids | 4 ea | Film wrapped, flanges capped, palletised pair groups |\n| RP-CR-04 | Spare seal and impeller kits in sealed bags | 12 set | Internally braced crate, bags labelled by invoice line |\n\nWeights and dimensions were taken after closing, strapping and labelling, so the filed figures describe the shipment as loaded rather than the bare goods. Each package was placed in turn on the export workshop bench scale, and the ticket values were added by the clerk who closed the packages. The resulting figure is entered once in the summary box below; the carrier scale is used only for its freight calculation. The dimension entry is the length, width and height of the largest crate, measured over boards and skids at the widest points. Individual measuring notes for the smaller packages stay on the workshop job card, so the summary dimension is the only shipment dimension filed.\n\nShipment ID: SHP-2026-8741\nTotal packages: 4\nGross weight: 498.5 kg\nOverall dimensions, largest crate: 118 x 84 x 102 cm\n\nGross weight includes the goods, skids, crates, pallet, film, caps, strapping and desiccant, and excludes the vehicle and reusable carrier restraints. A package opened at destination should be resealed and the intervention noted on the retained receipt copy.\n\nPage 3 of 4\n\n## 3. Commercial invoice and customs summary\n\nPage 3 is the commercial invoice page for the same goods listed on page 2. It is written for the customs broker and the exporter accounts file, using the same line numbering as the spare kit labels in the fourth package. Each goods description is the short commercial description from the order acknowledgement; full specifications and manuals travel separately to the engineering file. Unit prices are in the currency named in the summary box below, and each line total is quantity multiplied by unit price. Carriage, insurance and duty treatment follow the delivery term in that box and are not itemised as separate lines.\n\n| Line | Goods description | Quantity | Unit price | Line total |\n|---|---|---|---|---|\n| 1 | Centrifugal pump assembly, end-suction, close-coupled, tested | 8 ea | 4450.00 | 35600.00 |\n| 2 | Spare seal and impeller kit for the assemblies on line 1 | 12 set | 262.50 | 3150.00 |\n\nClassification, origin and value are entered once for the whole consignment in the box below, because all lines share the same treatment, origin and invoice basis. The classification entry is the six digit code assigned from the tariff heading for centrifugal pumps and checked against the order acknowledgement. The origin entry is the two letter code for the country of final assembly and testing. The invoice total is the sum of the two line totals on the delivery basis stated in the box.\n\nHS code: 841370\nCountry of origin: DE\nInvoice total: EUR 38,750.00\nDelivery term: CIP Rotterdam (Incoterms 2020)\n\nThe broker should present the invoice total exactly as printed and should not add the separately booked road freight, because the delivery basis in the box already governs carriage and insurance for this sale. If customs queries the classification, the exporter will supply the pump range technical sheet, which does not change the code entered here.\n\nPage 4 of 4\n\n## 4. Handling, receipt and signature\n\nPackages with upward arrows stay in that orientation during unloading and storage. Crates are lifted only at the marked skid entry points with forks of adequate length, and the palletised package with forks centred under the pallet bearers. Packages are kept dry and under cover, and none is stacked on another unless the storekeeper places a stillage between them. Pump assemblies must not be rolled on their skids, and film wrapping and flange caps stay fitted until fitting. The spare kits crate is opened in stores so the sealed bags can be checked against the invoice labels.\n\nAt receipt, count the package marks against page 2, inspect packing for crushing, puncture or water ingress and photograph visible damage before the vehicle leaves. Write exceptions on the carrier receipt at unloading and send a copy to the export department quoting the order reference. A clean receipt signed after departure does not reserve a claim for visible arrival damage. The annotated receipt, this packet and the carrier note form the delivery record filed by both parties.\n\nFootnotes: (1) The bench scale is calibrated quarterly, with the due date on the frame sticker. (2) Page 2 dimensions are external measures over packing at the widest points of the largest crate.\n\nPrepared by: Export clerk, Rheinpumpen Antriebstechnik GmbH. Signature: ______________________ Date: 2026-12-09\nChecked by: Export department. Stamp: Export department, Stuttgart.\n\n## Appendix\n\nA.1 Completeness. Before filing, check that the four pages are present in sequence, Page 1 of 4 through Page 4 of 4. A packet with a missing or out of sequence page is not filed until the export department issues the missing page.\n\nA.2 Governing entries. The shipment summary box on page 2 governs the shipment identifier, the package count, the gross weight and the overall dimensions. The summary box on page 3 governs the classification code, the country of origin, the invoice total with its currency and the three letter delivery term. The consignee is the party named in the consignee block on page 1. Line quantities and unit prices on page 3 are supporting detail for the invoice total and are not themselves shipment totals.\n\nA.3 Definitions applied at transcription. Gross weight is goods plus all packing as defined on page 2, in kilograms. Dimensions are length by width by height of the largest crate in centimetres, in that order. Classification is filed as the six digits on page 3, origin as the two letter code there, and invoice total with the currency beside it, without adding freight. The delivery term is filed as the three letter code on page 3 with its named place.\n\nA.4 Corrections. If any governing entry is found to be wrong before dispatch, the export department cancels the affected page, issues a replacement page with a new revision letter on page 1 and reissues the whole packet so that no page from the earlier issue remains in circulation.",
+  "query": "What shipment identifier, package count, gross weight, dimensions, HS code, country of origin, invoice value, currency, delivery term, and consignee does this export packet show?",
+  "trap": "The fields are spread across four pages with line quantities and prices that can be mistaken for totals, so the governed summary entries on pages 1 to 3 must be located rather than recomputed from the lines.",
+  "references": [
+    {
+      "title": "Packing List, International Trade Administration",
+      "url": "https://www.trade.gov/packing-list",
+      "borrowed": "Used the ITA description of a packing list itemising the contents of each package with weights and measurements to shape the page 2 layout and weighing notes."
+    },
+    {
+      "title": "What is the Harmonized System (HS)? World Customs Organization",
+      "url": "https://www.wcoomd.org/en/topics/nomenclature/overview/what-is-the-harmonized-system.aspx",
+      "borrowed": "Used the WCO explanation that each HS commodity group is identified by a six-digit code to justify the six-digit classification entry on the invoice page."
+    },
+    {
+      "title": "Incoterms rules, International Chamber of Commerce",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/",
+      "borrowed": "Used the ICC overview of the eleven three-letter Incoterms 2020 trade terms and their allocation of carriage and insurance to support the delivery term wording."
+    }
+  ],
+  "gold": {
+    "shipment_id": {
+      "value": "SHP-2026-8741",
+      "source": "Shipment ID: SHP-2026-8741",
+      "confidence": 0.97
+    },
+    "packages": {
+      "value": 4,
+      "source": "Total packages: 4",
+      "confidence": 0.97
+    },
+    "gross_weight_kg": {
+      "value": 498.5,
+      "source": "Gross weight: 498.5 kg",
+      "confidence": 0.97
+    },
+    "dimensions_cm": {
+      "value": "118 x 84 x 102 cm",
+      "source": "Overall dimensions, largest crate: 118 x 84 x 102 cm",
+      "confidence": 0.97
+    },
+    "hs_code": {
+      "value": "841370",
+      "source": "HS code: 841370",
+      "confidence": 0.97
+    },
+    "country_of_origin": {
+      "value": "DE",
+      "source": "Country of origin: DE",
+      "confidence": 0.97
+    },
+    "invoice_value": {
+      "value": 38750,
+      "source": "Invoice total: EUR 38,750.00",
+      "confidence": 0.97
+    },
+    "currency": {
+      "value": "EUR",
+      "source": "Invoice total: EUR 38,750.00",
+      "confidence": 0.97
+    },
+    "incoterm": {
+      "value": "CIP",
+      "source": "Delivery term: CIP Rotterdam (Incoterms 2020)",
+      "confidence": 0.97
+    },
+    "consignee": {
+      "value": "Meridian Process Systems BV",
+      "source": "Consignee: Meridian Process Systems BV",
+      "confidence": 0.97
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "trace-0006",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "missing_page",
+  "document": "# Lot Genealogy and Material Certificate Packet — Receiving Copy\n\n**Packet number:** TRACE-PKT-2026-1184  \n**Packet revision:** Rev. B, assembled 2026-10-21  \n**Plant:** Werk Nord, materials receiving office  \n**Pages in the bundle as scanned:** Page 1 of 4, Page 2 of 4 and Page 4 of 4  \n**Page absent from the bundle:** Page 3 of 4\n\nThis file is the receiving copy of a supplier packet for one lot of quenched and tempered round bar, booked in on 2026-10-17. The scan jumps directly from the second page to the fourth page. Nobody at Werk Nord reordered the sheets: the footer on each surviving sheet shows its original position, and the sheet after the results is marked as the last page. A second check on 2026-10-21 found the same three sheets.\n\nThe packet is read strictly as received. Page 1 carries the lot identity, page 2 carries test results, and page 4 carries the closing notes and signatures. The missing sheet is not reconstructed, and no value is carried over from another delivery because the grade or week is the same.\n\n## Page 1 of 4 — Receiving header and lot identity\n\nThe header was completed when the bundle was weighed and tagged in the yard. The receiving lot number below is the number written on the bundle tag, on the yard location label and on the first page of this packet. The parent lot is the internal genealogy entry from which this receiving lot was divided before dispatch; the split is described after the header table.\n\n| Item | Entry on the receiving header |\n| --- | --- |\n| Receiving lot | LOT-2026-0843 |\n| Supplier | Stahlhandel Rheinland GmbH |\n| Supplier delivery note | DN-45118 |\n| Date received | 2026-10-17 |\n| Material grade | 42CrMo4+QT |\n| Product form | Hot-rolled round bar, diameter 50 mm, length 3,000 mm |\n| Quantity received | 1,250 kg |\n| Number of bars in the bundle | 27 bars |\n| Parent lot | LOT-2026-0791 |\n| Yard location after tagging | Bay 14, rack C |\n\nQuantity received: 1,250 kg is the net weighbridge quantity for the tagged bundle. Delivery note DN-45118 shows the same quantity and the same 27-bar count. Count and weight are used only for this lot; they say nothing about melt identity, because one grade in one bar size can come from more than one melt in the same week.\n\nThe material grade on the header is 42CrMo4+QT, transcribed exactly as printed. Page 2 assumes the same grade and condition, which is why its results are filed with this lot. Filing the results with the lot is a document-handling step; it does not supply the melt linkage or validation block of a complete packet.\n\n### Split from the parent lot\n\nLOT-2026-0843 was divided from LOT-2026-0791 at the supplier's warehouse on 2026-10-15, when a larger parent bundle was cut into two dispatch bundles for two separate Werk Nord orders. The parent entry on page 1 is the genealogy link recorded after that split. The parent bundle weighed 4,800 kg at the split. This receiving bundle accounts for 1,250 kg of that quantity, and the second dispatch bundle from the same split accounts for the remaining 3,550 kg. The two quantities add back to the parent quantity, which is the balance the receiving office checks before it accepts a split entry.\n\n| Genealogy entry | Quantity at the split |\n| --- | --- |\n| Parent lot LOT-2026-0791 before division | 4,800 kg |\n| This receiving lot | 1,250 kg |\n| Second dispatch bundle from the same split | 3,550 kg |\n\nThe parent lot number is an internal traceability reference. It is not a mill identifier, is not printed by the mill, and must never be copied into a melt-number field. Mill identity, if recorded at all, must come from the mill documentation in the packet itself.\n\n## Page 2 of 4 — Results supplied with the delivery\n\nPage 2 of 4 reproduces the results sheet supplied with delivery note DN-45118 for the bundle tagged LOT-2026-0843. Values are shown exactly as printed; the hardness row is the mean of the laboratory readings.\n\n### Chemical composition, heat analysis (percent by mass)\n\n| Element | Result |\n| --- | --- |\n| C | 0.42 |\n| Si | 0.27 |\n| Mn | 0.78 |\n| P | 0.016 |\n| S | 0.012 |\n| Cr | 1.05 |\n| Mo | 0.21 |\n| Ni | 0.18 |\n| Cu | 0.22 |\n| CEV | 0.64 |\n\nThe chemistry sits inside the usual window for the ordered grade, which explains why this sheet was filed with this delivery. It does not turn the sheet into a melt record: without its linkage page, the sheet does not carry the identity that ties the tested steel back to one furnace charge.\n\n### Mechanical results in the quenched and tempered condition\n\n| Property | Result | Test note |\n| --- | --- | --- |\n| Yield strength | 786 MPa | Longitudinal test piece |\n| Tensile strength | 1,024 MPa | Longitudinal test piece |\n| Elongation after fracture | 13 % | Five-diameter gauge length |\n| Reduction of area | 47 % | Longitudinal test piece |\n| Hardness | 298 HBW | Mean of three readings |\n| Impact energy at -20 °C | 38 J | Mean of three specimens, 34 J / 39 J / 41 J |\n\nThese values are plausible for 50 mm quenched and tempered bar and are recorded only as printed results. No order or drawing limit is reproduced on page 2, so this copy makes no comparison against a limit. The question this packet answers is traceability — which lot, grade, quantity, parent entry and results sheet arrived together — not a metallurgical judgement.\n\n## Page inventory — what is present and what is absent\n\nAfter the results sheet, the scanned bundle continues with a sheet footed Page 4 of 4. There is no sheet footed Page 3 of 4 between page 2 and page 4, in either the paper envelope or the supplier message. The receiving clerk recorded the gap on 2026-10-21 and attached this inventory to the packet so that a later reader does not mistake a three-sheet scan for a complete four-sheet packet.\n\n| Packet page | Footer on the sheet | Content present in this bundle |\n| --- | --- | --- |\n| Page 1 of 4 | Receiving header | Lot identity, supplier, date, grade, quantity and parent lot |\n| Page 2 of 4 | Results supplied with the delivery | Chemical composition and mechanical results for the ordered grade |\n| Page 3 of 4 | Absent from the bundle | The melt-linkage and validation section of the mill documentation |\n| Page 4 of 4 | Packet closing and signatures | Closing notes, pagination check and receiving signatures |\n\nThe packet map on page 4 states that the third sheet is the section linking the bars to the producing melt and carrying the formal validation of the mill documentation. That is the sheet missing here. Pages 1, 2 and 4 do not repeat it: the header gives internal lot identity, the results sheet gives measured values, and the closing page gives our own signatures.\n\nA request for a complete re-send was made to the supplier on 2026-10-21, quoting DN-45118 and LOT-2026-0843. Until a complete packet arrives with footers visible, the file remains the three sheets above; a newly typed summary would not be accepted as the absent page.\n\n## Page 4 of 4 — Packet closing and signatures\n\nThe closing page confirms that the bundle tag, delivery note and page 1 agree on lot, supplier, bar size and net quantity, and that the page 2 results sheet accompanied DN-45118. It adds no mill information missing from the earlier pages. Its signatures confirm the weighing, tagging to LOT-2026-0843, the split balance against LOT-2026-0791, and the check that found page 3 absent, all dated 2026-10-21.\n\nReceiving clerk: M. Brenner, 2026-10-21  \nDocumentation check: R. Almeida, 2026-10-21  \nPacket checked for pagination: page 3 of 4 not in bundle\n\nFootnotes from the receiving office: (1) Quantities in this packet are net quantities for the tagged bundle; packaging and dunnage are excluded. (2) Lot numbers beginning with LOT-2026 are Werk Nord receiving numbers assigned at the yard gate; they are not mill numbers. (3) The re-send request of 2026-10-21 is filed with delivery note DN-45118 and is cross-referenced on the closing page so that a complete packet, when it arrives, can be matched to this incomplete one.\n\n## Appendix — Plant procedure for incomplete certificate packets\n\nThis appendix is the Werk Nord receiving procedure that governs how a packet with a pagination gap is transcribed. It is written for our own yard and documentation offices and it decides the cases that the surviving pages cannot decide on their own.\n\n**A1. Page-count check first.** Before transcribing, the receiver reads every footer and records the page sequence present. A jump, such as page 2 of 4 to page 4 of 4, is recorded at the head of the file and treated as missing throughout. A three-sheet scan of a four-page packet is never described as complete because the last sheet is present.\n\n**A2. Transcribe only what a present page prints.** Lot, supplier, received date, grade, quantity, unit and parent lot come from the header when present, exactly as printed; results values come from the results sheet when present. Spelling, date digits and the canonical plant unit are kept as printed.\n\n**A3. The missing-page rule.** A field whose only record was the absent page is left without a value, with a written reason naming that page and saying why no present page can supply it. Here the absent page is the melt-linkage and validation section: where the producing melt would have been recorded and where the mill validation would have appeared. Neither header, results sheet nor closing page repeats that section. Melt identity must not be reconstructed from grade, chemistry, delivery-note sequence, neighbouring deliveries or the parent lot entry; a parent lot is an internal division record, never a substitute for a producing melt.\n\n**A4. Validation is not inferred from results.** Results can accompany different kinds of inspection documentation; the kind belonging to a delivery is decided by its validation block, including who validated it and on what basis tests were carried out. When that block is on the absent page, the certificate type cannot be chosen and must be recorded as not decidable from the pages present. Guessing from complete-looking results or a commonly certificated grade is prohibited. The correct entry is an explicit abstention pointing back to the missing page.\n\n**A5. Splits and parent entries.** Parent entry and division balance are transcribed from the header and genealogy note and must reconcile: this lot plus the other dispatch from the same split must equal the parent quantity. A parent entry answers where our lot came from internally; it does not answer which melt produced the steel, and the references stay in separate fields.\n\n**A6. Closing an incomplete packet.** A packet with a gap stays open until a complete re-send arrives or the supplier confirms the absent page cannot be supplied. The request quotes delivery note and lot and asks for the complete paginated packet, so footers can be checked. While open, fields that lived on the absent page stay empty with written reasons. That visible gap is the correct state of the file; filling it by inference would manufacture traceability the documents do not contain.\n",
+  "query": "Which heat and inspection document cover receiving lot LOT-2026-0843, and what quantity of 42CrMo4+QT was received on 2026-10-17?",
+  "trap": "Page 3 of 4 is missing, so the heat number and document validation that lived there must not be reconstructed from the chemistry, grade or neighbouring lot paperwork on the pages that are present.",
+  "references": [
+    {
+      "title": "Mill Test Certificates — EN 10204 Explained | MESteel",
+      "url": "https://mesteel.com/info/mill-certificates",
+      "borrowed": "Borrowed the field order for a mill certificate — commercial parties, product description with heat traceability, chemical and mechanical results, and validation — and used it to structure pages 1 to 4 without copying its wording."
+    },
+    {
+      "title": "42CrMo4 Quenched and tempered steels — Salzgitter Flachstahl datasheet",
+      "url": "https://www.salzgitter-flachstahl.de/fileadmin/footage/MEDIA/gesellschaften/szfg/informationsmaterial/produktinformationen/warmgewalzte_produkte/eng/42crmo4.pdf",
+      "borrowed": "Borrowed plausible chemical windows and quenched-and-tempered mechanical ranges for 42CrMo4 to set the ladle chemistry and tensile values in the results tables on page 2."
+    },
+    {
+      "title": "Stock Ledger Traceability for Certified Materials | TestCert",
+      "url": "https://testcert.co/guides/stock-ledger-traceability",
+      "borrowed": "Borrowed the stock-ledger idea that a receipt links grade, heat, certificate reference, quantity and parent-child split history, which shaped the genealogy table and the missing-page rule."
+    }
+  ],
+  "gold": {
+    "lot": {
+      "value": "LOT-2026-0843",
+      "source": "Receiving lot | LOT-2026-0843",
+      "confidence": 0.97
+    },
+    "heat_number": {
+      "value": null,
+      "source": "Page 3 of 4 is absent from the bundle and the melt-linkage section that carried the heat number is not reproduced on pages 1, 2 or 4.",
+      "confidence": 0.05
+    },
+    "material_grade": {
+      "value": "42CrMo4+QT",
+      "source": "Material grade | 42CrMo4+QT",
+      "confidence": 0.97
+    },
+    "certificate_type": {
+      "value": "unknown",
+      "source": "The validation block that determines the standing of the mill documentation was on page 3 of 4, which is absent from the bundle.",
+      "confidence": 0.05
+    },
+    "supplier": {
+      "value": "Stahlhandel Rheinland GmbH",
+      "source": "Supplier | Stahlhandel Rheinland GmbH",
+      "confidence": 0.97
+    },
+    "received_date": {
+      "value": "2026-10-17",
+      "source": "Date received | 2026-10-17",
+      "confidence": 0.97
+    },
+    "qty_received": {
+      "value": 1250,
+      "source": "Quantity received | 1,250 kg",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "kg",
+      "source": "Quantity received | 1,250 kg",
+      "confidence": 0.97
+    },
+    "parent_lot": {
+      "value": "LOT-2026-0791",
+      "source": "Parent lot | LOT-2026-0791",
+      "confidence": 0.97
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "bom-0042",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "document": "# Kestrel Fluid Systems - engineering change packet\n\nPacket ECN-2026-142, issued by Document Control on 2026-09-28 at the Toledo plant. Page 1 of 4 to Page 4 of 4. Distribution: Production Planning, Purchasing, Quality Engineering, Assembly Cell 2 and Configuration Management.\n\nThis packet contains a PLM extract and the signed notice revising one assembly line. Printed at different times, the sources disagree about that line. Document Control has flagged the conflict; the appendix states which source governs. Copying the first values seen kits the wrong bolt; applying the appendix rule records one consistent line.\n\n## 1. Bill of materials extract\n\nAssembly ASM-6629-05 is the circulation pump assembly fitted to the packaged HVAC skid for washdown and coastal sites. The extract was printed from PLM on 2026-08-21, when the assembly stood at Rev C. Its header carried a planned implementation note of 2026-10-01. Find numbers are drawing balloon numbers, and quantities are per one complete assembly, excluding scrap allowance.\n\n| Find | Component part number | Description | Qty per assembly | UOM | Material grade | Finish | Notes |\n|---|---|---|---|---|---|---|---|\n| 10 | PUM-6629-01 | Pump housing, cast | 1 | EA | EN-GJL-250 cast iron | enamel coated | Machined in-house |\n| 20 | IMP-3311-03 | Impeller | 1 | EA | AISI 316L | passivated | Balanced as a set |\n| 30 | BOL-0824-10 | Hex head bolt M8 x 25, housing flange | 4 | EA | Steel grade 8.8 | zinc plated | Affected by ECN-2026-142 |\n| 40 | SEA-4108-02 | Mechanical seal kit | 1 | SET | FKM elastomer | moulded | Supplied as a kit |\n| 50 | GSK-6629-06 | Housing gasket | 1 | EA | EPDM elastomer | die cut | Fitted at Find 30 flange |\n| 60 | CPL-2040-11 | Coupling | 1 | EA | Steel grade 8.8 | black oxide | Supplied with guard |\n| 70 | LBL-9001-01 | Rating label | 1 | EA | Polyester film | printed | Fitted after test |\n\nFind 30 is the only line revised. On the extract it carries BOL-0824-10, quantity 4 EA, Steel grade 8.8 and a zinc plated finish. Those are the earlier values, reproduced exactly as printed on 2026-08-21. No other line is altered by ECN-2026-142.\n\n## 2. Engineering change notice ECN-2026-142\n\nThe notice was raised on 2026-09-08 after seized, corroded housing bolts on coastal sites and a flange revision adding two bolt positions. Engineering retained the M8 thread and hex head, and revised length, specification and number per assembly. Pump envelope, feet and ports are unchanged.\n\n| Item | Detail recorded on the notice |\n|---|---|\n| ECN number | ECN-2026-142 |\n| Reason for change | Corrosion and seizure of zinc plated housing bolts in washdown service, together with a revised flange providing six bolt positions |\n| Assembly affected | ASM-6629-05 Rev D |\n| Affected bill line | Find 30 - BOL-0824-14 |\n| New bolt definition | BOL-0824-14, hex head bolt M8 x 30, quantity 6 EA per assembly, material grade A4-80 stainless steel, finish passivated |\n| Earlier bolt definition | BOL-0824-10, hex head bolt M8 x 25, quantity 4 EA per assembly, Steel grade 8.8, zinc plated |\n| Effectivity | Work orders released on or after 2026-11-02 use Rev D |\n| Stock and work in progress | Delivered pumps need no retrofit. Orders released before effectivity complete on the earlier definition. Remaining earlier bolts are held only for service kits for those orders. |\n| Approvals | Collected in section 4. The closing signature authorises release. |\n\nRead effectivity as a release rule. Work orders released on or after 2026-11-02 use Rev D, even if assembly happens later. Earlier orders keep the earlier definition and their kits are not returned. The 2026-10-01 extract note was a pre-approval estimate, not the governing date. The revised bolt is a standard line with a two-week lead time.\n\nThe conflict is plain: the sources print different part numbers, quantities, materials, finishes, assembly revision and dates for Find 30, while agreeing on assembly, find number and thread. The appendix gives a dated test for choosing between them, using the extract print date and the closing signature date in section 4.\n\n## 3. Impact review\n\nEngineering, Quality and Manufacturing Engineering completed this review before the closing signature. Each finding is recorded so it can be tested against the appendix classification table.\n\n| Review area | Finding recorded for ECN-2026-142 |\n|---|---|\n| Customer-approved specification | Bolt grade, length and finish are listed on customer-approved drawing DR-6629-05-A. Clause 9.2 requires customer approval before release of any change to that list. Written approval was obtained on 2026-09-22 and filed with the notice. |\n| Safety and pressure-boundary characteristics | Housing bolts clamp the pressure-retaining sealing flange. Bolt grade and corrosion behaviour affect the torque-retention characteristic on the safety schedule, and the revised specification was assessed against it. |\n| Finished pump at customer interface | No change. Mounting feet, ports, envelope and rated duty are unchanged, and the finished pump remains interchangeable at the interface. |\n| Interchangeability within the flange | Earlier M8 x 25 and revised M8 x 30 bolts must not be mixed on one flange. Delivered pumps need no retrofit. |\n| Validation | Torque-retention and salt-spray tests were completed internally. The customer witnessed the torque-retention test on 2026-09-19. |\n| Stock, cost and lead time | Earlier bolts are restricted to service kits for pre-effectivity orders. Cost rises modestly, absorbed in standard cost. Lead time is two weeks. |\n\nAn unchanged interface does not settle the approval route, because the specification is customer-approved and the characteristic is on the safety schedule. Quality holds the test sheets and customer letter on file.\n\n## 4. Approvals\n\nSignatures were collected from 2026-09-08. Customer approval is recorded in section 3. The packet was closed by the Configuration Manager, whose signature authorises release to Production Planning and Purchasing and triggers booking in the ERP system.\n\n| Role | Name | Date signed |\n|---|---|---|\n| Engineering originator | Tomas Weber | 2026-09-08 |\n| Quality Engineering | Amara Haddad | 2026-09-15 |\n| Manufacturing Engineering | Lukas Novak | 2026-09-19 |\n| Customer approver, filed separately | Claire Dubois | 2026-09-22 |\n| Configuration Manager, closing signature | Sofia Marchetti | 2026-09-26 |\n\nSigned approval: Sofia Marchetti, Configuration Manager, on 2026-09-26. Document Control will file the signed notice with the service reports, customer letter and test sheets. The extract in section 1 is a snapshot taken on 2026-08-21, before the notice was raised. Notes: quantities are per assembly, and dates are in year, month and day order.\n\n## Appendix - Toledo plant procedure PL-D-11, issue 3\n\nThis appendix is the Toledo plant own procedure for reading a packet of this kind. It decides which source governs when sources disagree, how effectivity is applied, how counted units are canonicalised, and how classification and the closing approval are determined.\n\nGoverning source. Where a signed change notice and a PLM extract disagree about an affected find number, the signed notice governs for that find number if the extract was printed before the closing signature date and the notice names the same assembly and find number. The notice then governs component part number, quantity, unit, material grade, finish, assembly revision and effectivity date for that line. The extract governs every unaffected line and evidences the earlier definition. An unsigned or draft notice never overrides an extract. If the test fails, Document Control returns the packet unbooked. Conflict is expected when an extract predates its notice.\n\nReading order and effectivity. Read extract, notice, impact review, approvals, then the classification table. The signed notice date is the first date orders released on or after it must follow the new revision; compare on release date, not picking, assembly or delivery. A planned header date is an estimate and never governs.\n\nQuantities and units. Bill quantity is per assembly, excluding scrap allowance. Counted parts printed as EA are recorded in lower case as ea, the canonical counted unit. Never convert ea into weight, length or set to match a stores bin. After the governing-source test, the governing source decides kit quantity; stores records are corrected separately.\n\nClassification. The plant uses three tiers as shorthand for approval route. Assign the tier by matching impact findings to the table, escalate to the highest tier triggered by any finding, and record the driving criterion.\n\n| Plant classification | What the tier covers | Approval route at this plant |\n|---|---|---|\n| Class 1 | A change to a specification on a customer-approved drawing, a safety or regulatory characteristic, delivered interchangeability, or a delivered manual, where customer approval is required before release | Written customer approval and change board approval before effectivity |\n| Class 2 | A change to an internal drawing, material, supplier process or bill line where no customer-approved specification or safety characteristic is affected and validation is internal only | Internal change board approval |\n| Class 3 | An editorial correction, renumbering or formatting change with no change to the product definition | Document Control approval |\n\nApply the table row by row. If any finding shows a customer-approved specification changed, a safety characteristic affected, delivered interchangeability lost, a retrofit ordered or a delivered manual altered, the change is in the first tier even if the physical edit is small, and customer approval must be on file. If none is present, a genuine internal specification change is in the middle tier, and a purely editorial correction is in the third tier.\n\nApprovals. The approved_by field is the person whose signature closes the notice and authorises release, printed under that signature. Concurring signatures and a separately filed customer approval do not replace the closing approval. A packet without a closing signature is returned and no effectivity date is booked. End of appendix PL-D-11 issue 3, quoting ECN-2026-142 and Find 30.",
+  "query": "For circulation pump assembly ASM-6629-05, which housing bolt, quantity, material and finish apply per assembly, and from what date and at what revision?",
+  "trap": "The BOM extract and the signed change notice print different bolts, quantities, materials, finishes and dates for the same find number, so the governing source in the appendix must be applied before any field is transcribed.",
+  "references": [
+    {
+      "title": "Engineering Change Notice Template - Coplain",
+      "url": "https://coplain.com/templates/engineering-change-notice-template",
+      "borrowed": "Used the ECN section order for header, current and new condition, affected items, impact review, disposition and effectivity, and approvals, without copying its wording."
+    },
+    {
+      "title": "SavantPLM BOM viewer and BOM columns",
+      "url": "https://www.savant3d.com/plm-help/bom/",
+      "borrowed": "Took the revision-aware BOM line layout with find number, component part number, quantity per parent assembly, and unit of measure."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "ASM-6629-05",
+      "source": "Assembly ASM-6629-05 is the circulation pump assembly",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev D",
+      "source": "Assembly affected | ASM-6629-05 Rev D",
+      "confidence": 0.85
+    },
+    "component_pn": {
+      "value": "BOL-0824-14",
+      "source": "Affected bill line | Find 30 - BOL-0824-14",
+      "confidence": 0.85
+    },
+    "qty_per_assembly": {
+      "value": 6,
+      "source": "quantity 6 EA per assembly, material grade A4-80 stainless steel",
+      "confidence": 0.85
+    },
+    "uom": {
+      "value": "ea",
+      "source": "quantity 6 EA per assembly, material grade A4-80 stainless steel",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "A4-80 stainless steel",
+      "source": "material grade A4-80 stainless steel, finish passivated",
+      "confidence": 0.85
+    },
+    "finish": {
+      "value": "passivated",
+      "source": "material grade A4-80 stainless steel, finish passivated",
+      "confidence": 0.85
+    },
+    "effectivity_date": {
+      "value": "2026-11-02",
+      "source": "Work orders released on or after 2026-11-02 use Rev D",
+      "confidence": 0.85
+    },
+    "change_class": {
+      "value": "class_1",
+      "source": "requires customer approval before release of any change to that list",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Sofia Marchetti",
+      "source": "Signed approval: Sofia Marchetti, Configuration Manager, on 2026-09-26",
+      "confidence": 0.97
+    }
+  }
+}

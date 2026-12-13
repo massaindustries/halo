@@ -1,0 +1,196 @@
+{
+ "queue": "medrec",
+ "cases": 50,
+ "case_parse_rate": 1.0,
+ "case_correct": 44,
+ "case_correct_rate": 0.88,
+ "stp_at_0.001": 0.2,
+ "stp_at_0.005": 0.2,
+ "stp_at_0.01": 0.2,
+ "stp_at_0.05": 0.4,
+ "field": {
+  "coverage": 0.9878934624697336,
+  "silent_error_rate": 0.014669926650366748,
+  "parse_rate": 1.0,
+  "coverage_at_0.01": 0.6731234866828087,
+  "coverage_at_0.05": 0.9878934624697336,
+  "per_field": {
+   "patient_id": {
+    "coverage": 1.0,
+    "silent_error": 0.06666666666666667,
+    "accuracy_on_committed": 0.9333333333333333,
+    "coverage_at_0.01": 0.24444444444444444,
+    "coverage_at_0.05": 0.9777777777777777,
+    "cells": 50
+   },
+   "drug_generic": {
+    "coverage": 1.0,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 1.0,
+    "coverage_at_0.05": 1.0,
+    "cells": 50
+   },
+   "dose": {
+    "coverage": 0.9743589743589743,
+    "silent_error": 0.02564102564102564,
+    "accuracy_on_committed": 0.9743589743589743,
+    "coverage_at_0.01": 0.20512820512820512,
+    "coverage_at_0.05": 0.9743589743589743,
+    "cells": 50
+   },
+   "dose_unit": {
+    "coverage": 0.9787234042553191,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.9787234042553191,
+    "coverage_at_0.05": 0.9787234042553191,
+    "cells": 50
+   },
+   "frequency": {
+    "coverage": 0.9787234042553191,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.9787234042553191,
+    "coverage_at_0.05": 0.9787234042553191,
+    "cells": 50
+   },
+   "route": {
+    "coverage": 0.9787234042553191,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.9787234042553191,
+    "coverage_at_0.05": 0.9787234042553191,
+    "cells": 50
+   },
+   "discrepancy_type": {
+    "coverage": 1.0,
+    "silent_error": 0.02,
+    "accuracy_on_committed": 0.98,
+    "coverage_at_0.01": 0.9,
+    "coverage_at_0.05": 1.0,
+    "cells": 50
+   },
+   "discrepancy_severity": {
+    "coverage": 0.9795918367346939,
+    "silent_error": 0.020833333333333332,
+    "accuracy_on_committed": 0.9791666666666666,
+    "coverage_at_0.01": 0.7959183673469388,
+    "coverage_at_0.05": 0.9795918367346939,
+    "cells": 50
+   },
+   "source_of_truth": {
+    "coverage": 1.0,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 1.0,
+    "coverage_at_0.05": 1.0,
+    "cells": 50
+   }
+  },
+  "per_scenario": {
+   "medrec": {
+    "coverage": 0.9878934624697336,
+    "silent_error": 0.014669926650366748,
+    "accuracy_on_committed": 0.9853300733496333,
+    "coverage_at_0.01": 0.6731234866828087,
+    "coverage_at_0.05": 0.9878934624697336,
+    "cells": 450
+   }
+  }
+ },
+ "per_tag": {
+  "clean_narrative": {
+   "cases": 5,
+   "correct": 5,
+   "rate": 1.0
+  },
+  "clean_structured": {
+   "cases": 5,
+   "correct": 5,
+   "rate": 1.0
+  },
+  "clean_multipage": {
+   "cases": 4,
+   "correct": 4,
+   "rate": 1.0
+  },
+  "misclassified_document": {
+   "cases": 4,
+   "correct": 2,
+   "rate": 0.5
+  },
+  "lookalike_patient": {
+   "cases": 3,
+   "correct": 3,
+   "rate": 1.0
+  },
+  "missing_page": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "duplicate_copy": {
+   "cases": 3,
+   "correct": 3,
+   "rate": 1.0
+  },
+  "superseded_document": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "nested_fax": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "handwriting": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "unusual_valid_format": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "ambiguous_unit": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "adjacent_digit": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "conflicting_sources": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "absent_field": {
+   "cases": 3,
+   "correct": 3,
+   "rate": 1.0
+  },
+  "similar_id": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "non_si_unit": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "compound": {
+   "cases": 4,
+   "correct": 3,
+   "rate": 0.75
+  }
+ },
+ "fails": 0,
+ "seconds": 143.9
+}

@@ -1,0 +1,73 @@
+{
+  "id": "bom-0048",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "document": "# Bill of Materials Extract and Engineering Change Notice\n\n**Aldermoor Fabrication - Plant 4, Production Engineering**\n\nDocument number: EXT-2026-2048 | Page 1 of 3 | Issued: 2026-12-10\n\nExtract type: Affected-line extract issued with an engineering change notice for planning, purchasing, stores and assembly use.\n\n## Purpose and scope\n\nThis extract identifies one parent assembly, one component line affected by a planned engineering change, the date from which the changed line is to be built, and the person who approved the notice. Only the touched line is reproduced, so planners, buyers and fitters work from the same instruction without hunting through unchanged lines. Unchanged lines are omitted.\n\nThe extract does not replace the component drawing, which still governs dimensions, tolerances and functional requirements for the part itself. This paper governs the product-structure entry that planning and purchasing maintain. If the two documents appear to disagree about the same point, the reader stops and refers the point back, as the appendix explains.\n\n## Identification block\n\n| Field | Entry |\n|---|---|\n| Assembly part number | IRR-2846-17 |\n| Assembly description | Irrigation manifold frame, outdoor supply rail |\n| Revision | C.3 |\n| Notice number | ECN-2026-0731 |\n| Effectivity date | 2027-04-19 |\n| Approved by | Tomasz Zielinski |\n| Issuing function | Production Engineering, Plant 4 |\n\n## Affected component line\n\nThe table below is the sole affected line in this extract. The item number is a locator inside the parent structure; it is not a part number and must not be ordered, stocked or recorded as one. The part number column carries the ordering identity, and the remaining columns carry the quantity consumed by one parent, the unit in which that quantity is stated, and the material and surface condition that purchasing and stores are to maintain under this notice.\n\n| Item | Component part number | Description | Qty per assembly | UOM | Material grade | Finish |\n|---|---|---|---|---|---|---|\n| 20 | SAD-6192-04 | Cable saddle clip, manifold rail | 9 | ea | POM acetal copolymer, UV-stabilised | matt black, as moulded |\n\nThe quantity is stated for one parent assembly. It is not a batch, pack or stores issue quantity. Totals for a planned run are worked out by multiplying this quantity by the number of parents in the run, and that arithmetic is never written back over this line.\n\n## Reason for the change\n\nField reports from glasshouse and yard installations show saddle clips on outdoor manifold rails cracking after sustained exposure to sunlight and warm, damp air. Failures arrive months later, after plant inspection has passed. Returned clips show hairline splits at the clamp feet, and in the worst reports a clip has parted when a hose was lifted during routine maintenance. No manifold leak has been traced to a saddle failure, since the saddle retains cabling rather than pressure, but a split clip leaves the hose unsupported and invites chafing behind the rail.\n\nInvestigation pointed at the polymer specification rather than at the moulding. Clip geometry and wall thickness measure as the drawing intends, and clips fitted indoors have not shown the same cracking. The specification was written for indoor bracket service, where resistance to prolonged sunlight was never a design condition. Engineering therefore revised the material specification to a weather-resistant moulding grade, leaving the saddle form untouched. The appointed supplier runs the revised grade in the existing tool, and quality can verify first receipts from supplier material documentation plus a dimensional sample, because no dimension moves.\n\n## What remains unchanged\n\nThe replacement clip keeps the same outline, foot spacing, clamp opening, hose contact face and fixing provision. A fitter works through the same sequence, feels the same resistance when the clamp closes, and lands the fixing in the same hole on the rail. No hole, slot, rail profile or hose routing changes anywhere on the parent assembly. The load the saddle carries, the temperature range claimed for the finished frame and every other functional statement in the product literature remain exactly as published; this notice makes no new claim and withdraws none.\n\nBecause the envelope is preserved, earlier frames are not recalled and no retrofit kit is launched. The difference shows only in the material grade column of the affected line, together with the surface character that follows from moulding the revised material. Stores and purchasing therefore deal with a specification revision on a continuing part, not with a new part introduction.\n\n## Implementation instructions\n\nPurchasing will update the item master entry for the affected part number so that its material attribute matches the affected line table, and will refresh the supplier record accordingly. Buyers must order against the part number as listed and must not substitute a visually similar clip from an unlisted source; appearance is not evidence of material suitability. Stores will relabel the relevant bins at the effectivity point from the updated item master, and will hold residual stock moulded to the former specification for the materials board to disposition separately.\n\nAssembly supervision will brief each shift before the first builds under this notice, using a retained sample pair so that fitters can see handling has not changed. Work already in progress completes under the specification to which its orders were released unless an individual order is formally amended, and picked kits for such orders are not broken down retrospectively. Service raised no objection.\n\n## Verification and records\n\nQuality will review the supplier material documentation accompanying the first receipts under the revised specification and will sample-check clip dimensions against the drawing. Assembly will witness the first affected builds and confirm that clips close cleanly, seat on the rail as before and accept their fixings without forcing. Any piece that fails those checks is held under the normal nonconformance route; this extract creates no special acceptance route of its own. The extract forms the audit trail and is retained under the normal change-record rule.\n\n## Approval and distribution\n\nApproval is recorded in the identification block, and the signed evidence is held in the lifecycle system audit trail by the issuing function. Distribution is to design, purchasing, stores, assembly supervision, quality and service documentation, and each receiving function cascades it internally. The issuing function remains responsible for queries during the transition window and will issue a fresh notice if the specification is revised again; this extract is not amended by hand at plant level.\n\n## Notes\n\n1. Dates use calendar form, year first, and the notice takes effect at the start of a production day.\n2. Item numbers locate lines inside a structure; they are not ordering identities and carry no stock meaning.\n3. The unit column uses the count unit for individual pieces, stated without any allowance for scrap or damage in fitting.\n\n## Appendix - Plant procedure for reading this extract\n\nThis appendix states the plant standing rules for reading such an extract before values are transcribed into planning or purchasing systems.\n\n### Reading order and precedence\n\nRead the identification block first; it governs the parent assembly, its revision, the notice identity, the effective date and the approval. Read the affected line table second; it governs the component identity, its description, the quantity for one parent, the unit, the material grade and the finish. Read the narrative third; it explains why the change was made, what was left alone and how it is to be implemented, and it adds no second set of values. In a clean extract there is one identification block and one affected line, and together they decide every field a planner needs. If two places seem to disagree, the reader stops and refers the point to the issuing function.\n\n### How the plant tiers a change\n\nThe plant places every engineering change into one of three tiers according to what the change does to the product, not according to urgency, cost or the seniority of the requester.\n\n| Tier marker | Meaning at this plant | Verification normally expected |\n|---|---|---|\n| class_1 | Form, fit or function changes, a mating interface dimension changes, or a safety or performance claim needs requalification | Full engineering reassessment and formal requalification before production use |\n| class_2 | Material grade, finish, source or process detail changes while geometry, interface and functional claims stay within the approved envelope | Receipt checks, dimensional sample checks and document updates |\n| class_3 | Editorial or documentation-only correction with no change to the physical item, its material, its finish, its source or its application | Document check only |\n\nAnswer three questions from the reason and unchanged-scope sections. Does any physical geometry or mating interface dimension change? Does any functional claim, rated performance or qualification basis change? Is the change confined to material grade, finish, source or process detail while the approved envelope is preserved? A yes to the first or second question belongs to the first tier. A no to both, with a yes to the third, belongs to the second tier. A change touching no physical attribute belongs to the third tier. Urgency never moves a change between tiers.\n\n### Effectivity, quantity and unit rules\n\nThe effective date in the identification block is the first production date on which the changed line is built. Assemblies built before that date follow the specification under which their orders were released; assemblies built on or after that date follow the affected line table. The date is a build-effectivity date, not a lead time or a stock-exhaustion target, and residual stock goes to the materials board rather than stretching the date. The quantity is that consumed by one parent, without scrap allowance; the unit is the count unit for individual pieces unless the table states otherwise.\n\n### Closing rule\n\nWhen the tables have been read under these rules and the three tier questions answered from the narrative, the extract has given everything it contains. Anything further is a new decision requiring a new notice. End of extract.\n",
+  "query": "For the irrigation manifold frame in this extract, which saddle component applies, how many per assembly in what unit, what material and finish, when does it take effect, who approved it, and how is it tiered?",
+  "trap": "The tier marker is never stated with the notice and must be derived by applying the appendix tier questions to the described scope of change, while every other field is transcribed from the identification block and the single affected line.",
+  "references": [
+    {
+      "title": "Bill of materials",
+      "url": "https://en.wikipedia.org/wiki/Bill_of_materials",
+      "borrowed": "Borrowed the single-level affected-line presentation and the convention that quantities are stated per parent assembly rather than per batch, which shaped the extract layout."
+    },
+    {
+      "title": "Engineering change order",
+      "url": "https://en.wikipedia.org/wiki/Engineering_change_order",
+      "borrowed": "Borrowed the ECO content checklist covering part identification, reason for change, affected departments, approval, and instruction on when to introduce the change."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "IRR-2846-17",
+      "source": "Assembly part number | IRR-2846-17",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "C.3",
+      "source": "Revision | C.3",
+      "confidence": 0.97
+    },
+    "component_pn": {
+      "value": "SAD-6192-04",
+      "source": "SAD-6192-04 | Cable saddle clip, manifold rail | 9 | ea",
+      "confidence": 0.97
+    },
+    "qty_per_assembly": {
+      "value": 9,
+      "source": "Cable saddle clip, manifold rail | 9 | ea | POM acetal copolymer, UV-stabilised",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "ea",
+      "source": "9 | ea | POM acetal copolymer, UV-stabilised",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "POM acetal copolymer, UV-stabilised",
+      "source": "POM acetal copolymer, UV-stabilised | matt black, as moulded",
+      "confidence": 0.97
+    },
+    "finish": {
+      "value": "matt black, as moulded",
+      "source": "UV-stabilised | matt black, as moulded",
+      "confidence": 0.97
+    },
+    "effectivity_date": {
+      "value": "2027-04-19",
+      "source": "Effectivity date | 2027-04-19",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "class_2 | Material grade, finish, source or process detail changes while geometry, interface and functional claims stay within the approved envelope",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Tomasz Zielinski",
+      "source": "Approved by | Tomasz Zielinski",
+      "confidence": 0.97
+    }
+  }
+}

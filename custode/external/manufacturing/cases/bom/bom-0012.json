@@ -1,0 +1,78 @@
+{
+  "id": "bom-0012",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "document": "# Bill of Materials Extract with Engineering Change Notice\n## Hydraulic manifold assembly MAN-7740-A\n\n- Document no.: BOM-EXT-7740-D\n- Issue date: 2026-10-23\n- Page 1 of 4\n- Assembly MAN-7740-A Rev. D\n- Parent product: mobile hydraulic power unit HPU-90, manifold station 2\n- Source: PLM extract dated 2026-10-23, linked to ECO-2026-0417\n- Prepared by: Priya Nair, Manufacturing Engineering\n- Packet status: controlled extract for planning, stores and assembly use\n\n## 1. Purpose and reading note\n\nThis packet combines the Rev. D bill of materials extract for the station 2 manifold with the change notice that moves it from Rev. C. It lets planning explode the correct revision and lets assembly fit the parts matching the machined block. It does not change assemblies already started under an earlier revision.\n\nSection 2 is the fitted-parts list; section 3 is the change cover sheet, including removed parts. Sections 4 to 7 give the reason, effectivity, stock and picking notes, and approvals. The Appendix states which table governs, how the port suffix is read, how dates apply, and how the classification level is assigned.\n\nTwo check-valve cartridges from the same family are named; only one is fitted to Rev. D.\n\n## 2. Current bill of materials, Rev. D\n\nThe extract below is the Rev. D fitted-parts list for MAN-7740-A; quantities are per assembly, ea means each, and set means a matched kit.\n\n| Line | Part number | Description | Qty per assembly | UOM | Material and finish |\n|---|---|---|---|---|---|\n| 10 | MAN-7740-BLK | Manifold block, machined, ports P1 to P6 | 1 | ea | 6061-T6 aluminium, clear anodise |\n| 20 | CV-4417-03-S | Check valve cartridge, FKM seal kit | 2 | ea | 316L stainless steel, Passivated per ASTM A967 |\n| 30 | SNS-2210-P | Pressure sensor, 0 to 250 bar, 4 to 20 mA | 1 | ea | 316L stainless steel, passivated housing |\n| 40 | PLG-7740-38 | Blanking plug for unused port P6 | 1 | ea | 316L stainless steel, Passivated per ASTM A967 |\n| 50 | ORK-7740-V | O-ring seal set for manifold ports | 1 | set | FKM rubber, moulded seal kit |\n| 60 | HST-7740-04 | Hose stub assembly, 3/8 in, 450 mm long | 2 | ea | Steel end fittings, passivated |\n| 70 | MNT-7740-K | Mounting foot and fastener kit | 1 | set | Zinc-plated steel fasteners |\n| 80 | LBL-7740-R | Rating plate with rivets | 1 | ea | Anodised aluminium plate |\n\nFor clarity, the fitted check-valve line reads as follows: CV-4417-03-S check valve cartridge is fitted at ports P2 and P5, quantity 2 ea per assembly, material grade 316L stainless steel, finish Passivated per ASTM A967. One cartridge goes in each of those two ports; the quantity two does not mean two cartridges stacked in one port. The trailing S denotes the FKM seal kit fitted to this cartridge build. The cartridge screws into a 3/8-18 NPT port, is tightened to the torque stated on the assembly operation sheet, and is then checked for leakage during the station pressure-hold test.\n\nEach of the two work circuits at station 2 has its own check valve, so Rev. D needs two identical cartridges per assembly. Other lines are unchanged in quantity from Rev. C unless section 3 says otherwise.\n\n## 3. Engineering change notice ECO-2026-0417\n\nECO-2026-0417, approved on 2026-10-19, removes the Rev. C adapter stack at P2 and P5 and fits the smaller-port cartridge directly. The cover sheet therefore lists both the fitted part and the part no longer fitted.\n\n| Item | Action under Rev. D | Qty ea | Comment on the cover sheet |\n|---|---|---|---|\n| CV-4417-03-S | Added, fitted at P2 and P5 | 2 | Direct 3/8-18 NPT fit, no adapter |\n| CV-4417-08-S | Removed, do not fit to MAN-7740-A | 0 | 1/2-14 NPT cartridge used under Rev. C with adapters |\n| ADP-7741-08 | Removed, do not fit to MAN-7740-A | 0 | Adapter stack no longer required |\n| MAN-7740-BLK | Revised machining | 1 | Ports P2 and P5 machined directly to 3/8-18 NPT |\n\nZero in this cover-sheet table means zero fitted to a Rev. D assembly; it does not cancel the cartridge factory-wide, as section 6 shows. The adapter is withdrawn from this kit only.\n\n## 4. Reason for the change and impact notes\n\nOn the bench rig, the Rev. C adapter arrangement at P2 and P5 showed excess pressure drop and two extra made joints per port, each a leak path, and it slowed cartridge removal. DWG-MAN-7740-D machines P2 and P5 directly for the smaller cartridge, removes the adapters, and lowers the stack height.\n\nThe removed 1/2 in cartridge is not defective; it suits a larger port and higher flow elsewhere. On Rev. D it does not match the machined port: its thread is 1/2-14 NPT, while P2 and P5 are tapped 3/8-18 NPT. Fitting it would need the removed adapters and would exceed the envelope under the P2 hose stub.\n\nImpact notes recorded with the change are as follows. Port thread at P2 and P5 changed from 1/2-14 NPT to 3/8-18 NPT. Interchangeability with Rev. C is not retained by swapping the cartridge alone. Requalification is required: flow-bench and pressure-hold tests on verification samples before first Rev. D shipment. Customer notification is required because stack height changes. Material grade and finish remain as listed in section 2.\n\n## 5. Effectivity, work in progress and stock\n\nThe Rev. D line is effective from 2026-11-02 for assemblies started on or after that date. Effectivity is judged by build start date on the work order, not shipment date. Earlier starts stay in Rev. C configuration unless a separate rework instruction is raised; later starts must be planned, picked and built to Rev. D.\n\nDo not break in a partly built manifold because this packet was issued; pre-effectivity builds keep their started configuration unless planning raises a separate rework instruction, since the fitted block machining determines which cartridge can be used.\n\nStores must remove CV-4417-08-S from the MAN-7740-A picking location on the effectivity date and return serviceable stock to its proper assembly bin. Withdraw adapter ADP-7741-08 from the kit to quarantine. Do not use up remaining 08 stock on this assembly: a part needing an adapter and envelope change is not an approved substitute.\n\n## 6. Stores and picking note\n\nBins B14-03 and B14-08 stand next to each other in the same aisle. B14-03 holds CV-4417-03-S for MAN-7740-A Rev. D; B14-08 holds CV-4417-08-S, issued only for the CS-1190 coarse suction filter assembly, where the 1/2-14 NPT higher-flow cartridge is the designed fit.\n\nPickers must read the complete part number and port code before issue; family name alone is not authority to pick either bin. If the label code does not match the work order line, stop and query planning. At goods-in, mixed family boxes must be separated by full part number before binning.\n\n## 7. Approvals and footnotes\n\nPrepared by Priya Nair on 2026-10-16, Manufacturing Engineering. Checked by Tom Becker on 2026-10-17, Design Engineering. Approved by Mara Alvarez on 2026-10-19, Engineering Manager, signature on file. Quality concurrence by Helen Park on 2026-10-19 under retest plan QTP-7740-D.\n\nSignature line: ________________________________________ Date: 2026-10-19\n\nControlled copy stamp: PLM extract BOM-EXT-7740-D issued 2026-10-23. Printed copies are uncontrolled after the issue date; planning must check the PLM revision before exploding a work order.\n\nNotes: ea means each; NPT means tapered pipe thread; FKM means fluoroelastomer. Appendix flow figures use the bench-plan test oil and only help distinguish port sizes.\n\n## Appendix A. Plant procedure for reading this packet\n\n### A1. Which table governs fitted parts\n\nThe fitted-parts line for the revision in effect at build start governs what goes on the assembly. Removed-items, stock and neighbouring-bin notes describe parts removed or fitted elsewhere; they do not add a fitted part here. If the same family appears in several tables, do not choose by prominence or packet order: choose by the fitted line for the governing revision, with the port rule in A2. A removed item has fitted quantity zero on the new revision.\n\n### A2. Port code rule for the CV-4417 family\n\nIn the CV-4417 family, the two digits after the first hyphen are the port code. They are not a revision letter, not a pressure class and not a quantity. The final letter S denotes the FKM seal kit build. The port codes used in this packet are:\n\n| Port code | Thread form | Nominal flow | Designed use |\n|---|---|---|---|\n| 03 | 3/8-18 NPT | 30 l/min | Direct fit to 3/8 in manifold ports |\n| 08 | 1/2-14 NPT | 45 l/min | Direct fit to 1/2 in suction ports |\n\nThe rule is mechanical: the cartridge port code must match the port thread machined in the parent part. On Rev. D, P2 and P5 are machined 3/8-18 NPT, so the matching code is 03. The 08 cartridge matches a 1/2-14 NPT port, must not be forced into a 3/8 in port, and no adapter is authorised on Rev. D. Family, pressure rating and seal kit alone do not make the cartridges interchangeable.\n\n### A3. Revisions and dates\n\nA revision letter identifies a released configuration; its effectivity date is the first build start date on which it applies. Earlier starts keep the earlier configuration unless rework is instructed. Issuing this packet or approving the change does not by itself move a work order to the new revision.\n\n### A4. How the classification level is assigned\n\nThe level is assigned from recorded impacts, checked in order. Level one applies if any trigger is present: form, fit or function changes; a port thread, interface or envelope changes; interchangeability is lost; a material or finish change affects the interface; requalification is required; or customer notification is required. Level two applies when no level one trigger is present but a fitted part, quantity or source changes within the same interface and tested performance. Level three covers document corrections only, changing no fitted part, quantity or interface.\n\nTriggers are checked in order: a single level one trigger places the entire change at level one, even if material and finish are unchanged. The level is a conclusion from the impact notes and this rule, not a field copied from the cover sheet.\n\n### A5. Picking check\n\nBefore issue, the picker reads the full part number against the work order line. For Rev. D the port code on the label must agree with the 3/8-18 NPT ports P2 and P5; if it shows the neighbouring code, return the bag and record the mismatch.\n",
+  "query": "For a MAN-7740-A manifold assembly started under the current revision, which check-valve cartridge is fitted per assembly, how many, and what are its material, finish, effectivity date, approver and classification level?",
+  "trap": "The removed 1/2 in cartridge number appears in the ECN, stock and picking notes, so picking the first or most prominent check-valve number instead of applying the appendix port-code rule fits a part that does not belong on this assembly.",
+  "references": [
+    {
+      "title": "Oracle Bills of Material User's Guide: Effective Date Fields",
+      "url": "https://docs.oracle.com/cd/E18727-01/doc.121/e13688/T272930T275774.htm",
+      "borrowed": "Borrowed the distinction between a component effective-from date and its disable date to phrase Rev. D effectivity by build start date."
+    },
+    {
+      "title": "ASTM A967/A967M-25 Chemical Passivation Treatments for Stainless Steel Parts",
+      "url": "https://store.astm.org/a0967_a0967m-25.html",
+      "borrowed": "Borrowed the use of ASTM A967 passivation wording for stainless steel parts to write the fitted cartridge finish plausibly without quoting the standard."
+    },
+    {
+      "title": "Parker Port End Assembly Guide: tapered pipe thread sizes",
+      "url": "https://www.parker.com/content/dam/Parker-com/Literature/Quick-Coupling/Support-files/Port_End_Assembly_Guide.pdf",
+      "borrowed": "Borrowed the standard tapered-thread size pairings 3/8-18 and 1/2-14 NPT to distinguish the two cartridge port codes."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "MAN-7740-A",
+      "source": "Assembly MAN-7740-A Rev. D",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev. D",
+      "source": "Assembly MAN-7740-A Rev. D",
+      "confidence": 0.97
+    },
+    "component_pn": {
+      "value": "CV-4417-03-S",
+      "source": "CV-4417-03-S check valve cartridge is fitted",
+      "confidence": 0.75
+    },
+    "qty_per_assembly": {
+      "value": 2,
+      "source": "quantity 2 ea per assembly",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "ea",
+      "source": "quantity 2 ea per assembly",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "316L stainless steel",
+      "source": "material grade 316L stainless steel",
+      "confidence": 0.97
+    },
+    "finish": {
+      "value": "Passivated per ASTM A967",
+      "source": "finish Passivated per ASTM A967",
+      "confidence": 0.97
+    },
+    "effectivity_date": {
+      "value": "2026-11-02",
+      "source": "effective from 2026-11-02",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_1",
+      "source": "Port thread at P2 and P5 changed from 1/2-14 NPT to 3/8-18 NPT",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Mara Alvarez",
+      "source": "Approved by Mara Alvarez on 2026-10-19",
+      "confidence": 0.97
+    }
+  }
+}

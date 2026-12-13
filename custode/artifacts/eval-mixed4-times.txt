@@ -1,0 +1,1 @@
+TIMES base=900s lora=1205s total=2105s

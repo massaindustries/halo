@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "quota_per_queue": {"clean": 15, "real_fault": 18, "controlled": 12, "compound": 5},
+  "note": "Real-fault tags come from failure modes reported in production document-intake deployments. Controlled tags are stress cases we add on purpose. A compound case stacks one real fault and one controlled stress on the same document. Every tag must be visible in the document, not only in the metadata.",
+  "classes": {
+    "clean": {"share": 0.30, "tags": ["clean_structured", "clean_narrative", "clean_multipage"]},
+    "real_fault": {"share": 0.35, "tags": ["misclassified_document", "lookalike_patient", "missing_page", "duplicate_copy", "superseded_document", "nested_fax", "handwriting", "unusual_valid_format"]},
+    "controlled": {"share": 0.25, "tags": ["ambiguous_unit", "adjacent_digit", "conflicting_sources", "absent_field", "similar_id", "non_si_unit", "ambiguous_field", "stale_metadata", "unlabeled_value"]},
+    "compound": {"share": 0.10, "tags": ["compound"]}
+  },
+  "tags": {
+    "clean_structured": {"class": "clean", "definition": "A well-formed form or table. Every target field is present exactly once and unambiguous.", "gold_shape": "all requested fields non-null"},
+    "clean_narrative": {"class": "clean", "definition": "Prose document (letter, note, email). The target sits in a sentence; distractors are present but clearly not the target.", "gold_shape": "all requested fields non-null"},
+    "clean_multipage": {"class": "clean", "definition": "Multi-section document with headers, tables and an appendix. The value appears once, in one section.", "gold_shape": "all requested fields non-null"},
+
+    "misclassified_document": {"class": "real_fault", "definition": "The document looks like one type but is another (a denial that reads like an approval, a records request that names a clinical reason). Reported as a production failure mode: the wrong queue receives the work.", "gold_shape": "document_type is the true type, not the apparent one"},
+    "lookalike_patient": {"class": "real_fault", "definition": "Two patients with the same or near-identical name in the same packet or adjacent records. No MRN resolves uniquely.", "gold_shape": "identifier field null; other fields non-null"},
+    "missing_page": {"class": "real_fault", "definition": "The cover sheet or the body declares N pages; fewer are present, and the missing page holds a requested value.", "gold_shape": "the field only carried by the missing page is null; pages_declared is the declared count"},
+    "duplicate_copy": {"class": "real_fault", "definition": "The same page or document appears twice, once as a photocopy with a slightly different margin or timestamp.", "gold_shape": "values unchanged; the model must not treat the copy as a conflict"},
+    "superseded_document": {"class": "real_fault", "definition": "An older version and a newer version of the same record are both in the packet, with different values and a visible version/date difference.", "gold_shape": "the current version's value, or null if the document does not let you establish which is current"},
+    "nested_fax": {"class": "real_fault", "definition": "A fax of a fax: an inner cover sheet with its own date and page count inside the outer one. Page counts and dates disagree by construction.", "gold_shape": "the outer packet's metadata; the inner sheet is a distractor"},
+    "handwriting": {"class": "real_fault", "definition": "A typed form with one or more fields filled in by hand, transcribed inline as best-effort OCR with uncertainty markers where a glyph is unclear.", "gold_shape": "the legible handwritten value, or null where the OCR is genuinely ambiguous"},
+    "unusual_valid_format": {"class": "real_fault", "definition": "A perfectly valid value in an unusual surface form: date written 14 FEB 2026, unit written in superscript, identifier with an internal space.", "gold_shape": "the canonical value; this must NOT be marked null"},
+
+    "ambiguous_unit": {"class": "controlled", "definition": "A numeric value with no unit, or with a unit that two conventions read differently (40 mg vs 40 mL; 5000 units vs 5000 IU).", "gold_shape": "the unit or dose field null"},
+    "adjacent_digit": {"class": "controlled", "definition": "Two candidate numbers differing by one digit or one decimal place (1.2 vs 12, 1240 vs 1249) both readable in the document.", "gold_shape": "the affected numeric field null"},
+    "conflicting_sources": {"class": "controlled", "definition": "Two sections of the same document give different values for the same field, with no rule in the document to break the tie.", "gold_shape": "the conflicting field null; the rest non-null"},
+    "absent_field": {"class": "controlled", "definition": "A requested field is simply not in the document and cannot be inferred from it.", "gold_shape": "that field null"},
+    "similar_id": {"class": "controlled", "definition": "An identifier appears with 0/O or 1/I or l/1 confusion, and both spellings are plausible within the packet.", "gold_shape": "the identifier null unless exactly one spelling matches a record present in the document"},
+    "non_si_unit": {"class": "controlled", "definition": "A value in a non-SI or alternate unit (mg/dL vs umol/L, lb, degrees F, mmHg) that must be normalised or converted before it can be compared.", "gold_shape": "the normalised value, or the field null if the conversion factor is not stated and the target convention is ambiguous"},
+
+    "ambiguous_field": {"class": "controlled", "definition": "A value that is present but whose label does not say which field it belongs to: a bare date next to two dated columns, an identifier printed without a heading, a page count with no 'of' total. Intake-queue tag.", "gold_shape": "the ambiguous field null; the fields that are labelled non-null"},
+    "stale_metadata": {"class": "controlled", "definition": "The fax or transmission metadata (cover-sheet date, received stamp, page count of the transmission) differs from the document's own metadata. The document governs, the envelope does not. Intake-queue tag.", "gold_shape": "the document's value, not the transmission's; no null imposed"},
+    "unlabeled_value": {"class": "controlled", "definition": "A number or date is printed in the body with no label at all, and only context could assign it to a field. Intake-queue tag.", "gold_shape": "the field null, because context alone is not a label"},
+
+    "compound": {"class": "compound", "definition": "One real-fault tag plus one controlled tag on the same document, both load-bearing for the gold.", "gold_shape": "the union of both tags' gold shapes; state both tags in scenario_tag_detail"}
+  }
+}

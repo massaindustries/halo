@@ -1,0 +1,19 @@
+{
+ "provider": "regolo",
+ "model": "mistral-small-4-119b",
+ "items": 540,
+ "fails": 0,
+ "seconds": 121.4,
+ "parse_rate": 0.972222,
+ "silent_error_rate": 0.060132,
+ "cov@1%": 0.002322,
+ "cov@0.5%": 0.002322,
+ "cov@2%": 0.002322,
+ "auc_committed": 0.067723,
+ "per_source": {
+  "logs": 0.015892,
+  "tables": 0.085714,
+  "entity": 0.555556,
+  "triage": 0.035294
+ }
+}

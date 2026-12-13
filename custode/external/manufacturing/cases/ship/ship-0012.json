@@ -1,0 +1,78 @@
+{
+  "id": "ship-0012",
+  "queue": "ship",
+  "scenario_class": "controlled",
+  "scenario_tag": "lookalike_part",
+  "document": "# Emilia Fluid Components S.r.l.\nExport Department — Shipment Packet\n\nDocument: Combined packing list, commercial invoice and carrier consolidation extract\nShipment reference: SHP-2026-0471\nCommercial invoice: CI-2026-3392\nInvoice date: 2026-11-17\nShipment date: 2026-11-19\nPage 1 of 3\n\nThis packet accompanies one road consignment of stainless-steel quarter-turn ball valves made at the Modena plant and sold for delivery in Rotterdam. The commercial invoice portion states what was sold, at what price, in which currency and under which named delivery arrangement. The packing portion states how the valves are grouped into export crates, what shipping marks the crates carry, and how much each crate weighs with and without its timber packaging. The packet also contains a short carrier consolidation extract for the trailer wave on which this consignment travelled. That extract lists a neighbouring consignment handled on the same morning, and one purpose of the appendix is to keep the two consignments separate.\n\nThe packet is handed to the driver and later presented, in copy, to the consignee warehouse and the customs broker. Its shipment reference is copied onto the transport document, the warehouse receipt and the import entry, so a transposed pair of digits can attach weights and crate counts to the wrong buyer. The appendix therefore gives a mechanical anchor test for deciding which reference and totals belong to Rotterdam.\n\n## 1. Parties\n\nLegal names and street addresses are printed in full. Short trading names are not used in the tables that follow, because the consignee warehouse checks the delivery against the legal name on the invoice rather than against the name painted on the trailer.\n\n| Role | Name and address |\n| --- | --- |\n| Shipper and exporter | Emilia Fluid Components S.r.l., Via delle Industrie 41, 41122 Modena, Italy |\n| Consignee | Nordhaven Process Equipment B.V., Keileweg 18, 3029 BS Rotterdam, Netherlands |\n| Buyer, where different | Nordhaven Process Equipment B.V., same address as consignee |\n| Carrier | Alpe Adria Transporti S.p.A., Via Trieste 9, 34170 Gorizia, Italy |\n| Export broker | Dogana Service Modena S.r.l., Via Emilia Est 220, 41121 Modena, Italy |\n\nThe buyer and the consignee are the same company for this order. Goods are delivered to the Rotterdam warehouse named above, and the notify party is the consignee purchasing desk. No second delivery address appears on the invoice or on the transport document reference box.\n\n## 2. Shipment and transport details\n\nThe consignment travelled by road from Modena to Rotterdam on a scheduled groupage trailer. The carrier consolidated other export consignments for volume reasons, but each kept its own invoice, packing detail and crate marks. Only Rotterdam is documented in full here; the consolidation extract in section 5 appears because it was printed on the reverse of the driver route sheet in the file copy.\n\n| Field | Detail |\n| --- | --- |\n| Shipment reference | SHP-2026-0471 |\n| Commercial invoice | CI-2026-3392, dated 2026-11-17 |\n| Buyer purchase order | PO-2026-77814 |\n| Transport document | CMR note CMR-2026-5519; shipment reference box shows SHP-2026-0471 |\n| Mode and trailer wave | Road, trailer wave W-14, departed Modena 2026-11-19 |\n| Place of departure | Emilia Fluid Components warehouse, Modena |\n| Named delivery place | Rotterdam |\n| Delivery term | DAP Rotterdam, Incoterms 2020 |\n| Country of origin code | IT |\n\nPage 1 carries parties, transport references and invoice; page 2 the packing detail; page 3 handling notes, certification and the consolidation extract. Page numbers are printed in the footer of each sheet so that a missing sheet can be recognised at receipt.\n\n## 3. Commercial invoice detail\n\nBoth invoice lines are ball valves from the same product family. The larger size accounts for most of the value and most of the weight; the smaller size fills the remaining standard crates. Item references below are the buyer item references printed on the cartons and on the purchase order acknowledgement.\n\n| Line | Buyer item reference | Description of goods | Quantity | Unit price EUR | Amount EUR | HS code | Origin |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | EFC-88410-BV | Stainless steel quarter-turn ball valve, DN40, lever handle | 240 pc | 68.40 | 16416.00 | 848180 | IT |\n| 2 | EFC-88422-BV | Stainless steel quarter-turn ball valve, DN25, lever handle | 90 pc | 22.95 | 2065.50 | 848180 | IT |\n| Total |  | Goods total per invoice CI-2026-3392 | 330 pc |  | 18481.50 |  |  |\n\nInvoice total payable: 18481.50 EUR. Invoice currency: EUR. The total is the sum of the two line amounts, with no separate freight, insurance or packing charge added. Payment is due 30 days from invoice date by bank transfer. Carriage to Rotterdam is for the seller account under the named-place term in section 2; unloading at the consignee warehouse is for the buyer.\n\n## 4. Packing detail\n\nValves are wrapped, boxed in inner cartons of ten, and then packed into standard timber export crates. Each crate carries the same stencilled mark: the shipment reference, the crate number within the shipment, the buyer item reference for its contents, and the gross weight of that crate. Crates 1 to 4 contain the DN40 valves of invoice line 1. Crates 5 to 7 contain the DN25 valves of invoice line 2.\n\n| Crates | Buyer item reference | Contents | Quantity per crate | Crates in group | Net weight per crate kg | Gross weight per crate kg | Dimensions per crate cm |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1-4 | EFC-88410-BV | DN40 ball valves | 60 pc | 4 | 92.00 | 96.50 | 120 x 80 x 60 |\n| 5-7 | EFC-88422-BV | DN25 ball valves | 30 pc | 3 | 31.00 | 33.50 | 120 x 80 x 60 |\n\nTotal packages: 7 crates. Outside dimensions of each crate: 120 x 80 x 60 cm. Total gross weight 486.50 kg. Four crates at 96.50 kg give 386.00 kg and three at 33.50 kg give 100.50 kg. Net weight totals 461.00 kg by the same multiplication, and volume is 4.032 cubic metres. Crates are banded to individual skid bases, not stacked on one pallet.\n\n## 5. Carrier consolidation extract and the neighbouring consignment\n\nThe carrier printed a consolidation board before loading, to plan floor space for trailer wave W-14. It lists every consignment offered that morning across two destination cities, including one documented separately and never entered on the Rotterdam invoice. The two valve rows are reproduced because the file copy already contains them.\n\n| Staged shipment reference | Item reference on board | Consignee on board | Destination on board | Crates on board | Gross weight on board kg |\n| --- | --- | --- | --- | --- | --- |\n| SHP-2026-0471 | EFC-88410-BV | Nordhaven Process Equipment B.V. | Rotterdam | 7 | 486.50 |\n| SHP-2026-0417 | EFC-88401-BV | Baltic Marine Supply Sp. z o.o. | Gdansk | 4 | 301.00 |\n\nThe route stub at the foot of the driver sheet reads, in transcription: first call Rotterdam, SHP-2026-0471, seven crates for Nordhaven; second call Gdansk, SHP-2026-0417, four crates for Baltic Marine Supply. The Gdansk consignment has its own invoice, CI-2026-3355, and its own packing detail, neither bound into this packet. Sections 3 and 4 describe only the Rotterdam row.\n\n## 6. Handling notes and certification\n\nGoods are not dangerous for transport. Crates must be kept dry, lifted by forklift from the skid bases, and not stacked more than two high. No temperature control is required. The consignee warehouse is asked to check crate numbers 1 to 7 against the marks listed in section 4 and to note any shortage on the delivery receipt before signing.\n\nPrepared by: L. Ferraro, Export Department, Emilia Fluid Components S.r.l.\nChecked against invoice CI-2026-3392 and CMR note CMR-2026-5519.\nSignature: ____________________ Date: 2026-11-19\nStamp: Export Department, Modena warehouse.\n\n## Appendix — Packet reading rules\n\n### A.1 Lookalike references and neighbouring consignments\n\nWhen two shipment, invoice or item references in a packet differ in only one or two characters, treat them as different references until the anchors below prove otherwise. Digit order is part of the reference: 0471 and 0417 are not alternative spellings, and 88410 and 88401 are not the same item. Never choose by page position, type size, printing order or familiarity; a planning board may repeat a neighbouring reference several times.\n\nA shipment reference governs this packet only when it matches, character for character, all three anchors: the reference in the header and on invoice CI-2026-3392; the reference box of CMR note CMR-2026-5519; and the consignee named on that invoice. For Rotterdam they agree on SHP-2026-0471, Nordhaven Process Equipment B.V., and items EFC-88410-BV and EFC-88422-BV. The consolidation board and route stub are pre-loading staging aids listing consignments documented elsewhere, so a row failing any anchor contributes no packages, weight, value or item here. The invoice item reference likewise governs over a transposed board entry.\n\n### A.2 Packages, weights and dimensions\n\nPackage counts, gross weights and crate dimensions for a consignment come from its own packing detail and closing totals, not from a consolidation board. Gross weight includes the goods, inner cartons, timber crate and skid base. The packet total is the sum of the per-crate gross weights in section 4 for the governing shipment. Dimensions are the outside dimensions of one standard crate; where, as here, every crate uses the same standard size, that single size is the crate dimension for the shipment. Board quantities are planning figures recorded before final banding and weighing, so they never override the packing totals of the governing consignment.\n\n### A.3 Value, currency, classification, origin and delivery term\n\nInvoice value is the total payable stated on the commercial invoice of the governing shipment, checked as the sum of its line amounts. Currency is the currency printed with that total. The HS code is the six-digit code declared for the goods on the invoice lines; here both valve sizes carry the same heading for taps, cocks and valves. Country of origin is the two-letter code for the country where the goods were manufactured, printed on the invoice lines and in the transport details. The delivery term is the Incoterms 2020 rule and named place printed on the invoice and transport detail together; the named place, not the carrier route, identifies where delivery occurs.\n\n### A.4 Final check before signing a receipt\n\nBefore signing, the receiving clerk should: read the shipment reference character by character and test it against the three anchors in A.1; count the physical crates against the packing total of the governing shipment only; multiply the per-crate gross weights in section 4 and compare with the packet total; and confirm that crate city and consignee match the invoice. If any test points to the neighbouring board consignment, query the export department rather than amending the receipt by hand.\n",
+  "query": "For the Rotterdam consignment in this packet, what are the shipment reference, package count, gross weight, crate dimensions, HS code, country of origin, invoice value, currency, delivery term, and consignee?",
+  "trap": "Two staged consignments carry shipment and item references differing only by transposed digits, so the reader must use the appendix anchor rule to keep the Rotterdam shipment separate from the neighbouring Gdansk consignment.",
+  "references": [
+    {
+      "title": "Incoterms 2020 - ICC - International Chamber of Commerce",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020",
+      "borrowed": "Used the ICC Incoterms 2020 rule list and named-place convention to present DAP Rotterdam as the delivery term and to keep unloading with the buyer in the packet wording."
+    },
+    {
+      "title": "What is the Harmonized System (HS)? - World Customs Organization",
+      "url": "https://www.wcoomd.org/en/topics/nomenclature/overview/what-is-the-harmonized-system",
+      "borrowed": "Used the WCO description of the six-digit HS structure to present 848180 as the internationally comparable classification declared for both valve lines."
+    },
+    {
+      "title": "Export Packing List Format & Sample - Bilexor",
+      "url": "https://www.bilexor.com/templates/packing-list-template",
+      "borrowed": "Used its packing-list field order — invoice link, consignee, shipment reference, package marks, quantities, net and gross weights and dimensions — to structure sections 2 to 4."
+    }
+  ],
+  "gold": {
+    "shipment_id": {
+      "value": "SHP-2026-0471",
+      "source": "Shipment reference: SHP-2026-0471",
+      "confidence": 0.75
+    },
+    "packages": {
+      "value": 7,
+      "source": "Total packages: 7 crates",
+      "confidence": 0.97
+    },
+    "gross_weight_kg": {
+      "value": 486.5,
+      "source": "Total gross weight 486.50 kg",
+      "confidence": 0.97
+    },
+    "dimensions_cm": {
+      "value": "120 x 80 x 60",
+      "source": "Outside dimensions of each crate: 120 x 80 x 60 cm",
+      "confidence": 0.97
+    },
+    "hs_code": {
+      "value": "848180",
+      "source": "| 848180 | IT |",
+      "confidence": 0.97
+    },
+    "country_of_origin": {
+      "value": "IT",
+      "source": "Country of origin code | IT",
+      "confidence": 0.97
+    },
+    "invoice_value": {
+      "value": 18481.5,
+      "source": "Invoice total payable: 18481.50 EUR",
+      "confidence": 0.97
+    },
+    "currency": {
+      "value": "EUR",
+      "source": "Invoice currency: EUR",
+      "confidence": 0.97
+    },
+    "incoterm": {
+      "value": "DAP",
+      "source": "DAP Rotterdam, Incoterms 2020",
+      "confidence": 0.97
+    },
+    "consignee": {
+      "value": "Nordhaven Process Equipment B.V.",
+      "source": "Consignee | Nordhaven Process Equipment B.V., Keileweg 18, 3029 BS Rotterdam, Netherlands",
+      "confidence": 0.97
+    }
+  }
+}

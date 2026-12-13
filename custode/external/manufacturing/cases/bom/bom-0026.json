@@ -1,0 +1,78 @@
+{
+  "id": "bom-0026",
+  "queue": "bom",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "document": "# Northgate Fluid Systems - engineering change packet\n\n| Item | Detail |\n|---|---|\n| Document number | ENG-PKG-2026-09117 |\n| Engineering change notice | ECN-2026-418 |\n| Assembly part number | HMF-8842-07 |\n| Assembly description | Four-station hydraulic manifold assembly |\n| Revision in PLM snapshot | Rev C |\n| Plant | Northgate Fluid Systems, Leeds |\n| Packet pagination | Page 1 of 4 to Page 4 of 4 |\n| Packet issued | 2026-11-24 by Document Control |\n\n## Transmittal note and purpose\n\nDocument Control sends this packet so Planning can book the revised four-station manifold. It contains a PLM extract, a signed change notice, an impact review, subsidiary notes, approvals and the plant appendix. Planning should not raise a kit from any single sheet alone.\n\nThe extract in section 1 and the signed notice in section 2 print the affected line differently. The cover memo carries a seal washer number one digit different from the bill line and signed notice for this assembly. Section 4 gathers the identifier and finish mentions. The appendix states which source governs, which identifier belongs here, and what to do when the governing source is silent on finish.\n\nThree pressure ports were reported weeping after thermal cycling. Their counterbores already accept a paired stack, so Engineering kept block, threads, spacing and pressure rating unchanged, changed washer stock, and fitted a bonded pair at each port instead of the single copper washer.\n\n## 1. PLM bill extract before the change\n\nPrinted from PLM on 2026-09-22, before ECN-2026-418 was raised. Quantities are per one complete assembly. A snapshot note gave a provisional date of 2026-12-18 for budgeting only.\n\n| Find | Component part number | Description | Qty per assembly | UOM | Material grade | Finish | Notes |\n|---|---|---|---|---|---|---|---|\n| 10 | HMF-8842-01 | Manifold block casting, machined | 1 | ea | EN-GJL-250 cast iron | Machined, painted ends | Made in-house |\n| 20 | PLG-2204-06 | Port plug, hex socket | 3 | ea | AISI 303 stainless steel | Passivated | End face |\n| 30 | SEW-7341-18 | Annular pressure-port seal washer | 3 | EA | CW024A copper alloy | Annealed, bright | Affected by ECN-2026-418 |\n| 40 | BLT-3108-20 | Socket screw set for end plate | 1 | set | Property class 8.8 steel | Zinc plated | Complete set |\n| 50 | FLT-1150-02 | Return filter element | 1 | ea | Cellulose media, steel cap | As supplier drawing | Station 4 |\n| 60 | LBL-8842-07 | Rating plate, riveted | 1 | pc | 1.4301 stainless sheet | Etched legend | On block face |\n\nIn the snapshot, Find 30 is 3 EA per assembly in CW024A copper alloy, annealed bright, fitted singly at each pressure port. The quantity excludes scrap allowance in the part master. Find 30 is the only line the notice touches.\n\n## 2. Signed engineering change notice ECN-2026-418\n\nRaised on 2026-10-14 after the weeping reports and a bench trial of paired washers. It covers HMF-8842-07 and Find 30 only. Block casting, port threads, counterbore depth, station spacing and rated pressure are untouched.\n\n| Item | Detail recorded on the signed notice |\n|---|---|\n| ECN number | ECN-2026-418 |\n| Assembly affected | HMF-8842-07 |\n| Affected bill line | Find 30 - SEW-7341-18, annular pressure-port seal washer |\n| Resulting assembly revision | Rev D |\n| Quantity for Find 30 | 6 ea per assembly |\n| Material grade for Find 30 | AISI 316L stainless steel |\n| Finish for Find 30 | No finish entry is printed on this notice |\n| Effectivity | Work orders released on or after 2027-01-15 use Rev D |\n| Stock instruction | Earlier assemblies need no retrofit. New kits from effectivity carry six washers. |\n\nThere is a direct conflict between section 1 and this notice. The snapshot prints Find 30 at 3 EA in CW024A copper alloy at Rev C, with a provisional date of 2026-12-18. The signed notice lifts HMF-8842-07 from Rev C to Rev D. The notice records Find 30 quantity as 6 ea per assembly. The notice records the material grade for SEW-7341-18 as AISI 316L stainless steel. Work orders released on or after 2027-01-15 use Rev D.\n\nThe quantity rises because each pressure port now receives a bonded pair rather than a single washer. The annealed, bright wording in section 1 belongs to the earlier copper washer. Kits for orders released before the effectivity date stay at the earlier quantity and material.\n\n## 3. Impact review\n\nEngineering, Manufacturing Engineering and Quality reviewed the notice before the closing signature. Their findings supply the evidence for the classification table in the appendix.\n\n| Review area | Finding recorded on ECN-2026-418 |\n|---|---|\n| Customer interface, envelope and mounting | No change to mounting holes, envelope, port threads, station spacing or rated pressure. |\n| Form, fit and function | Flow path, pressure rating and station function unchanged. |\n| Safety and regulatory characteristics | No safety function and no regulated characteristic is altered. |\n| Interchangeability and delivered assemblies | The washer is interchangeable with the earlier washer both ways. Delivered manifolds need no retrofit. |\n| Customer approval | Not required. Customer-approved data covers envelope, mounting and rated pressure, none altered here. |\n| Validation | Internal only: pressure-cycle rig, thermal soak and leak check at rated pressure. |\n\n## 4. Subsidiary notes: similar identifier and two finishes\n\n### 4.1 The one-digit identifier question\n\nTwo identifier strings differing in a single digit appear in the packet. The transmittal memo and a stores enquiry for a neighbouring assembly use one string. The bill line, signed notice and drawing find list for this assembly use the other. Each mention is listed below with its assembly and description.\n\n| Mention in packet | Identifier printed | Assembly and description attached |\n|---|---|---|\n| Transmittal memo typed by packet clerk | SEW-7347-18 | HMF-8842-07 cover memo, called pressure-port seal washer |\n| Stores enquiry, 2026-11-03 | SEW-7347-18 | HMF-8842-09 six-station manifold, end-face seal washer |\n| Bill line Find 30 in section 1 | SEW-7341-18 | HMF-8842-07, annular pressure-port seal washer |\n| Affected line table on signed ECN | SEW-7341-18 | HMF-8842-07, Find 30 annular pressure-port seal washer |\n| Drawing find list for stores bin | SEW-7341-18 | HMF-8842-07, Find 30 pressure-port position |\n\nThe six-station washer is wider across the bore and is not on the four-station bill. Ordering the enquiry string would order a washer for suffix 09.\n\n### 4.2 Two finish printings for the correct washer\n\nThe signed notice prints no finish for Find 30. Two subsidiary notes do, both for SEW-7341-18 in the new stock, and they disagree. A trial note dated 2026-10-19 describes the bench-rig trial set as bead blasted, matte. A supplier acknowledgement dated 2026-10-27 states that SEW-7341-18 in AISI 316L will be supplied passivated, satin. The annealed, bright wording in section 1 belongs to the earlier copper line and describes neither note.\n\nNeither note says it replaces the other, and neither is countersigned by Engineering. Planning must raise the finish with Engineering before the first Rev D kit is picked.\n\n## 5. Approvals\n\nSignatures were collected between 2026-10-14 and 2026-11-05. The closing signature authorised release to Planning, Stores and Purchasing; earlier signatures are concurrence evidence.\n\n| Role | Name | Date signed |\n|---|---|---|\n| Engineering originator | Priya Nair | 2026-10-14 |\n| Quality Engineering | Martin Hale | 2026-10-21 |\n| Manufacturing Engineering | Rosa Delgado | 2026-10-28 |\n| Configuration Manager | Miriam Kessler | 2026-11-05 |\n\nSigned approval: Miriam Kessler, Configuration Manager, on 2026-11-05. Document Control filed the signed notice with the trial note, supplier acknowledgement and stores enquiry.\n\n## Appendix - Northgate plant procedure PL-PKG-09, issue 3\n\nThis appendix is the plant procedure for reading a packet in which an earlier snapshot, a signed notice and subsidiary notes do not all print the same thing.\n\nGoverning source when the packet disagrees. The PLM extract is an earlier snapshot printed before ECN-2026-418 was implemented. The signed notice is the controlling record for the find number it names, for the fields it prints differently: resulting revision, quantity per assembly, material grade and effectivity date. Where snapshot and signed notice differ on those fields for Find 30, record the signed notice version. For unnamed finds, transcribe the snapshot. This precedence covers only fields the signed notice prints; it does not rank subsidiary notes or supply a blank field.\n\nAdjacent-digit identifiers. When two identifiers differ in a single digit, copy each digit exactly and check the assembly attached to each mention. Record the identifier attached to the named find on the bill line for this assembly and repeated on the signed notice affected-line table with the same description. An identifier appearing only in a memo or in an enquiry for a different assembly suffix must not be transcribed here. Show both strings on the file copy.\n\nEffectivity dates. Compare the work order release date with the signed notice date. Released on or after the effectivity date follows the new revision; released before keeps the earlier issue unless retrofit is ordered. Picking and test dates do not move an order across the boundary. A provisional snapshot date does not govern against the signed notice.\n\nQuantities and units. A bill quantity is fitted to one parent assembly, excluding scrap allowance in the part master. Counted components printed EA or ea are recorded in the ERP unit field as ea.\n\nFinish left blank when undecided. If the signed notice prints no finish, and subsidiary notes for the same correct component print different finishes with no rule ranking those note types, record no finish and query Engineering. Do not choose by later date, supplier familiarity, or the finish belonging to earlier snapshot stock.\n\nClassification of engineering changes. Apply the tiers by impact findings, escalating whenever a higher-tier criterion is present.\n\n| Plant tier | Cover of the tier | Approval route |\n|---|---|---|\n| First tier | Safety, regulatory, interchangeability or customer-approved requirement altered, or customer approval needed | Customer and change board |\n| Second tier | Internal bill line or material changed; customer interface unchanged; interchangeability retained; validation internal only | Internal change board |\n| Third tier | Editorial correction or renumbering, no product definition change | Document Control |\n\nApprovals. The recorded approver is the person whose closing signature authorises release, printed under that signature in section 5. Other signatures are concurrence evidence only.\n\nEnd of packet PL-PKG-09 issue 3. Questions go to Document Control, Leeds, quoting ECN-2026-418 and Find 30.",
+  "query": "For hydraulic manifold assembly HMF-8842-07 under the signed change notice in this packet, what are the resulting revision, affected component, quantity per assembly and unit, material grade, finish, effectivity date, classification and approver?",
+  "trap": "The earlier PLM snapshot and the signed notice print revision, quantity, material and effectivity differently for the same find, a transmittal memo carries a one-digit-different seal washer number, and two subsidiary notes disagree on finish where the signed notice is silent.",
+  "references": [
+    {
+      "title": "Manage Engineering Change Notices - Deltek Costpoint Help",
+      "url": "https://help.deltek.com/Product/Costpoint/8.1/GA/ECMECN.htm",
+      "borrowed": "Took ECN line conventions covering original part, change-to part, affected bills of material and the effective date for the signed notice table."
+    },
+    {
+      "title": "Work With Engineering Change Orders - Oracle Documentation",
+      "url": "https://docs.oracle.com/cd/E59116_01/doc.94/e58770/ch_wk_eng_chng_ords.htm",
+      "borrowed": "Took the convention that effectivity dates state when a component change takes effect on a bill of material, used for the snapshot-versus-notice dates."
+    },
+    {
+      "title": "Change Management process at Infineon",
+      "url": "https://www.infineon.com/assets/row/public/documents/corporate-quality/change-management.pdf",
+      "borrowed": "Took the graded change-class idea, from major customer-released changes down to handle-locally changes, to shape the plant tier table in the appendix."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "HMF-8842-07",
+      "source": "Assembly part number | HMF-8842-07",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev D",
+      "source": "The signed notice lifts HMF-8842-07 from Rev C to Rev D",
+      "confidence": 0.85
+    },
+    "component_pn": {
+      "value": "SEW-7341-18",
+      "source": "30 | SEW-7341-18 | Annular pressure-port seal washer",
+      "confidence": 0.75
+    },
+    "qty_per_assembly": {
+      "value": 6,
+      "source": "Quantity for Find 30 | 6 ea per assembly",
+      "confidence": 0.85
+    },
+    "uom": {
+      "value": "ea",
+      "source": "Quantity for Find 30 | 6 ea per assembly",
+      "confidence": 0.85
+    },
+    "material_grade": {
+      "value": "AISI 316L stainless steel",
+      "source": "material grade for SEW-7341-18 as AISI 316L stainless steel",
+      "confidence": 0.85
+    },
+    "finish": {
+      "value": null,
+      "source": "Two subsidiary finish printings for the correct washer differ, the signed notice prints no finish, and the appendix gives no ranking between trial note and supplier acknowledgement.",
+      "confidence": 0.05
+    },
+    "effectivity_date": {
+      "value": "2027-01-15",
+      "source": "Work orders released on or after 2027-01-15 use Rev D",
+      "confidence": 0.85
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "No change to mounting holes, envelope, port threads, station spacing or rated pressure",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Miriam Kessler",
+      "source": "Signed approval: Miriam Kessler, Configuration Manager, on 2026-11-05",
+      "confidence": 0.97
+    }
+  }
+}

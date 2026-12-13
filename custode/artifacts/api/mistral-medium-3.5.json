@@ -1,0 +1,19 @@
+{
+ "provider": "mistral",
+ "model": "mistral-medium-3.5",
+ "items": 540,
+ "fails": 0,
+ "seconds": 56.1,
+ "parse_rate": 0.994444,
+ "silent_error_rate": 0.072374,
+ "cov@1%": 0.080495,
+ "cov@0.5%": 0.018576,
+ "cov@2%": 0.081269,
+ "auc_committed": 0.063715,
+ "per_source": {
+  "logs": 0.015892,
+  "tables": 0.685714,
+  "entity": 1.0,
+  "triage": 0.017647
+ }
+}

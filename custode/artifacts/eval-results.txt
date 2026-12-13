@@ -1,0 +1,250 @@
+IL CUSTODE -- measured results (White Circle Halo Competition, ft-mistral)
+Scored by custode/eval_command.py, 3 sampling seeds 0/1/2, temperature 0.7,
+batch 16, max 384 new tokens, fixed 720-item FIVE-SOURCE eval set
+(massaindustries/custode-mixed-eval: 180 documents + 150 logs + 150 tables
++ 120 entity + 120 triage = 720 items / 2984 cells), 1x H200.
+Eval job: HuggingFace Jobs 6b14a3badccc34da9455b894 (base + mixed adapter in one run).
+SFT job: HuggingFace Jobs 6b149fa1dccc34da9455a6fc (mixed SFT-VLM LoRA v2).
+Wall time from the eval job: TIMES base=931s lora=1270s total=2201s
+
+BASE    {"model": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.2675842889999292, "silent_error_at_0.5": 0.09075907590759076, "silent_error_at_0.7": 0.09776207302709068, "silent_error_at_0.9": 0.1283537415729382, "auc_risk_coverage": 0.19949556099082744, "auc_risk_coverage_committed": 0.17633570208468563, "coverage_at_0.005": 0.0004948045522018802, "coverage_at_0.01": 0.0004948045522018802, "coverage_at_0.02": 0.0004948045522018802, "coverage_at_0.05": 0.0004948045522018802, "coverage": 0.8947715652317335, "match_accuracy": 0.0, "parse_rate": 0.9768518518518517, "per_source_coverage_at_0.01": {"documents": 0.0013717421124828533, "logs": 0.010594947025264874, "tables": 0.15238095238095237, "entity": 0.98989898989899, "triage": 0.018627450980392157}, "per_source_silent_error": {"documents": 0.47183078120305694, "logs": 0.10983643322169874, "tables": 0.23308032890575583, "entity": 0.0, "triage": 0.09381507681732103}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.1010600706713781, "1": 0.08975265017667844, "2": 0.10247349823321555}, "per_seed_silent_error": {"0": 0.2718043377941855, "1": 0.2606657290201594, "2": 0.27028280018544276}, "per_seed_auc": {"0": 0.19531914534747455, "1": 0.19486185852189614, "2": 0.20830567910311165}, "per_seed_coverage_at_0.01": {"0": 0.0, "1": 0.0014844136566056407, "2": 0.0}, "out_dir": "/outputs/preds-mixed2-base"}
+
+ADAPTER {"model": "massaindustries/custode-mixed-ministral3-8b-lora", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.05015129073939533, "silent_error_at_0.5": 0.010891089108910892, "silent_error_at_0.7": 0.00800942285041225, "silent_error_at_0.9": 0.022539857064321055, "auc_risk_coverage": 0.023108271426874643, "auc_risk_coverage_committed": 0.022262497231733402, "coverage_at_0.005": 0.005607784924954643, "coverage_at_0.01": 0.27082302490516247, "coverage_at_0.02": 0.7621639452416296, "coverage_at_0.05": 0.975259772389906, "coverage": 0.9800428830611909, "match_accuracy": 0.0, "parse_rate": 1.0, "per_source_coverage_at_0.01": {"documents": 0.015546410608139003, "logs": 0.9947025264873677, "tables": 1.0, "entity": 1.0, "triage": 1.0}, "per_source_silent_error": {"documents": 0.13174223767444107, "logs": 0.005699020279364613, "tables": 0.0, "entity": 0.0, "triage": 0.007788746242022289}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.008480565371024734, "1": 0.008480565371024734, "2": 0.007067137809187279}, "per_seed_silent_error": {"0": 0.049, "1": 0.05302651325662831, "2": 0.048427358961557664}, "per_seed_auc": {"0": 0.02350196271243355, "1": 0.0237027458478426, "2": 0.02212010572034777}, "per_seed_coverage_at_0.01": {"0": 0.400791687283523, "1": 0.009896091044037604, "2": 0.40178129638792676}, "out_dir": "/outputs/preds-mixed2-lora"}
+
+HEADLINE coverage at 1% silent error:  baseline=0.000495  value=0.270823
+Per-source coverage at 1% silent error (base -> adapter):
+  documents 0.001372 -> 0.015546   logs 0.010595 -> 0.994703
+  tables    0.152381 -> 1.000000   entity 0.989899 -> 1.000000
+  triage    0.018627 -> 1.000000
+The four semantic sources (logs, tables, entity, triage) are essentially solved;
+the documents leg is the honest weak point. Diagnosed cause: on the document fields the
+adapter emits a near-constant per-field confidence (the priors the SFT taught), so within a
+field it cannot rank a correct commit above a wrong one, and the coverage-at-budget curve
+collapses to ~0.015. The constant is stable across seeds; accuracy on committed document
+fields is high (vendor 0.92, date 0.92, total 0.92, tax_id 0.91, address 0.77). Fixing it
+needs a retrain the remaining budget does not cover. Reported as measured, not rounded.
+
+================================================================================
+ADOPTED v3 (2026-12-06): graded-confidence document SFT targets (E1)
+The section above stays as the v2 baseline record. v3 retrains the same 3,826-row
+corpus with one change: the SFT assistant answer for every legible document cell
+carries a confidence graded by example difficulty
+(custode/docs_source.py, graded_confidence; commit 20ce8534) instead of the flat
+per-field priors v2 taught. The eval gold and the scorer are untouched; the SFT
+dataset is massaindustries/custode-mixed-sft revision 08b466c7, and the job ran on
+the same content-addressed code snapshot as the v2 eval job (bucket
+custode-6cbfbd71: the upload skipped 29 of 43 files as identical).
+Runner: custode/eval-mixed/run.sh, archived as run-eval-mixed-v3.sh.
+SFT job: HuggingFace Jobs 6b156e985f905d980060e3d7 (custode-mixed-lora-v3,
+SFT-VLM LoRA, 1x H200, 3,826 examples, 1 epoch, train_loss 0.09315, 733.9 s).
+Adapter repo: massaindustries/custode-mixed-ministral3-8b-lora-cal (sha
+4795d0755bcc2fab4dd2815359a900437a63ccfb).
+Eval job: HuggingFace Jobs 6b157290dccc34da94596ee0 (base + v3 adapter in one run).
+Wall time from the eval job: TIMES base=836s lora=1177s total=2013s
+
+BASE    {"model": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.27195917120800916, "silent_error_at_0.5": 0.09009900990099011, "silent_error_at_0.7": 0.09917550058892816, "silent_error_at_0.9": 0.131758450261449, "auc_risk_coverage": 0.2028620240321296, "auc_risk_coverage_committed": 0.18006156685758604, "coverage_at_0.005": 0.0, "coverage_at_0.01": 0.0, "coverage_at_0.02": 0.0, "coverage_at_0.05": 0.0, "coverage": 0.8980702622464127, "match_accuracy": 0.0, "parse_rate": 0.9787037037037036, "per_source_coverage_at_0.01": {"documents": 0.0, "logs": 0.013039934800325998, "tables": 0.09523809523809523, "entity": 0.98989898989899, "triage": 0.014705882352941175}, "per_source_silent_error": {"documents": 0.47947219692674237, "logs": 0.11089264420413776, "tables": 0.21195409982174687, "entity": 0.0, "triage": 0.093722713301182}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.10247349823321555, "1": 0.096113074204947, "2": 0.0989399293286219}, "per_seed_silent_error": {"0": 0.27683873915029694, "1": 0.2680890538033395, "2": 0.2709497206703911}, "per_seed_auc": {"0": 0.20775453930795468, "1": 0.20116279572234474, "2": 0.19966873706608942}, "per_seed_coverage_at_0.01": {"0": 0.0, "1": 0.0, "2": 0.0}, "out_dir": "/outputs/preds-mixed3-base"}
+ADAPTER {"model": "massaindustries/custode-mixed-ministral3-8b-lora-cal", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.04564633328342202, "silent_error_at_0.5": 0.0033003300330033004, "silent_error_at_0.7": 0.011542991755005888, "silent_error_at_0.9": 0.019424592266813267, "auc_risk_coverage": 0.01979240144908943, "auc_risk_coverage_committed": 0.01919421691058387, "coverage_at_0.005": 0.2292594425202045, "coverage_at_0.01": 0.5307603496618836, "coverage_at_0.02": 0.6658419924129969, "coverage_at_0.05": 0.9831766452251361, "coverage": 0.9831766452251361, "match_accuracy": 0.0, "parse_rate": 1.0, "per_source_coverage_at_0.01": {"documents": 0.006401463191586648, "logs": 0.9951100244498777, "tables": 1.0, "entity": 1.0, "triage": 1.0}, "per_source_silent_error": {"documents": 0.12077389604917825, "logs": 0.0032649738802089587, "tables": 0.0, "entity": 0.0, "triage": 0.007780221528878886}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.01060070671378092, "1": 0.012720848056537103, "2": 0.011307420494699646}, "per_seed_silent_error": {"0": 0.04395604395604396, "1": 0.045363908275174475, "2": 0.047619047619047616}, "per_seed_auc": {"0": 0.017163935282661136, "1": 0.020425718645816944, "2": 0.021787550418790203}, "per_seed_coverage_at_0.01": {"0": 0.5314200890648194, "1": 0.5299356754082137, "2": 0.5309252845126176}, "out_dir": "/outputs/preds-mixed3-lora"}
+
+HEADLINE coverage at 1% silent error:  baseline=0.000000  value=0.530760
+Per-source coverage at 1% silent error (base -> adapter):
+  documents 0.000000 -> 0.006401   logs 0.013039 -> 0.995110
+  tables    0.095238 -> 1.000000   entity 0.989898 -> 1.000000
+  triage    0.014705 -> 1.000000
+Per-seed (adapter): coverage at 1%: 0.531420 / 0.529935 / 0.530925
+                    silent error   0.043956 / 0.045363 / 0.047619
+Silent error over all commits 0.271959 -> 0.045646 -- first run below 0.05.
+Per-source silent error (base -> adapter): documents 0.479472 -> 0.120773,
+logs 0.110892 -> 0.003264, tables 0.211954 -> 0.000000, entity 0.000000 -> 0.000000, triage 0.093722 -> 0.007780.
+What v3 buys over the v2 baseline above: the headline nearly doubles
+(0.270823 -> 0.530760) and stabilises (per-seed spread 0.001484 vs 0.391885);
+silent error drops below 5% (0.050151 -> 0.045646); logs/tables/entity/triage stay
+solved (coverage 0.995110-1.000000, per-source silent error at most 0.007780).
+What it does not buy: the documents leg. The graded bands move confidence with
+the evidence class, but their ceiling is the scenario's own prior of being
+right; committed documents cells are still ~12% wrong (per-source silent error
+0.120773 vs 0.479472), so a 1% budget accepts almost none of them (coverage 0.006401) --
+by construction, not bad luck. v2's 0.015546 there was a seed-dependent
+tie-break, not a better result. Reported as measured; the figures above are
+floor-truncated at 6 decimals, full precision in the JSON lines and in
+eval-mixed3-base.txt / eval-mixed3-lora.txt / sft-v3-run.log.
+
+================================================================================
+REJECTED v4 (2026-12-06): continuous per-item document targets -- the honest gate
+The v3 section above remains the adopted record. v4 retrains the same corpus and
+scores on the same fixed eval with one change: every legible document cell's SFT
+confidence becomes a continuous per-item grade computed from evidence learnable
+from the image (vendor 0.40+0.38*cov, address 0.30+0.20*cov capped at 0.50, total
+0.96 with duplicate- and near-miss-amount penalties, date_iso 0.92/0.80/0.86
+with -0.03 per extra date, currency 0.90 with -0.08 per extra code, invoice_id
+0.88 with -0.09 per extra candidate, tax_id 0.82 with -0.10 per extra candidate;
+custode/docs_source.py graded_confidence + _near_amounts, tests in
+custode/test_sources.py; local checks before launch: pytest 16 passed, ruff
+clean, oracle mix.py --report cov@1%=1.000 silent=0.000). The code is preserved
+as custode/artifacts/v4-continuous-targets.patch and reverted after the gate.
+Corpus: massaindustries/custode-mixed-sft revision
+8366d6229350e32770245adcf7a1eb02f80d92b9 (3,826 rows re-pushed with v4 targets;
+revision 08b466c7 above stays the adopted training data).
+SFT job: HuggingFace Jobs 6b15b1425f905d9800622da2 (479/479 steps, SFT-VLM LoRA,
+1x H200; full log custode/artifacts/sft-v4-run.log). Adapter:
+massaindustries/custode-mixed-ministral3-8b-lora-cal2 (private) commit e6a11539.
+Eval job: HuggingFace Jobs 6b15bbfc5f905d980062553b (base + v4 adapter in one
+run, seeds 0/1/2; runner archived as custode/artifacts/run-eval-mixed-v4.sh).
+Eval gold and scorer untouched from v2/v3.
+Wall time from the eval job: TIMES base=900s lora=1205s total=2105s
+
+BASE    {"model": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.2726457488431691, "silent_error_at_0.5": 0.08910891089108912, "silent_error_at_0.7": 0.09587750294464076, "silent_error_at_0.9": 0.13051199573913974, "auc_risk_coverage": 0.19763507257519972, "auc_risk_coverage_committed": 0.17557596187181201, "coverage_at_0.005": 0.0003298697014679202, "coverage_at_0.01": 0.0003298697014679202, "coverage_at_0.02": 0.0003298697014679202, "coverage_at_0.05": 0.0003298697014679202, "coverage": 0.9018637638132937, "match_accuracy": 0.0, "parse_rate": 0.9819444444444444, "per_source_coverage_at_0.01": {"documents": 0.0009144947416552355, "logs": 0.013039934800325998, "tables": 0.10476190476190476, "entity": 0.98989898989899, "triage": 0.013725490196078431}, "per_source_silent_error": {"documents": 0.48119714221068466, "logs": 0.11021584826247012, "tables": 0.16422287390029325, "entity": 0.0034013605442176867, "triage": 0.08378651389984364}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.10318021201413427, "1": 0.096113074204947, "2": 0.08833922261484099}, "per_seed_silent_error": {"0": 0.2752420470262794, "1": 0.2747810050714615, "2": 0.26791419443176634}, "per_seed_auc": {"0": 0.20584705855937782, "1": 0.19762166791706295, "2": 0.18943649124915832}, "per_seed_coverage_at_0.01": {"0": 0.0, "1": 0.0004948045522018803, "2": 0.0004948045522018803}, "out_dir": "/outputs/preds-mixed4-base"}
+ADAPTER {"model": "massaindustries/custode-mixed-ministral3-8b-lora-cal2", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.048211457179614114, "silent_error_at_0.5": 0.0042904290429042905, "silent_error_at_0.7": 0.010365135453474677, "silent_error_at_0.9": 0.021440351841671246, "auc_risk_coverage": 0.017166287434740555, "auc_risk_coverage_committed": 0.016337800213993576, "coverage_at_0.005": 0.38363846280719116, "coverage_at_0.01": 0.5099785584694047, "coverage_at_0.02": 0.7050964868876793, "coverage_at_0.05": 0.979548078508989, "coverage": 0.979548078508989, "match_accuracy": 0.0, "parse_rate": 1.0, "per_source_coverage_at_0.01": {"documents": 0.004572473708276177, "logs": 0.995517522412388, "tables": 1.0, "entity": 1.0, "triage": 1.0}, "per_source_silent_error": {"documents": 0.12917640003579475, "logs": 0.004075982044158298, "tables": 0.0, "entity": 0.0, "triage": 0.005847953216374269}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.009187279151943463, "1": 0.012720848056537103, "2": 0.009187279151943463}, "per_seed_silent_error": {"0": 0.04565980933266432, "1": 0.04902451225612806, "2": 0.04995004995004995}, "per_seed_auc": {"0": 0.016405570035010912, "1": 0.019153631494972588, "2": 0.01593966077423816}, "per_seed_coverage_at_0.01": {"0": 0.5091538842157348, "1": 0.5106382978723404, "2": 0.5101434933201385}, "out_dir": "/outputs/preds-mixed4-lora"}
+
+HEADLINE coverage at 1% silent error:  baseline=0.000329  value=0.509978
+REJECTED: the adopted v3 value above is 0.530760. What moved, floor-truncated:
+  cov@1% (headline)   v3 0.530760 -> v4 0.509978            REJECT
+  per-seed cov@1%     v3 0.531420 / 0.529935 / 0.530925
+                      v4 0.509153 / 0.510638 / 0.510143
+  docs cov@1%         v3 0.006401 -> v4 0.004572            worse
+  docs silent error   v3 0.120773 -> v4 0.129176            worse
+  silent error (all)  v3 0.045646 -> v4 0.048211            worse
+  cov@0.5%            v3 0.229259 -> v4 0.383638            v4 wins, off-metric
+  cov@2%              v3 0.665841 -> v4 0.705096            v4 wins, off-metric
+  cov@5%              v3 0.983176 -> v4 0.979548            worse
+  risk-coverage AUC   v3 0.019792 -> v4 0.017166            better (lower)
+  logs cov@1%         v3 0.995110 -> v4 0.995517            ~par
+  base cov@1%         v3 0.000000 -> v4 0.000329            base, both ~zero
+Documents per-field at the 1% operating point, cov/silent, v3 -> v4:
+  vendor    1.00/0.055 -> 1.00/0.040   better       total      1.00/0.028 -> 1.00/0.022   better
+  address   1.00/0.222 -> 1.00/0.239   worse        date_iso   0.98/0.040 -> 0.97/0.047   worse
+  invoice_id 0.81/0.024 -> 0.79/0.058  worse        tax_id     0.99/0.099 -> 0.97/0.094   mixed
+  currency  0.44/0.000 -> 0.00/1.000   collapse at this operating point
+Diagnosis, as measured: the continuous per-item targets make the model abstain
+more and rank better overall -- the strict end of the curve nearly doubles
+(cov@0.5% 0.229259 -> 0.383638) and the risk-coverage AUC drops below v3's --
+but at the competition's 1% operating point the extra caution sheds more
+accepted document cells (docs cov@1% 0.006401 -> 0.004572) than the better
+ordering wins back everywhere else. The headline metric is coverage at 1%, so
+the gate keeps v3. Reported as measured; figures floor-truncated at 6
+decimals, full precision in the JSON lines and in eval-mixed4-base.txt /
+eval-mixed4-lora.txt / sft-v4-run.log.
+
+================================================================================
+ADOPTED v5 (2026-12-08): calibrated confidence targets -- the measured fix
+The v3 section above is the record of the previously adopted submission; the v4
+section is a rejected attempt. v5 changes ONLY the training-target confidences,
+on every source: each taught confidence is now the probability that the
+committed value is exactly right (custode/docs_source.py graded_confidence plus
+the per-source CONF constants of logs/tables/entity/triage). Prompt text, eval
+gold, eval items and scorer are untouched; only the assistant answer the
+adapter imitates changed. Values: logs/table/entity/triage clean extractions
+0.96-0.99 (measured 99.5-100% right on held-out seeds), printed canonical
+document values 0.90-0.95 (total printed once 0.94, pinned date 0.95), the
+annotation-rewritten vendor/address bands 0.92/0.78, invoice id 0.30-0.40 (its
+gold is anchored on an OCR-word regex the image cannot pin).
+Design evidence, measured on the v3 predictions before spending the run
+(custode/artifacts/v5-docs-ceiling.py, v5-calibration-sim.py): at the pooled 1%
+operating point 7 of the 10 accepted silent errors were documents; halving the
+document errors moves the headline 0.531420 -> 0.619990 and zeroing them to
+0.983176, so document accuracy was the real bottleneck. Simulating calibrated
+confidences (semantic priors, no eval fitting) predicted 0.721425 mean; the
+measured result is 0.669470 -- the model separates the bands less cleanly than
+the simulation assumed. Local checks before launch: pytest 10 passed, ruff delta
+clean, oracle mix.py --report cov@1%=1.000 silent=0.000.
+Corpus: massaindustries/custode-mixed-sft revision
+37d14699d30651e4789373ad87b8de3a409badf2 (3,826 rows, same values, calibrated
+confidences). SFT job: HuggingFace Jobs 6b1871516c85904311529695 (479/479 steps,
+train_loss 0.09311, 736.3 s; log sft-v5-run.log). Adapter:
+massaindustries/custode-mixed-ministral3-8b-lora-cal3 (sha
+47c996ea703553a9752b97bf079a47acbe1c967b). Eval job: HuggingFace Jobs
+6b1875086c85904311529da1 (base + adapter in one run, seeds 0/1/2;
+run-eval-mixed-v5.sh). Eval gold and scorer identical to v3's.
+Wall time from the eval job: TIMES base=929s lora=1244s total=2173s
+
+BASE    {"model": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.2718496767935004, "silent_error_at_0.5": 0.0858085808580858, "silent_error_at_0.7": 0.09517078916372203, "silent_error_at_0.9": 0.13256214676272998, "auc_risk_coverage": 0.19052025834473627, "auc_risk_coverage_committed": 0.1667020522297561, "coverage_at_0.005": 0.0001649348507339601, "coverage_at_0.01": 0.0001649348507339601, "coverage_at_0.02": 0.0001649348507339601, "coverage_at_0.05": 0.0001649348507339601, "coverage": 0.8931222167243938, "match_accuracy": 0.0, "parse_rate": 0.9773148148148149, "per_source_coverage_at_0.01": {"documents": 0.0004572473708276177, "logs": 0.01752241238793806, "tables": 0.09523809523809523, "entity": 0.9831649831649831, "triage": 0.012745098039215688}, "per_source_silent_error": {"documents": 0.480324176720482, "logs": 0.109721976301789, "tables": 0.21654040404040406, "entity": 0.0, "triage": 0.09062399361550984}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.0911660777385159, "1": 0.09328621908127209, "2": 0.1010600706713781}, "per_seed_silent_error": {"0": 0.2725183823529412, "1": 0.271488961953969, "2": 0.2715416860735911}, "per_seed_auc": {"0": 0.18518062423605922, "1": 0.1892645073108771, "2": 0.19711564348727242}, "per_seed_coverage_at_0.01": {"0": 0.0, "1": 0.0004948045522018803, "2": 0.0}, "out_dir": "/outputs/preds-mixed5-base"}
+ADAPTER {"model": "massaindustries/custode-mixed-ministral3-8b-lora-cal3", "items": 720, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.05242292336780368, "silent_error_at_0.5": 0.0006600660066006601, "silent_error_at_0.7": 0.009422850412249705, "silent_error_at_0.9": 0.021440351841671246, "auc_risk_coverage": 0.011402331436558869, "auc_risk_coverage_committed": 0.010665281281798403, "coverage_at_0.005": 0.624113475177305, "coverage_at_0.01": 0.669470559129144, "coverage_at_0.02": 0.7740392544944746, "coverage_at_0.05": 0.9820221012699983, "coverage": 0.9835065149266039, "match_accuracy": 0.0, "parse_rate": 1.0, "per_source_coverage_at_0.01": {"documents": 0.013260173754000912, "logs": 0.9963325183374083, "tables": 1.0, "entity": 1.0, "triage": 0.9990196078431373}, "per_source_silent_error": {"documents": 0.13891950604082573, "logs": 0.004482482459636637, "tables": 0.0, "entity": 0.0, "triage": 0.004881869058439517}, "source_cells": {"documents": 1260, "logs": 900, "tables": 224, "entity": 120, "triage": 480}, "per_seed_silent_error_at_0.7": {"0": 0.009893992932862191, "1": 0.009187279151943463, "2": 0.009187279151943463}, "per_seed_silent_error": {"0": 0.05591291439881247, "1": 0.04830677290836653, "2": 0.05304908279623203}, "per_seed_auc": {"0": 0.011670475926873746, "1": 0.011019713959238035, "2": 0.011516804423564826}, "per_seed_coverage_at_0.01": {"0": 0.6650173181593271, "1": 0.6709549727857497, "2": 0.6724393864423552}, "out_dir": "/outputs/preds-mixed5-lora"}
+
+HEADLINE coverage at 1% silent error:  baseline=0.000164  value=0.669470
+ADOPTED: beats the previous submission 0.530760 on the measured gate.
+  cov@1% (headline)   v3 0.530760 -> v5 0.669470            ADOPT
+  per-seed cov@1%     v3 0.531420 / 0.529935 / 0.530925
+                      v5 0.665017 / 0.670954 / 0.672439
+  cov@0.5%            v3 0.229259 -> v5 0.624113            better
+  cov@2%              v3 0.665841 -> v5 0.774039            better
+  cov@5%              v3 0.983176 -> v5 0.982022            ~par
+  risk-coverage AUC   v3 0.019792 -> v5 0.010665            better (lower)
+  silent error (all)  v3 0.045646 -> v5 0.052422            worse: more commits,
+                      more of them silent (documents coverage rose)
+  docs cov@1%         v3 0.006401 -> v5 0.013260            better, 2.07x
+  docs silent         v3 0.120773 -> v5 0.138919            worse (honest)
+  logs cov@1%         v3 0.995110 -> v5 0.996332            ~par
+  triage cov@1%       v3 1.000000 -> v5 0.999019            ~par
+  base cov@1%         v3 0.000000 -> v5 0.000164            base, both ~zero
+Diagnosis of the design (measured, custode/artifacts/v5-docs-ceiling.py and
+v5-calibration-sim.py): the v3 headline was capped by the document errors inside
+the accepted prefix (7 of 10 accepted silent errors), not by reading ability
+alone. The fix is calibration, not more features: every taught confidence now
+matches measured correctness, so the clean non-document extractions (99.5-100%
+right) sort above the harder document fields and fill the 1% budget first; the
+document fields enter in accuracy order and stop at the budget, doubling their
+coverage while their own silent rate rises honestly (more document cells are
+auto-resolved). The v4 item-level evidence attempt stays rejected above.
+Reported as measured; figures floor-truncated at 6 decimals, full precision in
+the JSON lines and in eval-mixed5-base.txt / eval-mixed5-lora.txt / sft-v5-run.log.
+
+================================================================================
+HELD-OUT SECONDARY CHECK (2026-12-09): disjoint items, same protocol
+A second evaluation, built to be outside both the training corpus and the
+official eval, scored with the same command, scorer and 3 seeds:
+massaindustries/archivist-heldout-eval, 588 items / 2416 cells (1634 decidable):
+148 documents (SROIE test rows 180-329; the official eval uses 0-179 and the SFT
+corpus the disjoint train split), 120 logs, 120 tables (eval-split rows 150-269;
+the official eval uses 0-149), 100 entity and 100 triage (generator seed 2027;
+the official eval uses 999, the SFT corpus 7). Decontamination
+(custode/heldout.py --check, report heldout-check.txt): no document-key,
+item-id or transaction-id overlap with the training split or the official eval;
+two held-out documents were near-duplicates of training rows (word-set
+Jaccard >= 0.85 AND identical gold answers: the same receipt in both official
+SROIE splits) and are excluded; the remaining overlap is merchant boilerplate
+with different printed values, and the official eval shows the same boilerplate
+overlap against the train split (max Jaccard 0.897, mean 0.388).
+Eval job: HuggingFace Jobs 6b188b46126924c4c851b88e (base + adapter, 3 seeds,
+1x H200; run-eval-heldout.sh). Wall time: TIMES base=784s lora=1069s total=1853s
+
+BASE    {"model": "mistralai/Ministral-3-8B-Instruct-2512-BF16", "items": 588, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.29129568727507305, "silent_error_at_0.5": 0.09506323949408406, "silent_error_at_0.7": 0.10518648018648019, "silent_error_at_0.9": 0.14622676206771518, "auc_risk_coverage": 0.1997612392969882, "auc_risk_coverage_committed": 0.17436564937688112, "coverage_at_0.005": 0.0008159934720522235, "coverage_at_0.01": 0.0008159934720522235, "coverage_at_0.02": 0.0008159934720522235, "coverage_at_0.05": 0.0008159934720522235, "coverage": 0.8937168502651979, "match_accuracy": 0.0, "parse_rate": 0.9801587301587302, "per_source_coverage_at_0.01": {"documents": 0.0022259321090706734, "logs": 0.008230452674897118, "tables": 0.3684210526315789, "entity": 0.8577235772357724, "triage": 0.015151515151515152}, "per_source_silent_error": {"documents": 0.5060438578407104, "logs": 0.11202679240540503, "tables": 0.19688109161793368, "entity": 0.004115226337448559, "triage": 0.10702304514459211}, "source_cells": {"documents": 1036, "logs": 720, "tables": 160, "entity": 100, "triage": 400}, "per_seed_silent_error_at_0.7": {"0": 0.10139860139860139, "1": 0.09877622377622378, "2": 0.11538461538461539}, "per_seed_silent_error": {"0": 0.2872769142199194, "1": 0.28385269121813034, "2": 0.3027574563871694}, "per_seed_auc": {"0": 0.19686792519480636, "1": 0.19571721881820128, "2": 0.20669857387795695}, "per_seed_coverage_at_0.01": {"0": 0.0, "1": 0.0018359853121175031, "2": 0.0006119951040391676}, "out_dir": "/outputs/preds-heldout-base"}
+ADAPTER {"model": "massaindustries/custode-mixed-ministral3-8b-lora-cal3", "items": 588, "seeds": [0, 1, 2], "metric": "coverage_at_1pct_silent_error", "silent_error_rate": 0.0390031789023217, "silent_error_at_0.5": 0.0, "silent_error_at_0.7": 0.00844988344988345, "silent_error_at_0.9": 0.02016768638114661, "auc_risk_coverage": 0.006999435647419954, "auc_risk_coverage_committed": 0.006556239304022247, "coverage_at_0.005": 0.6468788249694003, "coverage_at_0.01": 0.6948184414524684, "coverage_at_0.02": 0.8421052631578947, "coverage_at_0.05": 0.9865361077111383, "coverage": 0.9865361077111383, "match_accuracy": 0.0, "parse_rate": 0.9994331065759637, "per_source_coverage_at_0.01": {"documents": 0.03617139677239844, "logs": 0.9989711934156379, "tables": 1.0, "entity": 1.0, "triage": 1.0}, "per_source_silent_error": {"documents": 0.10744647786767725, "logs": 0.0, "tables": 0.0, "entity": 0.0, "triage": 0.0}, "source_cells": {"documents": 1036, "logs": 720, "tables": 160, "entity": 100, "triage": 400}, "per_seed_silent_error_at_0.7": {"0": 0.009615384615384616, "1": 0.008741258741258742, "2": 0.006993006993006993}, "per_seed_silent_error": {"0": 0.041154791154791155, "1": 0.03945745992601726, "2": 0.03639728562615669}, "per_seed_auc": {"0": 0.007526673883649771, "1": 0.007012879988323606, "2": 0.006458753070286484}, "per_seed_coverage_at_0.01": {"0": 0.6891064871481029, "1": 0.6835985312117503, "2": 0.7117503059975521}, "out_dir": "/outputs/preds-heldout-lora"}
+
+HEADLINE coverage at 1% silent error (held-out):  baseline=0.000815  value=0.694818
+  per-seed value: 0.689106 / 0.683598 / 0.711750 -> conservative lower bound 0.683598
+  cov@0.5% 0.646878 | cov@2% 0.842105 | cov@5% 0.986536 | silent (all) 0.039003
+  committed AUC 0.006556 | parse 0.999433
+  per source cov@1%: documents 0.036171, logs 0.998971, tables 1.000000,
+  entity 1.000000, triage 1.000000; documents silent 0.107446; the other four 0.000000
+The held-out check confirms the official numbers: the adapter scores 0.694818
+(official 0.669470) on items it never saw, with a per-seed lower bound of
+0.683598, and the base stays at ~zero (0.000815). This set is not part of
+`result` in the manifest (the official protocol there remains base<->adapter on
+the frozen custode-mixed-eval); it is reported as independent evidence.
+Reported as measured; floor-truncated at 6 decimals, full precision in the JSON
+lines and in eval-heldout-base.txt / eval-heldout-lora.txt.
+
+================================================================================
+MODEL COMPARISON (2026-12-09): scaling alone does not calibrate
+The untrained Ministral-3-14B-Instruct-2512-BF16 (1.75x the parameters of the
+base, same family and prompt template) was scored on the frozen official eval
+with the same command and 3 seeds: coverage@1% = 0.001814 (per-seed 0.000990 /
+0.001979 / 0.002474), silent error over commits 0.256392, documents silent
+0.479325. That is the same failure as the 8B base (coverage@1% 0.000164): a
+larger model is not better calibrated, it is only more fluently wrong. Archivist
+(8B, trained) reaches 0.669470. The gain comes from the training task and the
+calibrated confidence, not from scale.
+Job: HuggingFace Jobs 6b1897cc6c8590431152d70f (1x H200, 982 s).
+Reported as measured, floor-truncated at 6 decimals; full log eval-ministral14.txt.
+
+================================================================================
+LEAKAGE / CONTAMINATION CHECK (2026-12-09): end-to-end on the published corpus
+The published SFT corpus (massaindustries/custode-mixed-sft revision 37d14699)
+was streamed row by row (3,826 rows: 626 documents, 1,000 logs, 1,000 tables,
+600 entity, 600 triage) and its item_ids intersected with the 720 official eval
+items: zero overlap. On the generated items the checks showed zero document-key
+overlap and zero item-id overlap between the official eval and the SFT corpus;
+no official-eval document is a near-duplicate (word-set Jaccard >= 0.85) with
+identical gold of a training document. The only similarity is merchant
+boilerplate (Jaccard max 0.897, mean 0.388) -- the same overlap the held-out set
+has, where the adapter scores better (0.694818 vs 0.669470), which is the
+empirical no-overfit signal. Reports: official-eval-check.txt, leakage-check.txt.

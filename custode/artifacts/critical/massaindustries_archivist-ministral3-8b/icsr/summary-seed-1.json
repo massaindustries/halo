@@ -1,0 +1,214 @@
+{
+ "queue": "icsr",
+ "cases": 50,
+ "case_parse_rate": 1.0,
+ "case_correct": 12,
+ "case_correct_rate": 0.24,
+ "stp_at_0.001": 0.0,
+ "stp_at_0.005": 0.0,
+ "stp_at_0.01": 0.0,
+ "stp_at_0.05": 0.0,
+ "field": {
+  "coverage": 0.9388888888888889,
+  "silent_error_rate": 0.07045009784735812,
+  "parse_rate": 1.0,
+  "coverage_at_0.01": 0.009259259259259259,
+  "coverage_at_0.05": 0.29444444444444445,
+  "per_field": {
+   "case_id": {
+    "coverage": 0.0,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 0.0,
+    "coverage_at_0.01": 0.0,
+    "coverage_at_0.05": 0.0,
+    "cells": 50
+   },
+   "patient_age": {
+    "coverage": 0.9318181818181818,
+    "silent_error": 0.047619047619047616,
+    "accuracy_on_committed": 0.9523809523809523,
+    "coverage_at_0.01": 0.29545454545454547,
+    "coverage_at_0.05": 0.9318181818181818,
+    "cells": 50
+   },
+   "patient_sex": {
+    "coverage": 0.92,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.92,
+    "coverage_at_0.05": 0.92,
+    "cells": 50
+   },
+   "suspect_drug": {
+    "coverage": 1.0,
+    "silent_error": 0.12,
+    "accuracy_on_committed": 0.88,
+    "coverage_at_0.01": 0.04081632653061224,
+    "coverage_at_0.05": 0.6122448979591837,
+    "cells": 50
+   },
+   "dose": {
+    "coverage": 0.9777777777777777,
+    "silent_error": 0.022727272727272728,
+    "accuracy_on_committed": 0.9772727272727273,
+    "coverage_at_0.01": 0.8888888888888888,
+    "coverage_at_0.05": 0.9777777777777777,
+    "cells": 50
+   },
+   "dose_unit": {
+    "coverage": 0.8636363636363636,
+    "silent_error": 0.13157894736842105,
+    "accuracy_on_committed": 0.868421052631579,
+    "coverage_at_0.01": 0.045454545454545456,
+    "coverage_at_0.05": 0.045454545454545456,
+    "cells": 50
+   },
+   "indication": {
+    "coverage": 1.0,
+    "silent_error": 0.12244897959183673,
+    "accuracy_on_committed": 0.8775510204081632,
+    "coverage_at_0.01": 0.25,
+    "coverage_at_0.05": 0.25,
+    "cells": 50
+   },
+   "event_term": {
+    "coverage": 1.0,
+    "silent_error": 0.2653061224489796,
+    "accuracy_on_committed": 0.7346938775510204,
+    "coverage_at_0.01": 0.0,
+    "coverage_at_0.05": 0.0,
+    "cells": 50
+   },
+   "onset_date": {
+    "coverage": 0.9574468085106383,
+    "silent_error": 0.022222222222222223,
+    "accuracy_on_committed": 0.9777777777777777,
+    "coverage_at_0.01": 0.3829787234042553,
+    "coverage_at_0.05": 0.9574468085106383,
+    "cells": 50
+   },
+   "seriousness": {
+    "coverage": 1.0,
+    "silent_error": 0.02,
+    "accuracy_on_committed": 0.98,
+    "coverage_at_0.01": 0.78,
+    "coverage_at_0.05": 1.0,
+    "cells": 50
+   },
+   "seriousness_criteria": {
+    "coverage": 1.0,
+    "silent_error": 0.02,
+    "accuracy_on_committed": 0.98,
+    "coverage_at_0.01": 0.88,
+    "coverage_at_0.05": 1.0,
+    "cells": 50
+   },
+   "reporter_type": {
+    "coverage": 0.96,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.96,
+    "coverage_at_0.05": 0.96,
+    "cells": 50
+   }
+  },
+  "per_scenario": {
+   "icsr": {
+    "coverage": 0.9388888888888889,
+    "silent_error": 0.07045009784735812,
+    "accuracy_on_committed": 0.9295499021526419,
+    "coverage_at_0.01": 0.009259259259259259,
+    "coverage_at_0.05": 0.29444444444444445,
+    "cells": 600
+   }
+  }
+ },
+ "per_tag": {
+  "clean_narrative": {
+   "cases": 10,
+   "correct": 4,
+   "rate": 0.4
+  },
+  "clean_structured": {
+   "cases": 12,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "misclassified_document": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "clean_multipage": {
+   "cases": 7,
+   "correct": 4,
+   "rate": 0.5714285714285714
+  },
+  "lookalike_patient": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "ambiguous_unit": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "missing_page": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "duplicate_copy": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "nested_fax": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "superseded_document": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "handwriting": {
+   "cases": 2,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "unusual_valid_format": {
+   "cases": 2,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "adjacent_digit": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "conflicting_sources": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "similar_id": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "absent_field": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "compound": {
+   "cases": 6,
+   "correct": 0,
+   "rate": 0.0
+  }
+ },
+ "seconds": 305.3
+}

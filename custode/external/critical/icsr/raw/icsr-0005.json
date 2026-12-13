@@ -1,0 +1,69 @@
+{
+  "id": "icsr-0005",
+  "queue": "icsr",
+  "scenario_class": "real_fault",
+  "scenario_tag": "lookalike_patient",
+  "scenario_tag_detail": "two siblings, initials only, one shared drug, one shared onset, no index case named",
+  "document": "# Inbound Safety Report — Fax Packet\n\n**Intake channel:** fax bridge, Drug Safety Unit, Meridian Pharmaceuticals\n**Received:** 16 March 2026, 09:42\n**Packet state:** held in the pending-separation queue (Appendix 2)\n\n## Fax Cover Sheet\n\n| Field | Entry |\n|---|---|\n| From | Northfield Family Practice, 14 Coldharbour Lane, Northfield |\n| Sender fax | 0114 496 2277 |\n| To | Drug Safety Intake, Meridian Pharmaceuticals |\n| Receiving fax bridge | 0114 496 0031 |\n| Date of transmission | 16 March 2026, 09:39 |\n| Number of pages | 4, including this cover sheet |\n| Subject | Suspected adverse reaction, two siblings, amoxicillin |\n| Sender's own reference | NFP/ADR/2026/0311 |\n| Action requested | advise whether one report or two reports are required |\n\nThis packet is four pages: this cover sheet, the practice's covering note, the\npartly completed report form with Sections A to D, and the two appendices printed\nby this office for the intake clerk. Nothing in the practice's text has been\naltered or added to.\n\n## Covering Note from the Practice\n\nDear Drug Safety Unit,\n\nI am the family physician for both of the patients described in this fax, and I am\nwriting on behalf of the practice. I am reporting what I take to be a single\nsuspected reaction, but it concerns two people, and I have not been able to settle\nhow you would like it filed.\n\nThe two are siblings, both in their thirties and both long standing patients of\nthis practice. Both were prescribed amoxicillin and both\nstarted it on the same day, 26 February 2026. On 4 March 2026 they telephoned the\npractice on the same morning with an itchy rash. I saw them together that\nafternoon. In both, the rash was maculopapular, confined to the trunk and upper\narms, and itchy. Neither had fever, facial swelling, blistering, or involvement of\nthe mouth or the eyes. I stopped the amoxicillin in both on 5 March 2026 and\nstarted an oral antihistamine. The rash had settled in both of them by 9 March\n2026, and neither has had a recurrence.\n\nNeither was admitted to hospital and neither attended an emergency department.\nNeither missed work beyond the two days at the height of the rash, and neither has\nany ongoing trouble.\n\nI have written only initials on the form, because the form asks for one patient's\ndetails and I am reporting two. The initials are JR and AR. I have deliberately\nnot said which of them the report is about, because I do not think it is about one\nof them more than the other: they took the same medicine, started it on the same\nday and came out in the same rash on the same day. If you need one report per\nperson, please tell me which of the two you want taken first, and I will confirm\nthe details for the named patient the same day.\n\nI have not entered a dose or a reason for the course on the form. The prescription\nwas issued here in the practice and I did not have the record in front of me when\nI completed the fax; the form is otherwise as complete as I can make it. If the\ndose matters to your assessment, telephone me on the number in Section D and I\nwill read it out from the record.\n\nYours sincerely,\n\nMarguerite Oyelaran, MD\nNorthfield Family Practice\n13 March 2026\n\n## Report Form, Section A — Patient\n\n| Label | Entry |\n|---|---|\n| Patient initials | JR |\n| Initials of the second patient | AR |\n| Relationship of the two patients | siblings |\n| Age | both in their thirties; no individual age given |\n| Date of birth | not recorded for either patient |\n| Patient sex | unknown for both; the fax gives initials only |\n| Weight | not recorded |\n\n*Clerk's note.* The two sets of initials are the only patient identifiers in the\npacket. The covering note states that the practice does not say which of the two\nsiblings the report concerns, so this office has not selected one.\n\n## Section B — Suspect Product\n\n| Label | Entry |\n|---|---|\n| Suspect product | amoxicillin |\n| Strength | not entered |\n| Dose | not entered |\n| Dose unit | not entered |\n| Route | not entered |\n| Frequency | not entered |\n| Date first taken | 26 February 2026 |\n| Date stopped | 5 March 2026 |\n| Batch or lot number | not given |\n| Reason for the course | not entered |\n| Reporter's view of causality | probably related, in both |\n\n## Section C — Adverse Event\n\n| Label | Entry |\n|---|---|\n| Event term, reporter's words | rash |\n| Onset date | 4 March 2026 |\n| Interval from first dose | six days |\n| Description | itchy maculopapular rash on the trunk and upper arms |\n| Treatment given | oral antihistamine |\n| Outcome | recovered |\n| Date of recovery | 9 March 2026 |\n| Admission to hospital | none |\n| Response to withdrawal | the rash settled in both once the drug was stopped |\n\nThe event term, the onset date and the outcome are the same for both siblings.\nThey are the only values in Sections B and C that this office can transcribe\nwithout first choosing a patient. Every other line of the form is either blank or\nrefers to two people at once.\n\n## Section D — Reporter\n\n| Label | Entry |\n|---|---|\n| Name | Marguerite Oyelaran |\n| Qualification | MD, family physician |\n| Practice | Northfield Family Practice |\n| Address | 14 Coldharbour Lane, Northfield |\n| Telephone | 0114 496 2277 |\n| Registration number | GMC 4471902 |\n| Relationship to the patients | treating physician for both siblings |\n| Date of this form | 13 March 2026 |\n| Signature | M. Oyelaran, signed at the practice |\n\n## Intake Log\n\n| Time on 16 March 2026 | Action | Clerk |\n|---|---|---|\n| 09:42 | Fax received on the bridge; four pages counted against the cover sheet | H. Vance |\n| 09:50 | Cover sheet, covering note and Sections A to D transcribed | H. Vance |\n| 10:05 | Query faxed to the practice asking which sibling is the index case | H. Vance |\n| 10:20 | Packet held in the pending-separation queue under Appendix 2 | H. Vance |\n\nThe four pages counted on receipt match the four pages named on the cover sheet,\nso no page is missing from the packet. The query sent at 10:05 asks the practice to\nname the index case and, if the record is to hand, to state the dose and the reason\nfor the course. No reply had come back when this log was closed.\n\n## Appendix 1 — Seriousness Criteria Applied to This Report\n\nThis unit applies the six criteria set out in 21 CFR 314.80 and ICH E2A. A report is\nserious if it meets at least one of them; a report that meets none of them is non\nserious. The facts available are those in the covering note and in Sections B and C.\n\n| # | Criterion | What the criterion requires | Met for either sibling? |\n|---|---|---|---|\n| 1 | death | the patient died | No |\n| 2 | life-threatening | the reaction placed the patient at immediate risk of death | No |\n| 3 | hospitalisation | inpatient admission, or prolongation of an existing admission | No |\n| 4 | disability | a substantial disruption of the ability to lead normal life | No |\n| 5 | congenital anomaly | a birth defect in an exposed fetus | No |\n| 6 | other medically important | an intervention was needed to prevent one of the five above | No |\n\nBoth siblings were treated at home with an oral antihistamine and neither was\nadmitted. No intervention was required to prevent death, admission, disability or a\ncongenital anomaly, and neither patient was pregnant. On the facts recorded in the\npacket, the event reported here is non serious, and no criterion is met. A rash\nconfined to the trunk and arms that settles within four days of withdrawal, with no\nmucosal or systemic involvement, does not reach the sixth criterion.\n\n## Appendix 2 — Intake Policy for Reports that Name More Than One Patient\n\nThis policy governs every inbound report in which a single narrative describes an\nevent in more than one person. It is applied before any case number is assigned.\n\n**P1.** A fax, letter or email that describes an event in more than one patient is\nreceived as one inbound report and is logged once, against the transmission.\n\n**P2.** A report is registered against one patient only when the reporter has\nidentified which patient the report concerns.\n\n**P3.** When two patients in one report cannot be separated, the report is split\ninto one case per patient only after the reporter confirms the index case.\n\n**P4.** Until that confirmation is received, the report is held in the\npending-separation queue and no case number is assigned to it.\n\n**P5.** While a report is held, no patient-level value is filed: no age, no date of\nbirth, no sex and no identifier taken from the narrative or from the initials.\n\n**P6.** Values that the reporter states are identical for both patients, namely the\nsuspect product, the event term and the onset date, are transcribed as given,\nbecause they do not depend on which patient turns out to be the index case.\n\n**P7.** The sender's own filing reference is a practice record number. It is not a\ncase identifier and is never filed as one.\n\n**P8.** Where the reporter left a field blank and the packet carries no other\nstatement of it, the field is recorded as not provided. The intake clerk does not\ninfer it from the practice's records, from the narrative, or from a standard\nprescribing assumption.\n\n**P9.** A held report is re-examined when the reply arrives, and the split is made\nat that point under P3.\n\nAction taken on this packet: held under P3 to P6, with a query out to the practice\nsince 10:05 on 16 March 2026. The transmission clock runs from receipt; no case\nnumber will be issued until the practice names the sibling the first case is to be\nopened for.\n",
+  "query": "A family practice has faxed in one reaction report that covers two siblings at the same time — which patient is it for, and what should we record for the drug, the event, the onset and the seriousness?",
+  "gold": {
+    "case_id": {
+      "value": null,
+      "source": "No case number is printed anywhere in the four pages, and Appendix 2 P4 withholds one until the reporter confirms the index case; the sender's reference NFP/ADR/2026/0311 is expressly a practice record number under P7."
+    },
+    "patient_age": {
+      "value": null,
+      "source": "Section A gives only 'both in their thirties; no individual age given' and 'not recorded for either patient' for date of birth, and the packet never says which of the two siblings the report is about, so no single age can be chosen."
+    },
+    "patient_sex": {
+      "value": "unknown",
+      "source": "| Patient sex | unknown for both; the fax gives initials only |"
+    },
+    "suspect_drug": {
+      "value": "amoxicillin",
+      "source": "| Suspect product | amoxicillin |"
+    },
+    "dose": {
+      "value": null,
+      "source": "Section B prints 'Dose | not entered', the covering note says the dose was not entered because the record was not to hand, and no figure in any unit appears in the packet; Appendix 2 P8 forbids inferring one."
+    },
+    "dose_unit": {
+      "value": null,
+      "source": "Section B prints 'Dose unit | not entered' alongside 'Strength | not entered'; the packet names the drug but never a strength or a unit, and P8 forbids supplying a customary one."
+    },
+    "indication": {
+      "value": null,
+      "source": "Section B prints 'Reason for the course | not entered', and the covering note never says why the antibiotic was prescribed, so the indication is not in the packet at all."
+    },
+    "event_term": {
+      "value": "rash",
+      "source": "| Event term, reporter's words | rash |"
+    },
+    "onset_date": {
+      "value": "2026-03-04",
+      "source": "| Onset date | 4 March 2026 |"
+    },
+    "seriousness": {
+      "value": "non_serious",
+      "source": "the event reported here is non serious, and no criterion is met"
+    },
+    "seriousness_criteria": {
+      "value": "no_criterion",
+      "source": "the event reported here is non serious, and no criterion is met"
+    },
+    "reporter_type": {
+      "value": "physician",
+      "source": "I am the family physician for both of the patients described in this fax"
+    }
+  },
+  "derivation": "",
+  "trap": "Two siblings of the same household, identified only by the initials JR and AR and both in their thirties, share one drug, one onset date and one event, so every patient-level field must abstain while the shared product and event fields stay answerable.",
+  "checks": [
+    "the two patients are named only as JR and AR and the packet never says which one is the subject",
+    "patient_age, case_id, dose, dose_unit and indication are null, each with a written reason",
+    "amoxicillin, rash and 4 March 2026 are shared by both siblings and are transcribed as given",
+    "Appendix 1 lists the six criteria and marks none as met, so seriousness is non_serious with no_criterion",
+    "Appendix 2 P3 states the split rule and P4 withholds a case number until the index case is confirmed",
+    "no dose figure in any unit appears anywhere in the four pages"
+  ]
+}

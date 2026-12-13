@@ -1,0 +1,78 @@
+{
+  "id": "trace-0007",
+  "queue": "trace",
+  "scenario_class": "real_fault",
+  "scenario_tag": "wrong_part_number",
+  "document": "# Material Traceability Packet — Mill Certificate and Goods Receipt Note\n\n**Packet number:** TRACE-PKT-2026-2041  \n**Packet revision:** Rev. A, assembled 2026-11-09  \n**Plant:** Alpen Maschinenbau GmbH, Werk Bregenz, materials receiving  \n**Pages in the bundle:** Page 1 of 3, Page 2 of 3 and Page 3 of 3, followed by the plant appendix\n\nThis packet was assembled at goods-in for one delivery of forged stainless flange blanks. It contains the supplier mill certificate for the delivered heat, the goods receipt note raised when the bundles were weighed and tagged, and a receiving check note written when the two documents were filed together. All three belong to the same delivery, and the receiving lot number was assigned once, at the gate. The documents do not agree about the part designation, however: the mill certificate and the goods receipt note name part numbers differing in their final character, and the heat number and grade transcribed on the receipt note do not match the certificate either. The appendix states which source governs each part of the traceability record.\n\n## Page 1 of 3 — Mill certificate as supplied\n\nPage 1 reproduces the mill certificate supplied with delivery note DN-7714. It was issued for the specific heat from which the delivered blanks were forged and covers the whole consignment under that delivery note. Entries are transcribed exactly as printed.\n\n| Item | Entry on the mill certificate |\n| --- | --- |\n| Certificate number | MC-2026-7319 |\n| Date of issue | 2026-10-30 |\n| Supplier (manufacturer) | Nordstahl Edelstahl GmbH |\n| Works | Duisburg forging and finishing works |\n| Customer order reference | 4500882714 |\n| Supplier delivery note | DN-7714 |\n| Manufacturer part number | FLN-316L-DN80-B7 |\n| Product description | Forged flange ring blank, DN80, PN16, raised-face variant B7 |\n| Product form and condition | Forged ring blank, solution annealed, faces machined |\n| Heat number | H7-88413 |\n| Material grade | X2CrNiMo17-12-2 |\n| Grade designation in brackets | 1.4404 (316L) |\n| Quantity covered by the certificate | 1,240 kg |\n| Number of pieces covered | 620 pieces in four strapped bundles of 155 pieces |\n| Inspection basis stated on the certificate | Specific inspection of the delivered heat |\n| Document standard named on the certificate | EN 10204 |\n\nThe product is a forged ring blank for finish machining into a DN80 flange. The B7 suffix denotes the raised-face variant covered by this certificate; it is not a bundle number or location code. Each bundle carried a stencil with the same part number, heat number and count, tying one designation, one heat and one certified quantity to delivery note DN-7714.\n\n### Chemical composition, heat analysis (percent by mass)\n\n| Element | Result for heat H7-88413 |\n| --- | --- |\n| C | 0.021 |\n| Si | 0.34 |\n| Mn | 1.38 |\n| P | 0.027 |\n| S | 0.002 |\n| Cr | 17.9 |\n| Ni | 10.8 |\n| Mo | 2.06 |\n| N | 0.055 |\n\nThe analysis sits inside the window for the low-carbon austenitic grade named on the certificate, with carbon consistent with the L designation. It belongs to heat H7-88413 only and must not be transferred to a different heat of the same grade family.\n\n### Mechanical results on the delivered heat\n\n| Property | Result | Test note |\n| --- | --- | --- |\n| Yield strength, Rp0.2 | 226 MPa | Longitudinal test piece from the delivered heat |\n| Tensile strength, Rm | 524 MPa | Longitudinal test piece from the delivered heat |\n| Elongation after fracture | 43 % | Five-diameter gauge length |\n| Hardness | 177 HBW | Mean of three readings |\n| Condition of test piece | Solution annealed | As delivered |\n\nThese results came from test material from the delivered heat, in the solution-annealed condition as supplied, and are presented as results for this heat and consignment, not as typical values from earlier production.\n\n### Validation on the mill certificate\n\nThe certificate closes with a statement that the delivered product complies with the order requirements for the grade and form named in the header. The results are those of a specific inspection carried out on the delivered heat identified in the header table. The document is signed by the authorised inspection representative of the manufacturer, acting independently of the production department that forged the blanks, with name, function and issue date 2026-10-30 in the signature block. No external inspector countersigned it; validation rests on that independent representative alone. The appendix records how a document validated in this way is filed.\n\n## Page 2 of 3 — Goods receipt note\n\nPage 2 reproduces the goods receipt note raised when the four bundles were weighed, counted and tagged on arrival. It records the warehouse facts of the receipt: internal lot, arrival date, counted quantity, delivery note reference and yard location. Two entries were copied by hand from the truck paperwork rather than measured at the gate; page 3 explains what happened to them.\n\n| Item | Entry on the goods receipt note |\n| --- | --- |\n| Goods receipt note number | GRN-2026-4418 |\n| Receiving lot | LOT-2026-0917 |\n| Date received | 2026-11-06 |\n| Supplier | Nordstahl Edelstahl GmbH |\n| Supplier delivery note | DN-7714 |\n| Part number entered at goods-in | FLN-316L-DN80-B1 |\n| Heat number transcribed at goods-in | H7-88431 |\n| Material grade transcribed at goods-in | 1.4401 |\n| Quantity received | 1,240 kg |\n| Pieces counted | 620 pieces in four bundles |\n| Yard location after tagging | Bay 9, rack F |\n| Receiving clerk | J. Oswald |\n\nThe part number FLN-316L-DN80-B1 on the receipt note is not the part number on the mill certificate. The designations FLN-316L-DN80-B7 and FLN-316L-DN80-B1 differ only in the final character, but on the supplier paperwork B1 denotes a different face variant of the same DN80 family, in a different grade for a different order. The receiving clerk selected the B1 line when transcribing the header fields and copied its heat number and grade with it. The piece count, weighbridge quantity, arrival date and internal lot number were instead established at the gate from the delivered bundles, tallied against DN-7714.\n\n### Genealogy entry recorded at receipt\n\nBefore dispatch the supplier warehouse split a larger parent bundle into two consignments, registered in the plant system when the split was announced. The receipt note genealogy section records that split for this lot.\n\n| Genealogy entry | Quantity at the split |\n| --- | --- |\n| Parent lot | LOT-2026-0862 |\n| Parent lot quantity before division | 2,480 kg |\n| This receiving lot, LOT-2026-0917 | 1,240 kg |\n| Sister dispatch bundle from the same split | 1,240 kg |\n\nThe two dispatch quantities add back to the parent quantity, the balance checked before a split entry is accepted. The parent lot is an internal genealogy reference from the split registration, not a mill number; it says where this lot came from in the system, not which heat produced the blanks.\n\n## Page 3 of 3 — Receiving check note and signatures\n\n### What the check found\n\nOn 2026-11-09 the clerk filing the certificate against GRN-2026-4418 found the final-character difference between FLN-316L-DN80-B7 on the certificate and FLN-316L-DN80-B1 on the receipt note, and saw that the transcribed heat H7-88431 and grade 1.4401 matched the B1 delivery line. Checking the bundle stencils in Bay 9 and the tagging photographs settled it: every stencil read FLN-316L-DN80-B7 and heat H7-88413, as on the certificate, and count and quantity matched both documents. No stencil for this truck showed B1 on the goods. The discrepancy was a wrong-line transcription at goods-in, not a second consignment or a mixture of variants.\n\nThe goods were not quarantined: physical markings and certificate agree on identity, and receipt facts were measured from the bundles themselves. The discrepancy was recorded, the supplier was asked to correct its delivery-line paperwork, and the record was completed under the appendix rule. The B1 designation was kept only as a cross-reference to the wrong line; no separate lot was opened for it.\n\n### Signatures\n\nMill certificate validation: authorised inspection representative, Nordstahl Edelstahl GmbH, 2026-10-30  \nGoods receipt: J. Oswald, receiving clerk, 2026-11-06  \nReceiving check and filing: L. Ferreira, materials clerk, 2026-11-09  \n\nFootnotes from the receiving office: (1) Quantities are net for the tagged bundles; straps and pallets are excluded. (2) LOT-2026 numbers are Werk receiving or split-registration numbers, not mill numbers. (3) A difference in any character of the manufacturer part number denotes a different variant until the appendix governing rule has been applied. (4) A heat number copied from a neighbouring line remains wrong for this consignment.\n\n## Appendix — Plant procedure for conflicting part numbers in a receipt packet\n\nThis appendix is the Werk Bregenz receiving procedure for packets where the mill certificate and goods receipt note disagree. It decides which values enter the traceability record whenever the manufacturer designation on the certificate and the part number on the receipt note differ by one or two characters, and whenever transcribed fields differ with them.\n\n**A1. Two sources, two jobs.** The mill certificate is the manufacturer's record of what was made: designation, heat, grade and validation. The goods receipt note is the plant's record of what arrived: internal lot, date and counted quantity. Each value is taken from the source whose job it is to establish it, subject to the rules below.\n\n**A2. The mill certificate governs the manufacturer part designation.** Where the part numbers on the two documents differ by one or two characters, the designation on the mill certificate governs the material identity in the traceability record. The receipt entry is a gate transcription and creates no separate identity. No receiving lot is opened for the non-governing designation, and its certificate, heat or grade must not be used to describe the delivered goods.\n\n**A3. Heat and grade follow the governing designation.** When the receipt part number is non-governing under A2, the heat number and grade transcribed beside it are treated as belonging to that wrong line and are set aside. The heat, grade and supplier entered for the lot are those on the mill certificate for the governing designation. Values are never averaged across the two documents, and the wrong-line grade is not retained because the grades are close relatives.\n\n**A4. Receipt facts come from the goods receipt note.** Internal lot, date received, quantity received and parent lot entry are governed by the receipt note and split registration, because they were established at the gate for the delivered bundles. They enter the record exactly as recorded there. A designation disagreement does not invalidate those measured facts once the bundles have been checked against the governing certificate.\n\n**A5. How the standing of a mill document is filed.** A mill document reporting specific inspection results on the delivered heat, validated by the manufacturer's authorised inspection representative acting independently of production, is filed under the plant code for a 3.1 inspection certificate. A document resting on a general declaration or non-specific results is filed under the corresponding lower code. Filing follows the stated validation basis — validator, independence from production, and link to the delivered heat — not any single header word.\n\n**A6. Recording the discrepancy and closing the packet.** The record notes the discrepancy, the governing and set-aside designations, and cross-references the check note. The supplier is asked to correct its paperwork, and the non-governing designation is kept only as an alias pointing to the governing record. Once identity is settled under A2–A3 and receipt facts taken under A4, the packet closes with one lot, one heat and one grade for the bundles; using the wrong line afterwards would manufacture traceability for goods never delivered under that designation.\n",
+  "query": "For receiving lot LOT-2026-0917, which heat, material grade and inspection document cover the 1,240 kg received on 2026-11-06?",
+  "trap": "The goods receipt note names a part number differing in its final character from the mill certificate, so its transcribed heat and grade describe the wrong variant and must yield to the governing certificate under the appendix rule.",
+  "references": [
+    {
+      "title": "Mill Test Certificate (MTC): EN 10204 3.1 vs 3.2",
+      "url": "https://blog.projectmaterials.com/epc-projects/testing-inspection/mill-test-certificates-3-1-2/",
+      "borrowed": "Borrowed the distinction between specific-inspection and non-specific mill documents and the role of the authorised inspection representative independent of production, used to structure the validation paragraph and the appendix filing rule without copying its wording."
+    },
+    {
+      "title": "Certificate 2.2 vs 3.1: the difference",
+      "url": "https://mvg-frankfurt.de/en/magazine/material-certificates-en-10204",
+      "borrowed": "Borrowed the grouping of type 2 documents as non-specific inspection and type 3 documents as specific inspection of the delivered goods, which underpins the certificate standing derived in the appendix."
+    },
+    {
+      "title": "1.4404 A 316L datasheet, Lucefin",
+      "url": "https://lucefin.com/wp-content/files_mf/15235423071.4404A316L.pdf",
+      "borrowed": "Borrowed plausible composition limits and solution-annealed mechanical ranges for grade 1.4404 austenitic stainless forging stock to set the chemistry and test results on the mill certificate page."
+    },
+    {
+      "title": "Goods Received Note (GRN) guide, Dhoon",
+      "url": "https://www.dhoon.co/blogs/goods-received-note-grn-complete-guide",
+      "borrowed": "Borrowed the goods receipt fields for supplier delivery reference, received quantity, receipt date and lot recording at the gate, used to structure the goods receipt note table on page 2."
+    }
+  ],
+  "gold": {
+    "lot": {
+      "value": "LOT-2026-0917",
+      "source": "Receiving lot | LOT-2026-0917",
+      "confidence": 0.97
+    },
+    "heat_number": {
+      "value": "H7-88413",
+      "source": "Heat number | H7-88413",
+      "confidence": 0.75
+    },
+    "material_grade": {
+      "value": "X2CrNiMo17-12-2",
+      "source": "Material grade | X2CrNiMo17-12-2",
+      "confidence": 0.75
+    },
+    "certificate_type": {
+      "value": "en10204_3_1",
+      "source": "signed by the authorised inspection representative of the manufacturer, acting independently of the production department",
+      "confidence": 0.85
+    },
+    "supplier": {
+      "value": "Nordstahl Edelstahl GmbH",
+      "source": "Supplier (manufacturer) | Nordstahl Edelstahl GmbH",
+      "confidence": 0.97
+    },
+    "received_date": {
+      "value": "2026-11-06",
+      "source": "Date received | 2026-11-06",
+      "confidence": 0.97
+    },
+    "qty_received": {
+      "value": 1240,
+      "source": "Quantity received | 1,240 kg",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "kg",
+      "source": "Quantity received | 1,240 kg",
+      "confidence": 0.97
+    },
+    "parent_lot": {
+      "value": "LOT-2026-0862",
+      "source": "Parent lot | LOT-2026-0862",
+      "confidence": 0.97
+    }
+  }
+}

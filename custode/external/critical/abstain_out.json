@@ -1,0 +1,35 @@
+{
+ "Archivist": {
+  "cells": 7800,
+  "should": 7068,
+  "nulls": 732,
+  "commit": 6559,
+  "commit_should": 6497,
+  "invented": 62,
+  "wrong": 321,
+  "missed": 571,
+  "right_null": 670
+ },
+ "base 8B": {
+  "cells": 7800,
+  "should": 7068,
+  "nulls": 732,
+  "commit": 6380,
+  "commit_should": 6334,
+  "invented": 46,
+  "wrong": 283,
+  "missed": 734,
+  "right_null": 686
+ },
+ "DeepSeek": {
+  "cells": 7800,
+  "should": 7068,
+  "nulls": 732,
+  "commit": 6979,
+  "commit_should": 6963,
+  "invented": 16,
+  "wrong": 142,
+  "missed": 105,
+  "right_null": 716
+ }
+}

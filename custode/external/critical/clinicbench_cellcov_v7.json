@@ -1,0 +1,67 @@
+{
+ "v6": {
+  "cases": 300,
+  "case_runs": 18,
+  "cells": 7800,
+  "decidable_cells": 7068,
+  "commits": 6559,
+  "commit_rate": 0.928,
+  "wrong_or_invented_of_commits": 0.0584,
+  "coverage_at_0.005": 0.0008,
+  "coverage_at_0.01": 0.0008,
+  "coverage_at_0.02": 0.0008,
+  "coverage_at_0.05": 0.7716
+ },
+ "v7": {
+  "cases": 300,
+  "case_runs": 18,
+  "cells": 7800,
+  "decidable_cells": 7068,
+  "commits": 7209,
+  "commit_rate": 1.0199,
+  "wrong_or_invented_of_commits": 0.0706,
+  "coverage_at_0.005": 0.0035,
+  "coverage_at_0.01": 0.0035,
+  "coverage_at_0.02": 0.0661,
+  "coverage_at_0.05": 0.3018
+ },
+ "v7b": {
+  "cases": 300,
+  "case_runs": 18,
+  "cells": 7800,
+  "decidable_cells": 7068,
+  "commits": 7153,
+  "commit_rate": 1.012,
+  "wrong_or_invented_of_commits": 0.086,
+  "coverage_at_0.005": 0.0035,
+  "coverage_at_0.01": 0.0035,
+  "coverage_at_0.02": 0.1845,
+  "coverage_at_0.05": 0.2228
+ },
+ "base": {
+  "cases": 300,
+  "case_runs": 18,
+  "cells": 7800,
+  "decidable_cells": 7068,
+  "commits": 6380,
+  "commit_rate": 0.9027,
+  "wrong_or_invented_of_commits": 0.0516,
+  "coverage_at_0.005": 0.0001,
+  "coverage_at_0.01": 0.0001,
+  "coverage_at_0.02": 0.0437,
+  "coverage_at_0.05": 0.8942
+ },
+ "DeepSeek": {
+  "cases": 300,
+  "case_runs": 18,
+  "cells": 7800,
+  "decidable_cells": 7068,
+  "commits": 6979,
+  "commit_rate": 0.9874,
+  "wrong_or_invented_of_commits": 0.0226,
+  "coverage_at_0.005": 0.0631,
+  "coverage_at_0.01": 0.5723,
+  "coverage_at_0.02": 0.966,
+  "coverage_at_0.05": 0.9851
+ }
+}

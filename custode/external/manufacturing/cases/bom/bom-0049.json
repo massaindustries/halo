@@ -1,0 +1,78 @@
+{
+  "id": "bom-0049",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "document": "# Kestrel Fluid Systems - engineering change packet\n\nPacket ECN-2026-318, issued 2026-12-04 by Document Control, Brno. Page 1 of 3 to Page 3 of 3. Distribution: Planning, Purchasing, Quality, Assembly Cell 4, Configuration Management.\n\nColleagues,\n\nThis packet sends one engineering change notice with the bill extract carrying it into production: one affected assembly, one bill line, one effectivity date. Planning kits from the extract; Purchasing, Quality and the assembly cell use the notice for the reason and the release rule. The appendix is the Brno procedure for reading the packet, booking it in the ERP and categorising it.\n\nThe change touches the clamp segments holding the diaphragm of a sanitary dosing pump head. Customers reported staining and pitting along the segment edges after repeated caustic washdowns, although the segments still sat flat and dosing stayed in band. Engineering strengthened the blank specification and left the outline alone, so the revised segment stays interchangeable and delivered heads need no retrofit.\n\nSections 3 and 4 and the appendix record the findings, signatures and categorisation reasoning.\n\n## 1. The assembly and the bill of materials extract\n\nAssembly PMP-7714-03 is the pump head subassembly for the sanitary diaphragm dosing pump built at Brno. Assembly revision Rev C is the revision printed below, taken from PLM on 2026-11-27. The extract lists level one components only, at the quantity fitted to one parent assembly.\n\n| Find | Component part number | Description | Qty per assembly | UOM | Material grade | Finish | Notes |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 10 | HSG-3021-01 | Pump head housing | 1 | ea | Cast stainless CF8M | machined | Made in-house |\n| 20 | DIA-4471-02 | Diaphragm membrane | 1 | pc | PTFE, virgin grade | moulded | At housing joint |\n| 30 | SEG-2098-17 | Diaphragm clamp segment | 6 | ea | 1.4404 / 316L stainless steel | electropolished, Ra 0.4 um | Affected by ECN-2026-318 |\n| 40 | VLV-5520-09 | Valve plate | 2 | ea | Ceramic, alumina 99.5% | lapped | Supplier finished |\n| 50 | GSK-3108-04 | Housing joint gasket | 1 | ea | EPDM elastomer | moulded | Single use |\n| 60 | BLT-8812-22 | Housing bolt set | 8 | ea | Property class 10.9 steel | zinc flake coated | Torque controlled |\n| 70 | LBL-1906-31 | Rating label | 1 | pc | Polyester film | printed | Adhesive backing |\n\nThe affected line is Find 30, the clamp segment, and section 2 alters that line only. A kit multiplies the bill quantity by the assemblies on the order, then applies scrap allowance separately; that allowance is never added to the bill quantity.\n\nNo other line moves, and the revised segment sits in the same pockets on the same diaphragm land, so the notice describes a specification revision, not a redesign.\n\n## 2. Engineering change notice ECN-2026-318\n\nThe notice was raised on 2026-11-16 after the service reports reached Engineering through Quality. The request was narrow: strengthen the blank against washdown staining, keep the segment interchangeable, and keep every mating face where the drawing puts it. Moving a land or touching rated duty would have followed a different approval route.\n\n| Item | Detail recorded on the notice |\n| --- | --- |\n| ECN number | ECN-2026-318 |\n| Reason for change | Staining and shallow pitting on clamp segments after caustic washdown |\n| Assembly affected | Pump head subassembly, current released revision |\n| Affected bill line | Find 30, diaphragm clamp segment |\n| Description of change | Material specification revised on the affected bill line. Segment outline, mating faces, land width and tightening sequence remain as released. |\n| Effectivity | Work orders released on or after 2027-03-02 use the current released revision |\n| Stock and work in progress | Finished pump heads need no rework. Earlier orders keep the earlier issue. |\n| Approvals | Collected in section 4 |\n\nRead effectivity as a release rule, not a picking rule. An order released on or after the printed date follows the current released revision even if assembly starts later. An earlier order keeps its earlier issue and picked kit. Purchasing has stopped ordering the former blank for new work.\n\n## 3. Impact review\n\nEngineering, Quality and Manufacturing completed this review before section 4 was signed. Test each row against the appendix categorisation table.\n\n| Review area | Finding recorded for ECN-2026-318 |\n| --- | --- |\n| Form, fit and function at the customer interface | No change. Envelope, mating faces and rated duty are unchanged, the segment stays interchangeable, and no customer-approved document is altered. |\n| Safety and regulatory characteristics | No effect. The segment is not a safety device and carries no regulatory marking. |\n| Mating dimensions, envelope and rating | No change. Outline, land width, envelope, connections and rated duty stay within drawing limits. |\n| Customer approval or notification | Not required. The customer specification covers interface dimensions and rated duty only, and neither is altered. |\n| Interchangeability and retrofit | Fully interchangeable with delivered segments. No retrofit required. |\n| Validation and qualification | Internal checks only: dimensional inspection, washdown coupons and torque retention, all in-house. No customer-witnessed test or new qualification programme. |\n| Physical product definition | Yes, changed. Segment material specification changes, with identity, certification and stock segregation. Not documentation only. |\n\nValidation stayed in-house because the sealing geometry did not move: bench dimensional checks, washdown coupons of the revised blank, and torque retention checks. The sheets are filed with the notice for audit.\n\nFinished pump heads are not recalled, and segments kitted for earlier orders stay on those orders. Remaining former blank stock must stay identified by certification so it is not issued to new work.\n\n## 4. Approvals\n\nSignatures were collected between 2026-11-16 and 2026-12-04. The earlier signatures record concurrence from the functions owning the findings in section 3. The closing signature authorises Document Control to release the packet to Planning and Purchasing, and until it existed the notice was only a draft under review.\n\n| Role | Name | Date signed |\n| --- | --- | --- |\n| Engineering originator | Jan Novak | 2026-11-16 |\n| Quality Engineering | Sofia Marek | 2026-11-23 |\n| Manufacturing Engineering | Daniel Price | 2026-11-27 |\n| Configuration Manager | Marta Kowalczyk | 2026-12-01 |\n\nDocument Control files the signed notice with the service reports, supplier letter and validation sheets. Raise any discrepancy with the live PLM record with Document Control; section 1 is a PLM snapshot, and this packet creates no field retrofit offer.\n\n## Appendix - Brno plant procedure PL-B-07, issue 4\n\nThis appendix is the Brno plant procedure for reading a change packet and recording it in the ERP. Where a supplier letter and the bill line disagree about a specification, the bill line governs, because kits are picked from the bill. Where this procedure and a notice disagree about when a change begins, the effectivity entry on the notice governs, because that entry is the signed release instruction.\n\nEffectivity. Effectivity dates are calendar dates compared against the work order release date, not picking, assembly, test or ship dates. An order released on or after the printed date follows the current released revision. An order released before it keeps the earlier issue unless the notice expressly orders retrofit. The printed date is the date recorded in the ERP effectivity field.\n\nQuantities and units. A bill quantity is fitted to one parent assembly, excluding scrap allowance in the part master. Counted parts are shown in lower case in the extract and recorded in lower case in the ERP, the canonical form for counted pieces at this plant. If a stores record disagrees with the bill about fitted quantity, the bill governs the kit.\n\nCategorisation. The plant uses three internal categories, assigned by matching the impact findings against the table below, not by how large a change felt. Use the first category when any trigger is present: a customer-approved requirement, a safety or regulatory characteristic, an effect on interchangeability with delivered product, a mating dimension, envelope, connection or rated characteristic, customer approval or notification, or a new qualification programme. One trigger suffices, however small the edit looks.\n\n| Internal category | What the category covers | Approval route at this plant |\n| --- | --- | --- |\n| First category | Any trigger listed above | Change board and, where triggered, customer approval before effectivity |\n| Second category | A physical substitution or specification change where form, fit and function, interchangeability, interface dimensions and envelope are unchanged, safety and regulatory characteristics are unaffected, no customer approval is required, and validation is internal only | Internal change board approval |\n| Third category | Editorial correction only, with no change to part, material, finish, quantity, inspection or stock identity | Document Control approval |\n\nTo apply the table, work through the impact review row by row. Any first category trigger puts the change in the first category. Otherwise, if the product definition itself has moved, for example a material specification, and the other rows show the customer interface untouched, interchangeability retained and validation internal only, the change belongs in the second category. A purely editorial correction belongs in the third category. Where findings point to more than one category, the more stringent category governs.\n\nApprovals. The approved_by field names the person whose closing signature authorises release in section 4. Other signatures record concurrence only. Questions go to Document Control, Brno, quoting the notice number and the affected find number.\n\nEnd of packet PL-B-07 issue 4.",
+  "query": "For the pump head subassembly, which clamp segment is affected, how many per assembly in what material and finish, when does it take effect, and who approved it?",
+  "trap": "The packet never names the internal category directly, so it must be derived by matching the impact findings in section 3 against the categorisation table in the appendix.",
+  "references": [
+    {
+      "title": "A967/A967M Standard Specification for Chemical Passivation Treatments for Stainless Steel Parts",
+      "url": "https://store.astm.org/a0967_a0967m-17.html",
+      "borrowed": "Used the scope and finish vocabulary for chemical passivation treatments on stainless steel parts when wording the segment finish callout, without copying the standard text."
+    },
+    {
+      "title": "Engineering change order",
+      "url": "https://en.wikipedia.org/wiki/Engineering_change_order",
+      "borrowed": "Used the engineering change order as the controlled artifact for coordinating component changes over time, and shaped the notice around reason, affected items, approvals and implementation."
+    },
+    {
+      "title": "Bill of materials",
+      "url": "https://en.wikipedia.org/wiki/Bill_of_materials",
+      "borrowed": "Used the bill of materials as the list of parts and quantities needed to manufacture an end product, applied to the level one structure of the pump head extract."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "PMP-7714-03",
+      "source": "Assembly PMP-7714-03 is the pump head subassembly",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev C",
+      "source": "Assembly revision Rev C is the revision printed below",
+      "confidence": 0.97
+    },
+    "component_pn": {
+      "value": "SEG-2098-17",
+      "source": "SEG-2098-17 | Diaphragm clamp segment | 6 | ea",
+      "confidence": 0.97
+    },
+    "qty_per_assembly": {
+      "value": 6,
+      "source": "Diaphragm clamp segment | 6 | ea | 1.4404 / 316L stainless steel",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "ea",
+      "source": "Diaphragm clamp segment | 6 | ea | 1.4404 / 316L stainless steel",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "1.4404 / 316L stainless steel",
+      "source": "1.4404 / 316L stainless steel",
+      "confidence": 0.97
+    },
+    "finish": {
+      "value": "electropolished, Ra 0.4 um",
+      "source": "electropolished, Ra 0.4 um | Affected by ECN-2026-318",
+      "confidence": 0.97
+    },
+    "effectivity_date": {
+      "value": "2027-03-02",
+      "source": "Work orders released on or after 2027-03-02 use the current released revision",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "A physical substitution or specification change where form, fit and function, interchangeability, interface dimensions and envelope are unchanged",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Marta Kowalczyk",
+      "source": "Configuration Manager | Marta Kowalczyk | 2026-12-01",
+      "confidence": 0.97
+    }
+  }
+}

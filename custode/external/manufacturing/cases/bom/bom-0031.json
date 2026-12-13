@@ -1,0 +1,78 @@
+{
+  "id": "bom-0031",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "conflicting_sources",
+  "document": "# Northfield Hydraulics - engineering change packet\n\nPacket ECN-2026-118, issued by Document Control at the Avon plant on 2026-09-22. Page 1 of 4 to Page 4 of 4. Distribution: Production Planning, Purchasing, Quality Engineering, Manifold Assembly Cell 1, Service Engineering and Configuration Management.\n\nDear colleagues,\n\nThis packet contains a bill of materials extract and the signed engineering change notice that revises one line in it. The two records conflict on that line, its quantity and the resulting assembly revision. The extract shows what the cell fitted before the change. The notice shows what new work must fit, and from what release date. The appendix states which record controls when they disagree.\n\nThe assembly is the hydraulic manifold for the heavy mobile power unit. Field reports described brass inlet adapters seizing in service and showing dezincification after chloride washdown. The revised machine layout also needs inlet connections at all four block positions, whereas earlier assemblies fitted adapters at two positions only. Engineering sought one corrosion-resistant adapter for all four positions, retaining thread and port positions.\n\n## 1. The assembly and the bill of materials extract\n\nAssembly HMF-6024-03 is the hydraulic manifold assembly for the mobile power unit. It contains the cast block and galleries, relief valve, four inlet positions, gauge, filter element, cover screws and rating plate. The extract was taken from the PLM system on 2026-08-12, before ECN-2026-118 was signed and before the live bill was updated. It shows level one components only. Assembly revision Rev B is the revision printed on the extract. Quantities are per one complete assembly.\n\n| Find | Component part number | Description | Qty per assembly | UOM | Material grade | Finish | Notes |\n|---|---|---|---|---|---|---|---|\n| 10 | BLK-6024-01 | Manifold block | 1 | EA | EN-GJL-250 cast iron | painted, RAL 5012 | In-house |\n| 20 | VLV-6028-05 | Relief valve cartridge | 1 | EA | AISI 303 stainless steel | passivated | Set at 210 bar |\n| 30 | ADT-2210-04 | Inlet adapter | 2 | EA | CW614N brass | bright machined | Affected line |\n| 40 | GAU-5102-02 | Pressure gauge, 0 to 250 bar | 1 | EA | AISI 304 stainless steel | polished case | Operator side |\n| 50 | FLT-1840-11 | Suction filter element | 1 | EA | PA66 polyamide cage | as moulded | Service item |\n| 60 | SCR-6006-08 | Cover screw M6 x 16 | 8 | EA | Property class 8.8 steel | zinc flake | Two covers |\n| 70 | LBL-9020-01 | Rating plate, riveted | 1 | EA | 1.4301 stainless sheet | etched | After test |\n\nFor planning, the affected line is Find 30. In the snapshot it shows ADT-2210-04 at 2 EA per assembly, in CW614N brass with a bright machined finish. Planning multiplies the bill quantity by the assemblies on a work order, then applies any separate scrap allowance in the part master. Scrap allowance is not part of the bill quantity. The adapter thread is 1/2-14 NPT, and that thread form is outside the revised scope.\n\n## 2. Engineering change notice ECN-2026-118\n\nThe notice was raised on 2026-08-19 after the field reports and a bench trial in which seized brass adapters needed solvent and heat before removal. The scope retained the thread form but fitted one new adapter design at every position, with revised stock, treatment, hex and sealing face.\n\n| Item | Detail recorded on the notice |\n|---|---|\n| ECN number | ECN-2026-118 |\n| Reason for change | Brass adapters seizing and dezincifying; revised machine needs four inlet connections |\n| Assembly affected | HMF-6024-03 |\n| Affected bill line | Find 30 - ADT-2210-04 |\n| Description of change | Replacement adapter at all four positions. Thread form and port positions retained. Part number, quantity, stock and treatment revised. |\n| Effectivity | Work orders released on or after 2026-10-13 use Rev C |\n| Stock and work in progress | Finished manifolds need no rework. Earlier orders keep the earlier issue. New adapters ordered for Rev C only. |\n| Approvals | Collected in section 4. The closing signature authorises release. |\n\nThe conflict is direct. The notice lifts assembly HMF-6024-03 from Rev B to Rev C. The notice records the replacement component as ADT-2210-09. The notice records Find 30 at a quantity of 4 EA per assembly. The notice records the material grade for ADT-2210-09 as AISI 316L, with a passivated finish. Against section 1, part number, quantity, material, finish and revision all differ. The appendix gives the signed notice precedence for the find it names.\n\nEffectivity is a release rule. Work orders released on or after 2026-10-13 use Rev C. An order released the day before keeps Rev B, because its parts were picked against the earlier bill. Brass adapters in stores may still be used on Rev B orders and for service on delivered machines.\n\n## 3. Impact review and disposition\n\nEngineering, Quality, Manufacturing and Service Engineering completed this review before signing. Each finding was tested against the appendix table.\n\n| Review area | Finding recorded for ECN-2026-118 |\n|---|---|\n| Customer interface | Changes. Connections rise from two to four. The customer-approved interface drawing lists port count and adapter stock, so customer approval is required because a customer-approved interface characteristic changes. |\n| Pressure characteristics | Rating stays at 210 bar. The adapter is pressure-retaining, and its stock is a controlled characteristic in customer-approved data. |\n| Interchangeability and retrofit | Old and new adapters are not interchangeable as service replacements; hex, sealing face and torque differ. Delivered manifolds need no retrofit. The service manual requires updating. |\n| Customer approval | Required before release. Obtained on 2026-09-18; see section 4. |\n| Validation | Customer-witnessed impulse and leak tests, removal trial after heat cycling, and chloride spray coupons. Internal checks alone were not accepted. |\n| Cost and lead time | Material cost rises; lead time unchanged. |\n\nValidation followed the customer condition. Manifolds passed impulse and leak tests before the witness, adapters came away after heat cycling, and coupons showed no dezincification.\n\nFinished manifolds in dispatch are not recalled or reworked. Orders released before effectivity complete with the brass adapter. Unused brass adapters go to the service pool for earlier machines.\n\n## 4. Approvals\n\nSignatures were collected from 2026-08-25 to 2026-09-22. The customer delegate signed on 2026-09-18. The Configuration Manager signed last, and that closing signature authorises release to Planning and Purchasing.\n\n| Role | Name | Date signed |\n|---|---|---|\n| Engineering originator | Fiona McAllister | 2026-08-25 |\n| Quality Engineering | Raj Patel | 2026-08-29 |\n| Manufacturing Engineering | Claire Dubois | 2026-09-03 |\n| Customer approval delegate | Martin Voss | 2026-09-18 |\n| Configuration Manager | Tomas Beckett | 2026-09-22 |\n\nSigned approval: Tomas Beckett, Configuration Manager, on 2026-09-22. Document Control will file the signed notice with the field reports, trial sheets and customer approval reference. The extract in section 1 was printed on 2026-08-12.\n\nNotes. One, quantities are per assembly unless a line states otherwise. Two, dates use year, month and day order. Three, supporting reports are held on the ECN file.\n\n## Appendix - Avon plant procedure PL-N-09, issue 4\n\nThis appendix is the Avon plant procedure for reading a change packet and recording it in the ERP system, written for packets where two printed records disagree.\n\nGoverning source when the packet disagrees. The PLM extract is a dated snapshot printed before the change notice was implemented in the live bill. The signed change notice is the controlling record for the one find number it names. Where snapshot and signed notice print that find differently, covering resulting revision, component part number, quantity, unit of measure, material grade or finish, record the signed notice version. For finds the notice does not name, and for attributes of the named find on which the notice is silent, the snapshot governs. Note both printings on the file copy; do not average them or choose by page order.\n\nReading order. Read the extract first, then the notice, then the impact review, and only then the classification table.\n\nEffectivity dates. The effectivity date is the first date on which work orders released on or after that date must follow the new revision. Comparison uses the work order release date, not picking, assembly or test date. An order released the day before keeps the earlier issue unless the notice orders retrofit. Where a packet prints more than one candidate date, the effectivity entry on the signed notice governs.\n\nQuantities and units. A bill quantity is fitted to one parent assembly, excluding scrap allowance in the part master. Counted parts show as EA in the packet and are recorded in the ERP unit field in lower case as ea. Never convert a counted each into mass or length, and never add scrap allowance to the bill quantity.\n\nClassification of engineering changes. The plant assigns a tier by matching the impact findings against the table, not by the originator view of size. Where findings meet more than one tier, record the highest tier present and note the driving finding.\n\n| Plant tier | What the tier covers | Approval route at this plant |\n|---|---|---|\n| First tier | Change to a customer-approved requirement, safety or pressure-retaining characteristic in customer-approved data, customer interface including port count, location or thread, or interchangeability, requiring customer approval before release | Customer approval and change board before effectivity |\n| Second tier | Change to a released internal drawing, material specification, supplier process or bill line, with customer interface unchanged, interchangeability retained and validation internal only | Internal change board approval |\n| Third tier | Editorial correction, renumbering, clarifying note or formatting change with no product definition change | Document Control approval |\n\nApply the table row by row. A changed customer-approved interface characteristic, a controlled pressure-retaining stock in customer-approved data, loss of service interchangeability, or a required service manual update places the change in the first tier. Absent those findings, a genuine internal specification change sits in the second tier, and purely editorial work sits in the third.\n\nApprovals. The approved_by field is the name of the person whose closing signature authorises release, printed under that signature in section 4. Other signatures, including a customer delegate, are approval evidence, not the closing approver. A packet without a closing signature is returned and no effectivity date is booked.\n\nEnd of packet PL-N-09 issue 4. Questions go to Document Control, Avon plant, quoting ECN-2026-118 and the find number concerned.",
+  "query": "For manifold assembly HMF-6024-03 under ECN-2026-118, what revision, affected adapter, quantity, material, finish, effectivity date and approver should Planning book?",
+  "trap": "The BOM extract and signed ECN disagree on Find 30 and the resulting revision, so the appendix governing-source rule must be applied before transcribing any affected field.",
+  "references": [
+    {
+      "title": "Validity Period - SAP Help Portal",
+      "url": "https://help.sap.com/docs/SAP_ERP/43fa3cddb00348beb3ed12212a94448f/2b05c453f57eb44ce10000000a174cb4.html",
+      "borrowed": "Took the valid-from convention for BOM items: the new definition applies from its stated valid-from date and the prior definition remains in force before that date."
+    },
+    {
+      "title": "Overview of Model/Unit Number Effectivity - Oracle",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48956/T266685T266717.htm",
+      "borrowed": "Took the convention that changes to bills of material are controlled by an effectivity rule for subsequently produced end items, rather than by altering orders already released."
+    },
+    {
+      "title": "Bill of materials",
+      "url": "https://en.wikipedia.org/wiki/Bill_of_materials",
+      "borrowed": "Took the standard BOM structure used for the extract: a parent assembly listing components, part numbers and the quantity of each needed per end product."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "HMF-6024-03",
+      "source": "Assembly HMF-6024-03 is the hydraulic manifold assembly",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev C",
+      "source": "The notice lifts assembly HMF-6024-03 from Rev B to Rev C",
+      "confidence": 0.85
+    },
+    "component_pn": {
+      "value": "ADT-2210-09",
+      "source": "The notice records the replacement component as ADT-2210-09",
+      "confidence": 0.85
+    },
+    "qty_per_assembly": {
+      "value": 4,
+      "source": "The notice records Find 30 at a quantity of 4 EA per assembly",
+      "confidence": 0.85
+    },
+    "uom": {
+      "value": "ea",
+      "source": "The notice records Find 30 at a quantity of 4 EA per assembly",
+      "confidence": 0.85
+    },
+    "material_grade": {
+      "value": "AISI 316L",
+      "source": "The notice records the material grade for ADT-2210-09 as AISI 316L",
+      "confidence": 0.85
+    },
+    "finish": {
+      "value": "passivated",
+      "source": "with a passivated finish",
+      "confidence": 0.85
+    },
+    "effectivity_date": {
+      "value": "2026-10-13",
+      "source": "Work orders released on or after 2026-10-13 use Rev C",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_1",
+      "source": "customer approval is required because a customer-approved interface characteristic changes",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Tomas Beckett",
+      "source": "Signed approval: Tomas Beckett, Configuration Manager, on 2026-09-22",
+      "confidence": 0.97
+    }
+  }
+}

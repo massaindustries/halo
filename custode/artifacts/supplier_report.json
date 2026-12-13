@@ -1,0 +1,119 @@
+{
+ "base": {
+  "items": 720,
+  "seeds": 3,
+  "mean": {
+   "coverage": 0.89873,
+   "silent_error_rate": 0.278913,
+   "auc_risk_coverage": 0.200748,
+   "auc_risk_coverage_committed": 0.177507,
+   "coverage_at_0.005": 0.00066,
+   "coverage_at_0.01": 0.00066,
+   "coverage_at_0.02": 0.00066,
+   "coverage_at_0.05": 0.00066,
+   "parse_rate": 0.980093
+  },
+  "per_seed_coverage_at_0.01": [
+   0.00099,
+   0.00099,
+   0.0
+  ],
+  "per_seed_silent_error": [
+   0.283071,
+   0.276225,
+   0.277443
+  ],
+  "per_source_coverage_at_0.01": {
+   "documents": 0.001829,
+   "logs": 0.01141,
+   "tables": 0.285714,
+   "entity": 0.986532,
+   "triage": 0.012745
+  },
+  "per_source_silent_error": {
+   "documents": 0.485913,
+   "logs": 0.120415,
+   "tables": 0.164773,
+   "entity": 0.003401,
+   "triage": 0.092569
+  }
+ },
+ "v6": {
+  "items": 720,
+  "seeds": 3,
+  "mean": {
+   "coverage": 0.981032,
+   "silent_error_rate": 0.051622,
+   "auc_risk_coverage": 0.008978,
+   "auc_risk_coverage_committed": 0.008109,
+   "coverage_at_0.005": 0.632525,
+   "coverage_at_0.01": 0.703117,
+   "coverage_at_0.02": 0.825499,
+   "coverage_at_0.05": 0.981032,
+   "parse_rate": 1.0
+  },
+  "per_seed_coverage_at_0.01": [
+   0.698169,
+   0.667491,
+   0.743691
+  ],
+  "per_seed_silent_error": [
+   0.053154,
+   0.050149,
+   0.051562
+  ],
+  "per_source_coverage_at_0.01": {
+   "documents": 0.018747,
+   "logs": 0.997148,
+   "tables": 1.0,
+   "entity": 1.0,
+   "triage": 0.997059
+  },
+  "per_source_silent_error": {
+   "documents": 0.136903,
+   "logs": 0.003255,
+   "tables": 0.0,
+   "entity": 0.0,
+   "triage": 0.007803
+  }
+ },
+ "v7": {
+  "items": 720,
+  "seeds": 3,
+  "mean": {
+   "coverage": 0.976084,
+   "silent_error_rate": 0.0509,
+   "auc_risk_coverage": 0.011022,
+   "auc_risk_coverage_committed": 0.009923,
+   "coverage_at_0.005": 0.629226,
+   "coverage_at_0.01": 0.671615,
+   "coverage_at_0.02": 0.814283,
+   "coverage_at_0.05": 0.974435,
+   "parse_rate": 1.0
+  },
+  "per_seed_coverage_at_0.01": [
+   0.668481,
+   0.669965,
+   0.676398
+  ],
+  "per_seed_silent_error": [
+   0.054418,
+   0.050924,
+   0.047358
+  ],
+  "per_source_coverage_at_0.01": {
+   "documents": 0.006401,
+   "logs": 0.997963,
+   "tables": 1.0,
+   "entity": 1.0,
+   "triage": 1.0
+  },
+  "per_source_silent_error": {
+   "documents": 0.135945,
+   "logs": 0.004476,
+   "tables": 0.0,
+   "entity": 0.0,
+   "triage": 0.005848
+  }
+ }
+}

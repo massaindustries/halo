@@ -1,0 +1,78 @@
+{
+  "id": "bom-0040",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "document": "# Bill of Materials Extract with Engineering Change Notice\n\n**Document:** BOM-ECN-2026-0914  \n**Issued:** 2026-11-18  \n**Plant:** Ventilation Systems Assembly, Hall 2  \n**Page 1 of 3**\n\nThis packet is a multi-page extract from the product lifecycle system. It joins the identification block for one parent assembly to the engineering change notice that authorises a single component-line revision within that assembly. Planning, purchasing, stores, and final assembly can therefore work from the same released configuration without opening the complete product structure. Every sheet carries the same extract number and pagination, so a detached page can be recognised and checked for completeness before use.\n\nThe scope is intentionally narrow. The packet does not reproduce every sub-assembly, fastener, seal, or bracket belonging to the parent unit, and it does not restate drawing tolerances governed by their own controlled sources. It identifies the parent and the one changed component line, states when the revised configuration enters production, and records the approval. All other lines continue under their existing definitions.\n\nHow to read this packet:\n\n- Page 1: parent assembly and quantity meaning.\n- Page 2: reason for the change and the operative component line.\n- Page 3: effectivity boundary, actions, appendix procedure, and approval.\n\n| Assembly part number | Description | Revision |\n| --- | --- | --- |\n| AHU-9275-31 | Rooftop air handling unit damper linkage assembly | Rev J |\n\nQuantity in this packet always means the quantity required to build one instance of the parent assembly named above. It is not a purchase quantity, a bin quantity, a pack size, or a stock balance. A planner preparing a batch multiplies the printed quantity per assembly by the number of parent assemblies planned, then applies the normal planning rules for scrap allowance, safety stock, lot rounding, and supplier minimum quantities.\n\nTerms in the tables are controlled terms. Transcribe them exactly as printed when creating or amending a material record, because a near match in grade or finishing process can denote a different approved variant for a different duty or inspection regime. A similar catalogue name is not evidence of a match; hold such proposals for engineering confirmation.\n\n**Page 2 of 3**\n\nThe notice was opened after development work showed that the actuator bracket on current rooftop units leaves too little clearance for the linkage arm under cold-start conditions. On the endurance rig, arms swinging through full travel made intermittent contact with the bracket edge as duty cycles accumulated. Engineering therefore redesigned the forked end of the arm and moved the pin centre relative to the actuator clevis. The fork offset, pin-centre distance, and mating hole pattern are dimensioned differently on the revised definition, so this is a geometric change to the component, not a clerical correction.\n\nBecause the mating geometry has moved, the revised arm cannot be fitted into a bracket position prepared for the earlier arrangement without rework, and the earlier arm cannot be substituted into a position prepared for the revised arrangement. Interchangeability is therefore deliberately withdrawn. The envelope at swing extremes changes, and actuator torque has been recalculated for the new geometry. The governing supply contract requires customer notification before a change of this kind enters production, and the quality plan requires fresh functional requalification of the damper drive before first production use. Both obligations are recorded here because they are facts about the change itself.\n\nTrial arms built to the revised geometry completed bench travel tests, cold-soak cycling, and a loaded endurance run. The test report is held with the change record and confirms that the arm clears the bracket through the full stroke, that pin retention remains secure under reversing load, and that actuator torque stays within the motor rating with margin. No change is proposed to the damper blades, actuator motor, electrical controls, sealing arrangements, or the routine unit test after final assembly.\n\nThe table below is the operative component line. Its line number is a packet cross-reference only. Transcribe the line into the parent structure exactly as printed at the effectivity point stated on page three.\n\n| Line | Component part number | Component description | Qty per assembly | UOM | Material grade | Finish |\n| --- | --- | --- | --- | --- | --- | --- |\n| 20 | ARM-1187-06 | Damper linkage arm, forked end | 4 | ea | EN 10219 S355J2H | Hot-dip galvanized to ISO 1461 |\n\nPurchasing should confirm that quotations, order acknowledgements, and material certificates for the first revised lots describe the same grade and finishing process as the line above. Receiving inspection should check the certificate against the purchase description before booking the lot into unrestricted stores, and any mismatch should be held for engineering disposition. Stores should label revised lots distinctly from earlier stock for kitting.\n\n**Page 3 of 3**\n\nThe revised line enters production at a clean boundary. Planning must not mix earlier and revised arms within one parent assembly, nor treat the arrangements as freely substitutable in the warehouse. Orders released before the boundary below continue under the earlier controlled arrangement, subject to the stock segregation described next. Orders released on or after that boundary are planned, kitted, and built with the revised line. The boundary is set by production order release, not by final test, dispatch, or arrival at a customer site.\n\nRemaining earlier stock requires positive control rather than quiet consumption. Stores will segregate and label that stock so it cannot be picked accidentally for a post-boundary order, and planning will not raise new requirements against the earlier definition after this packet is received. Any proposal to consume remaining stock after the boundary, by bracket rework or otherwise, would need a separate authorised instruction recorded against this extract number. Service spares follow the same segregation pending separate guidance.\n\n| Function notified | Action to record | Initials |\n| --- | --- | --- |\n| Production planning | Apply effectivity boundary and re-point planned orders | |\n| Purchasing and stores | Re-point open requirements and segregate earlier stock | |\n| Quality engineering | Confirm requalification evidence and inspection wording | |\n| Final assembly | Brief line supervision on mixed-build prohibition | |\n| Service administration | Hold spares advice pending separate guidance | |\n\nThe effectivity date for production use is 2027-03-01. Customer notification must be completed and recorded before that date, and the requalification report must be accepted by quality engineering before the first post-boundary order is released. If either obligation is outstanding as the boundary approaches, planning should escalate through document control rather than releasing orders on assumption.\n\nVerification is confined to the affected drive arrangement. Quality should confirm that inspection characteristics match the controlled line above, that measuring equipment for the pin-centre and fork dimensions is in calibration, and that stores labelling preserves lot traceability. Engineering retains responsibility for the classification produced by the appendix procedure. Later proposals are separate notices and must not be folded into this packet by annotation.\n\n## Appendix A — Plant procedure for classifying an engineering change\n\nOur plant classifies every engineering change notice before release to planning, applying the tests below in order to the facts stated in the notice body. If a test in an earlier category is met, later categories are not considered. The recorder files the notice under the category the tests produce, and the planning system stores it under that category for audit.\n\n- First category: the change alters geometry, an envelope, a mounting or mating interface, interchangeability with the prior item, form, fit or function, the performance envelope, or safety behaviour; or it requires customer notification or requalification under the governing contract or quality plan.\n- Second category: the change revises a material specification, a heat-treatment route, or a surface treatment for an item whose geometry, interface dimensions, tolerances, performance envelope, and interchangeability all remain unchanged, where the revision has been validated by analysis or test and no customer notification is required.\n- Third category: the change is editorial only, such as correcting wording, updating a reference, or reformatting a table, and it alters no technical requirement for the item.\n\n## Appendix B — Application of the procedure to this notice\n\nApplied here, the first-category tests are met on several independent grounds. The fork offset, pin-centre distance, and mating hole pattern are dimensioned differently, so geometry and mating interfaces have changed. Interchangeability is expressly withdrawn, since neither arrangement fits a bracket position prepared for the other without rework. Actuator torque has been recalculated, so the performance picture is affected rather than untouched. The contract requires customer notification before production use, and the quality plan requires functional requalification. Any one of those facts places the notice in the first category.\n\nThe second category does not apply, because its precondition of unchanged geometry and unchanged interchangeability is contradicted by the notice body. The third category does not apply either, because procurement must buy a differently defined arm, stores must segregate earlier stock, and assembly must be briefed against mixed builds. Recorders should file the notice under the category produced by the first tests in Appendix A, retaining the notification record, recalculation, and requalification evidence with the packet. That route is what makes notification and requalification gating mandatory before the boundary can be used.\n\nApproval for release to planning:\n\n| Role | Name | Signature |\n| --- | --- | --- |\n| Engineering manager, approved by | Clara Beaumont | Signed on file |\n\nDistribution after approval: production planning, purchasing and stores, quality engineering, final assembly supervision, service administration, and document control. The controlled copy is held by document control; printed copies are uncontrolled after the day of issue, so check extract number and pagination against the controlled copy before a release decision. Questions go to engineering through document control; raise workarounds as recorded queries against this extract number.\n",
+  "query": "From this multipage BOM extract, what are the assembly and revision, the affected component and its quantity per assembly, unit, material grade and finish, the effectivity date, the derived change classification, and who approved it?",
+  "trap": "The classification is never printed as a label, so the reviewer must apply the ordered appendix tests to the changed-interface, lost-interchangeability, notification, and requalification facts on page two.",
+  "references": [
+    {
+      "title": "Bill of materials",
+      "url": "https://en.wikipedia.org/wiki/Bill_of_materials",
+      "borrowed": "Used the single-level BOM convention of a parent assembly listing each component with its quantity per assembly and controlled part number."
+    },
+    {
+      "title": "Engineering change order",
+      "url": "https://en.wikipedia.org/wiki/Engineering_change_order",
+      "borrowed": "Used the standard ECO contents: affected component identification, reason and description of change, affected departments, approval, and instruction on when to introduce the change."
+    },
+    {
+      "title": "Validity Period - SAP Help Portal",
+      "url": "https://help.sap.com/docs/SAP_ERP/43fa3cddb00348beb3ed12212a94448f/2b05c453f57eb44ce10000000a174cb4.html",
+      "borrowed": "Used ERP effectivity practice for BOM lines, where a validity boundary determines which component line a released order picks up."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "AHU-9275-31",
+      "source": "AHU-9275-31 | Rooftop air handling unit damper linkage assembly | Rev J",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev J",
+      "source": "damper linkage assembly | Rev J",
+      "confidence": 0.97
+    },
+    "component_pn": {
+      "value": "ARM-1187-06",
+      "source": "ARM-1187-06 | Damper linkage arm, forked end | 4 | ea",
+      "confidence": 0.97
+    },
+    "qty_per_assembly": {
+      "value": 4,
+      "source": "Damper linkage arm, forked end | 4 | ea",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "ea",
+      "source": "forked end | 4 | ea | EN 10219 S355J2H",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "EN 10219 S355J2H",
+      "source": "ea | EN 10219 S355J2H | Hot-dip galvanized to ISO 1461",
+      "confidence": 0.97
+    },
+    "finish": {
+      "value": "Hot-dip galvanized to ISO 1461",
+      "source": "EN 10219 S355J2H | Hot-dip galvanized to ISO 1461",
+      "confidence": 0.97
+    },
+    "effectivity_date": {
+      "value": "2027-03-01",
+      "source": "effectivity date for production use is 2027-03-01",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_1",
+      "source": "fork offset, pin-centre distance, and mating hole pattern are dimensioned differently",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Clara Beaumont",
+      "source": "approved by | Clara Beaumont",
+      "confidence": 0.97
+    }
+  }
+}

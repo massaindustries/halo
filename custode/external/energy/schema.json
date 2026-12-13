@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "frozen": "2026-12-12",
+  "note": "Energy utility operations document queues. A field marked derived:true must be concluded from evidence and the operator procedure in the appendix; consumption_kwh is computed from the two readings and the stated rule.",
+  "queues": {
+    "outage": {
+      "title": "Fault and outage report",
+      "anchor": "distribution network fault report with restoration timeline",
+      "target_hint": "the affected asset, customers interrupted and the cause class",
+      "fields": {
+        "incident_id": {"type": "id", "nullable": true},
+        "asset_id": {"type": "id", "nullable": true},
+        "site": {"type": "text", "nullable": true},
+        "event_date": {"type": "date", "nullable": true},
+        "restored_date": {"type": "date", "nullable": true},
+        "customers_affected": {"type": "number", "nullable": true},
+        "reported_by": {"type": "text", "nullable": true},
+        "cause": {"type": "enum", "nullable": false, "derived": true, "values": ["equipment", "weather", "third_party", "vegetation", "unknown"]},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["open", "contained", "restored", "unknown"]}
+      }
+    },
+    "workorder": {
+      "title": "Field work order",
+      "anchor": "utility field work order with crew, permit and completion sign-off",
+      "target_hint": "the work, where and when, and whether it is complete",
+      "fields": {
+        "work_order": {"type": "id", "nullable": true},
+        "asset_id": {"type": "id", "nullable": true},
+        "work_type": {"type": "enum", "nullable": false, "values": ["inspection", "maintenance", "repair", "replacement", "unknown"]},
+        "crew": {"type": "text", "nullable": true},
+        "scheduled_date": {"type": "date", "nullable": true},
+        "completed_date": {"type": "date", "nullable": true},
+        "safety_permit": {"type": "enum", "nullable": false, "values": ["yes", "no", "not_required", "unknown"]},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["planned", "in_progress", "completed", "on_hold", "unknown"]}
+      }
+    },
+    "alarm": {
+      "title": "SCADA alarm and event log",
+      "anchor": "control-room alarm list extract with acknowledgement history",
+      "target_hint": "the measured point against its threshold and the alarm state",
+      "fields": {
+        "alarm_id": {"type": "id", "nullable": true},
+        "asset_id": {"type": "id", "nullable": true},
+        "point_name": {"type": "text", "nullable": true},
+        "event_date": {"type": "date", "nullable": true},
+        "value": {"type": "number", "nullable": true},
+        "threshold": {"type": "number", "nullable": true},
+        "unit": {"type": "text", "nullable": true},
+        "operator": {"type": "text", "nullable": true},
+        "alarm_state": {"type": "enum", "nullable": false, "derived": true, "values": ["active", "acknowledged", "cleared", "suppressed", "unknown"]}
+      }
+    },
+    "meter": {
+      "title": "Meter reading and settlement record",
+      "anchor": "meter exchange/reading sheet used for billing settlement",
+      "target_hint": "opening and closing reads, computed consumption and whether reads are estimated",
+      "fields": {
+        "meter_id": {"type": "id", "nullable": true},
+        "account_ref": {"type": "id", "nullable": true},
+        "period_start": {"type": "date", "nullable": true},
+        "period_end": {"type": "date", "nullable": true},
+        "opening_reading": {"type": "number", "nullable": true},
+        "closing_reading": {"type": "number", "nullable": true},
+        "consumption_kwh": {"type": "number", "nullable": true, "derived": true},
+        "tariff_code": {"type": "text", "nullable": true},
+        "read_date": {"type": "date", "nullable": true},
+        "estimated_flag": {"type": "enum", "nullable": false, "derived": true, "values": ["actual", "estimated", "unknown"]}
+      }
+    },
+    "permit": {
+      "title": "Permit to work / lockout-tagout",
+      "anchor": "electrical permit to work with isolation record",
+      "target_hint": "the authorised work, isolations and permit state",
+      "fields": {
+        "permit_id": {"type": "id", "nullable": true},
+        "asset_id": {"type": "id", "nullable": true},
+        "work_type": {"type": "text", "nullable": true},
+        "issuer": {"type": "text", "nullable": true},
+        "responsible_person": {"type": "text", "nullable": true},
+        "start_date": {"type": "date", "nullable": true},
+        "expiry_date": {"type": "date", "nullable": true},
+        "isolation_points": {"type": "number", "nullable": true},
+        "risk_level": {"type": "enum", "nullable": false, "derived": true, "values": ["high", "medium", "low", "unknown"]},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["issued", "active", "suspended", "closed", "expired", "unknown"]}
+      }
+    },
+    "emissions": {
+      "title": "Emissions compliance report",
+      "anchor": "plant emissions return against permit limits",
+      "target_hint": "reported emissions against the permit limit for the period",
+      "fields": {
+        "report_id": {"type": "id", "nullable": true},
+        "site": {"type": "text", "nullable": true},
+        "period_start": {"type": "date", "nullable": true},
+        "period_end": {"type": "date", "nullable": true},
+        "co2_tonnes": {"type": "number", "nullable": true},
+        "nox_kg": {"type": "number", "nullable": true},
+        "limit_value": {"type": "number", "nullable": true},
+        "unit": {"type": "text", "nullable": true},
+        "reported_date": {"type": "date", "nullable": true},
+        "compliance": {"type": "enum", "nullable": false, "derived": true, "values": ["compliant", "exceeded", "unknown"]}
+      }
+    }
+  }
+}

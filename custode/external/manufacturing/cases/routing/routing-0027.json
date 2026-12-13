@@ -1,0 +1,74 @@
+{
+  "id": "routing-0027",
+  "queue": "routing",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_structured",
+  "document": "# Work Order and Routing Sheet — Valve Body Finish Machining\n\n**Document:** RTG-4471 | **Revision:** C | **Page:** 1 of 3 | **Issued:** 2026-11-18\n\n**Plant:** Northgate Precision, Hall 3 — Machining\n\n**Work order:** WO-81247\n\n**Product:** Cast valve body VB-2291-K | **Customer order:** CO-7719\n\n**Quantity:** 48 pieces | **Planned start:** 2026-11-24 07:30\n\n## 1. Purpose and scope\n\nThis sheet is the shop-floor routing for one finish-machining operation on the cast valve body named above. It travels with the pallet of castings, the material traveller and the tooling kit, and it is the single reference used by the setter, the operator and the assigned inspector while the operation is prepared and run. Commercial terms, despatch instructions and the wider route for the complete valve body are covered elsewhere and are not repeated here. Where this sheet differs from a general workshop instruction, the routing row in section 3 governs the times, the tool and the tolerance for this operation. Work must not begin from an old printed copy found at the machine: if the revision letter on the paper does not match the revision recorded by planning for the batch on the pallet, hand the copy back to the cell leader and request a fresh print before cutting.\n\n## 2. Part, material and datums\n\nThe part is a cast aluminium valve body whose sealing face seats against a mating plate, so this operation produces that face and the adjacent bore to a controlled finish in one clamping. The casting alloy is EN AC-42100 in T6 temper, supplied sand-cast with machining allowance distributed by the foundry pattern. Castings arrive with batch identity on the traveller and with three datum pads left slightly proud, because those pads, not the as-cast walls, locate the part in the fixture. Datum A is the pad set on the mounting flange, datum B is the through-bore axis, and datum C is the side face that prevents rotation. A casting with a cracked pad or doubtful batch mark is a quality query for the supervisor, not a decision for the operator. Blow loose sand from the bore and pad pockets before loading, and keep the pallet covered until then.\n\n## 3. Routing operation\n\n| Op No | Operation | Work centre | Setup (min) | Cycle (min/piece) | Tool | Tolerance ± mm | Inspector |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 60 | Finish-machine the sealing face and bore | Machining Cell B-4 | 42.5 | 3.6 | T12-8841-R | 0.05 | Elena Rossi |\n\n## 4. Running the operation\n\nLoad the casting onto the three datum pads, close the clamps in the star pattern marked on the fixture, and check by hand that each pad sits flat without rocking before applying full clamp torque. Confirm the part number on the traveller against the pallet label, load the preset tool from the kit, and prove the setter readout against the preset record attached to the traveller; a mismatch is a reason to stop and call the setter, not to compensate with a manual offset. Run a dry cycle with the guard open and hands clear of the envelope to prove that fixture, clamps and tool holder clear the casting, then close the guard and start cutting. Produce the sealing face in the programmed finish pass with coolant directed at the cut, keeping the return line clear of long chips so recirculated swarf cannot score the finish. Listen for a change in cutting sound and watch the chip form; stop if the tool rubs rather than cuts, because a rubbing pass overheats the surface and can leave a seat that leaks in service. After the pass, retract the tool fully before opening the guard, remove the piece with both hands, break the sharp edge lightly with the hand tool kept at the cell, and place the piece on the protective foam layer, never back on the bare pallet.\n\nWash finished pieces at the station at the end of the cell, blow them dry, fit the transit caps from the kit, and stack them in layer packs so finished faces never touch castings. Normal running values are a spindle speed around 720 rpm, a feed around 180 mm per minute, a clamp torque of 24 N·m, and coolant near 20 °C at the nozzle; any change of speed or feed is recorded on the traveller. Guards stay closed while the spindle turns, and eye protection is worn for loading, deburring and blowing down.\n\n## 5. Tooling kit and pre-start checks\n\nThe kit is assembled against the tool list for the routing row and delivered with the pallet, so the setter's first job is verification rather than searching. The preset tool named in the routing row is the only tool authorised for the finish pass on the sealing face. Worn tools go back to the tool crib in the marked tray at the end of the shift and are never left on the machine cabinet for a later job.\n\n| Pre-start check | Evidence recorded on this sheet |\n| --- | --- |\n| Planning authorisation | Signed and dated routing copy held by the cell leader; no open query on this revision |\n| Material issue | Stores slip matched to casting batch 33841; issued quantity covers the order quantity plus the agreed allowance |\n| Tooling kit | Kit checked item by item against the operation tool list; preset record attached to the traveller |\n| Hold or start entries | No hold tag attached to the pallet; no operator clocking entered; no completed-piece count entered for this operation |\n\nAuthorisation, material issue and kit verification are all signed, with no hold tag and no clocking entry present.\n\n## 6. Quality checks\n\nThe inspector named in the routing row is responsible for first-piece inspection before the batch runs on, and the operator presents that piece with datum pads cleaned, transit cap still off, and traveller attached. Inspection uses the calibrated bore gauge and surface equipment assigned to the cell, and results are written on the cell inspection sheet filed with this routing by the quality office. The general tolerance block from the drawing title sheet does not apply to the sealing face; the tolerance in the routing row governs that dimension and is applied symmetrically about the nominal size. If the first piece is outside tolerance, tag the piece, agree the correction with the supervisor and inspector, and inspect a further first piece before normal running resumes. During the run the operator makes the periodic checks required by the quality plan, records them on the inspection sheet, and keeps finished pieces in layer packs so inspected and uninspected work can always be told apart. Any piece dropped on its sealing face is quarantined for inspection rather than wiped and packed.\n\n## 7. Traceability, scheduling and paper flow\n\nThe traveller travels with the pallet from stores to the wash station, and entries for setter changes, tool changes, stoppages, first-piece results and the running count are written when they happen, not reconstructed at shift end. Planning has scheduled the operation for the start in the header, and the setter is expected to have fixture and kit proved before that time so the planned start is a cutting start. If castings run short or the cell stops for breakdown, the supervisor informs planning the same day and notes the recovery time on the traveller. Deviation from this routing requires written agreement from the quality engineer before pieces are packed. Signed sheets return to the quality office and are filed by work order under the plant retention procedure.\n\nCell leader: ______________________ Date: __________\n\nSetter: ______________________ Date: __________\n\nFirst-piece sign-off: ______________________ Date: __________\n\n## Appendix — Plant procedure PS-ROUT-04, reading a routing sheet\n\n**A. Reading the routing row.** The routing row in section 3 is read left to right. The operation number identifies the step in the wider route and the work centre is the cell where the step is executed. The setup figure is the one-off time in minutes to change the cell over to this operation, including proving fixture and preset tool. The cycle figure is the time in minutes attributable to one piece while running, including loading and unloading at the machine, and it excludes the one-off setup. The tool entry is the preset tool issued with the kit for the finish pass. The tolerance entry is a bilateral tolerance in millimetres about the nominal dimension on the drawing, applied to the characteristic named in the operation description. The inspector entry names the person accountable for first-piece inspection; periodic checks during the run remain the operator's responsibility under the quality plan.\n\n**B. Reading the floor state.** Plant sheets are read for their floor state from signed evidence, not from a printed label. A work order whose planning authorisation is signed, whose material has been issued against the batch on the traveller, and whose kit has been verified, and which carries neither a hold tag nor an operator clocking entry, is classed in the ERP as released and may be started when the cell takes it in sequence. Once a clocking entry exists and the completed-piece count is still short of the order quantity, the work order is in progress. If a hold tag is attached or entered on the traveller, the work order is on hold, whatever the clocking entries say, until the supervisor formally removes the tag. Only when the completed count matches the order quantity and final sign-off is entered is the work order complete. The planned start time is a scheduling intention; it does not show that work has started, and a sheet issued ahead of its planned start is still read from the signed evidence.\n\n**C. Evidence, blanks and corrections.** Signed entries are treated as evidence that the named check happened; blank lines for hold tags and clocking entries are treated as evidence that those events had not happened at issue. Entries made during the run supersede the issued state, and the traveller records the transition. Corrections are made by crossing out the wrong entry with a single line, initialling and dating it. Queries on this appendix go to the manufacturing engineering office, which owns procedure PS-ROUT-04."
+,
+  "query": "For the finish-machining operation on this routing, give me its operation number, work centre, setup time, cycle time, tool, tolerance, inspector and floor state.",
+  "trap": "The floor state is never labelled directly, so it has to be derived from the signed authorisation, material-issue and kit-verification entries together with the absence of hold and clocking entries.",
+  "references": [
+    {
+      "title": "ANSI/ISA-95.00.03-2013, Enterprise-Control System Integration — Part 3: Activity Models of Manufacturing Operations Management",
+      "url": "https://www.isa.org/products/ansi-isa-95-00-03-2013-enterprise-control-system-i",
+      "borrowed": "Used the Level 3 manufacturing operations activity framing, separating production dispatch at the work centre from business planning in the ERP, to structure the routing sheet and its pre-start checks."
+    },
+    {
+      "title": "IEC 62264-3:2016 — Enterprise-control system integration, Part 3: Activity models of manufacturing operations management",
+      "url": "https://webstore.iec.ch/en/publication/33511",
+      "borrowed": "Used the boundary between Level 4 planning and logistics and Level 2 process control to place authorisation, material issue and dispatch evidence on the shop-floor routing rather than on the commercial order."
+    },
+    {
+      "title": "Manufacturing execution system",
+      "url": "https://en.wikipedia.org/wiki/Manufacturing_execution_system",
+      "borrowed": "Used the standard MES vocabulary of dispatching work orders to work centres, executing operations, collecting production data and recording traceability, reflected in the sign-off and traveller notes."
+    }
+  ],
+  "gold": {
+    "work_order": {
+      "value": "WO-81247",
+      "source": "**Work order:** WO-81247",
+      "confidence": 0.97
+    },
+    "operation_no": {
+      "value": 60,
+      "source": "| 60 | Finish-machine the sealing face and bore | Machining Cell B-4 |",
+      "confidence": 0.97
+    },
+    "work_center": {
+      "value": "Machining Cell B-4",
+      "source": "| Machining Cell B-4 | 42.5 |",
+      "confidence": 0.97
+    },
+    "setup_min": {
+      "value": 42.5,
+      "source": "| 42.5 | 3.6 | T12-8841-R |",
+      "confidence": 0.97
+    },
+    "cycle_min": {
+      "value": 3.6,
+      "source": "| 42.5 | 3.6 | T12-8841-R |",
+      "confidence": 0.97
+    },
+    "tool_id": {
+      "value": "T12-8841-R",
+      "source": "| T12-8841-R | 0.05 | Elena Rossi |",
+      "confidence": 0.97
+    },
+    "tolerance_mm": {
+      "value": 0.05,
+      "source": "| T12-8841-R | 0.05 | Elena Rossi |",
+      "confidence": 0.97
+    },
+    "inspector": {
+      "value": "Elena Rossi",
+      "source": "| 0.05 | Elena Rossi |",
+      "confidence": 0.97
+    },
+    "status": {
+      "value": "released",
+      "source": "Authorisation, material issue and kit verification are all signed, with no hold tag and no clocking entry present.",
+      "confidence": 0.85
+    }
+  }
+}

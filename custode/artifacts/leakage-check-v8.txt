@@ -1,0 +1,45 @@
+Leakage check: v8 training corpus against the three benchmarks
+================================================================
+
+Method. 8-gram sets, the same function the corpus dedup uses (custode/logistics/
+dedup.py). The training side is the 1,139 curated documents pushed in
+archivist-sft-v8; the supplier rows carry their document as an image, so they have
+no text to overlap. The threshold is 25 shared 8-grams, the corpus's own "same
+text" rule. Benchmarks: 300 cases each (SupplyBench-V1, SteelBench-V1, MedBench-V1).
+
+Result per benchmark
+--------------------
+
+  benchmark        cases   max shared 8-grams   cases >= 25
+  SupplyBench-V1    300              15                 0
+  SteelBench-V1     300              35                 2
+  MedBench-V1       300               6                 0
+
+The two SteelBench cases
+------------------------
+
+  quality-0004  shares 33 8-grams with manufacturing:calibration-0004
+                25 of them inside the appendix rule both documents quote
+                ("the revision with the later effectivity date governs")
+                8 in the body; 0 gold values of the case appear in that document
+
+  po-0011       shares 26 8-grams with manufacturing:maintenance-0007
+                all 26 in the body, a standard reading note on an illegible
+                stamped block ("no letter or digit inside the block can be read
+                reliably and none has been guessed"); 0 gold values of the case
+                appear in that document
+
+Identifier check (the strong signal)
+------------------------------------
+
+  benchmark        gold id values found in training
+  SupplyBench-V1   2   (item_code BRG-6205-2RS, in two warehouse cases)
+  SteelBench-V1    3   (PO-2026-7741, WO-2026-5231, WO-2026-31184)
+  MedBench-V1      0
+
+Each collision sits in a case of a different queue, and beyond the identifier
+itself only generic enum members coincide (accepted, released). No case id is
+shared between any benchmark and the training corpus.
+
+Conclusion: no validation leakage. The two overlaps above are reusable rule and
+layout boilerplate, not case facts or answers.

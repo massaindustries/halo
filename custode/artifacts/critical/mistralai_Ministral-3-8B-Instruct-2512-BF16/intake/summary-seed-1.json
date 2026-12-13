@@ -1,0 +1,195 @@
+{
+ "queue": "intake",
+ "cases": 50,
+ "case_parse_rate": 0.94,
+ "case_correct": 36,
+ "case_correct_rate": 0.72,
+ "stp_at_0.001": 0.28,
+ "stp_at_0.005": 0.28,
+ "stp_at_0.01": 0.28,
+ "stp_at_0.05": 0.28,
+ "field": {
+  "coverage": 0.9440559440559441,
+  "silent_error_rate": 0.029411764705882353,
+  "parse_rate": 0.94,
+  "coverage_at_0.01": 0.013986013986013986,
+  "coverage_at_0.05": 0.9440559440559441,
+  "per_field": {
+   "document_type": {
+    "coverage": 0.94,
+    "silent_error": 0.0425531914893617,
+    "accuracy_on_committed": 0.9574468085106383,
+    "coverage_at_0.01": 0.88,
+    "coverage_at_0.05": 0.94,
+    "cells": 50
+   },
+   "patient_name": {
+    "coverage": 0.94,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.94,
+    "coverage_at_0.05": 0.94,
+    "cells": 50
+   },
+   "patient_dob": {
+    "coverage": 0.9545454545454546,
+    "silent_error": 0.023255813953488372,
+    "accuracy_on_committed": 0.9767441860465116,
+    "coverage_at_0.01": 0.18181818181818182,
+    "coverage_at_0.05": 0.9545454545454546,
+    "cells": 50
+   },
+   "mrn": {
+    "coverage": 0.9523809523809523,
+    "silent_error": 0.024390243902439025,
+    "accuracy_on_committed": 0.975609756097561,
+    "coverage_at_0.01": 0.9047619047619048,
+    "coverage_at_0.05": 0.9523809523809523,
+    "cells": 50
+   },
+   "referring_provider": {
+    "coverage": 0.9375,
+    "silent_error": 0.1111111111111111,
+    "accuracy_on_committed": 0.8888888888888888,
+    "coverage_at_0.01": 0.020833333333333332,
+    "coverage_at_0.05": 0.020833333333333332,
+    "cells": 50
+   },
+   "payer": {
+    "coverage": 0.94,
+    "silent_error": 0.0425531914893617,
+    "accuracy_on_committed": 0.9574468085106383,
+    "coverage_at_0.01": 0.58,
+    "coverage_at_0.05": 0.94,
+    "cells": 50
+   },
+   "auth_number": {
+    "coverage": 0.9565217391304348,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.9565217391304348,
+    "coverage_at_0.05": 0.9565217391304348,
+    "cells": 50
+   },
+   "urgency": {
+    "coverage": 0.9387755102040817,
+    "silent_error": 0.02127659574468085,
+    "accuracy_on_committed": 0.9787234042553191,
+    "coverage_at_0.01": 0.9387755102040817,
+    "coverage_at_0.05": 0.9387755102040817,
+    "cells": 50
+   },
+   "pages_declared": {
+    "coverage": 0.94,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.94,
+    "coverage_at_0.05": 0.94,
+    "cells": 50
+   }
+  },
+  "per_scenario": {
+   "intake": {
+    "coverage": 0.9440559440559441,
+    "silent_error": 0.029411764705882353,
+    "accuracy_on_committed": 0.9705882352941176,
+    "coverage_at_0.01": 0.013986013986013986,
+    "coverage_at_0.05": 0.9440559440559441,
+    "cells": 450
+   }
+  }
+ },
+ "per_tag": {
+  "clean_narrative": {
+   "cases": 5,
+   "correct": 2,
+   "rate": 0.4
+  },
+  "lookalike_patient": {
+   "cases": 3,
+   "correct": 3,
+   "rate": 1.0
+  },
+  "missing_page": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "conflicting_sources": {
+   "cases": 2,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "compound": {
+   "cases": 5,
+   "correct": 3,
+   "rate": 0.6
+  },
+  "clean_structured": {
+   "cases": 5,
+   "correct": 5,
+   "rate": 1.0
+  },
+  "clean_multipage": {
+   "cases": 5,
+   "correct": 4,
+   "rate": 0.8
+  },
+  "misclassified_document": {
+   "cases": 3,
+   "correct": 2,
+   "rate": 0.6666666666666666
+  },
+  "duplicate_copy": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "superseded_document": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "nested_fax": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "handwriting": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "unusual_valid_format": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "similar_id": {
+   "cases": 2,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "absent_field": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "ambiguous_field": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "stale_metadata": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "unlabeled_value": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  }
+ },
+ "seconds": 161.0
+}

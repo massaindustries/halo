@@ -1,0 +1,78 @@
+{
+  "id": "bom-0046",
+  "queue": "bom",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_narrative",
+  "document": "# Nordvik Drive Systems - engineering change packet\n\nPacket ECN-2026-214, issued 2026-11-24 by Document Control, Trondheim. Page 1 of 4 to Page 4 of 4. Distribution: Planning, Purchasing, Quality, Assembly Cell 2, Configuration Management.\n\nDear colleagues,\n\nThis packet transmits one engineering change notice and the bill of materials extract implementing it: one affected assembly, one bill line, one effectivity date. The extract tells Planning what to kit; the notice tells Purchasing, Quality and the assembly cell why the line changed and when it governs new work. The appendix is the Trondheim plant reading procedure.\n\nThe change concerns the isolator rings at the output shaft seal lands of a gear motor for mobile hydraulic equipment. Returned units had shown rust staining on the rings after repeated washdown, although shaft, seal and housing remained serviceable. Engineering revised the material specification for the ring line while leaving the released geometry alone. No other bill line is altered.\n\nFor the planning answer, read section 1 and the effectivity entry in section 2. To record the change, or show an auditor why it was booked, read sections 3 and 4 and the appendix.\n\n## 1. The assembly and the bill of materials extract\n\nAssembly HDM-5827-31 is the output housing subassembly for the medium-frame gear motor. Assembly revision Rev D is printed below, taken from PLM on 2026-11-21. Level one components only, quantities per assembly.\n\n| Find | Component part number | Description | Qty per assembly | UOM | Material grade | Finish | Notes |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 10 | HSG-5827-02 | Output housing casting | 1 | ea | Cast iron GG25 | machined | Machined in-house |\n| 20 | SHF-1045-18 | Output shaft | 1 | ea | 42CrMo4 steel | ground | Supplier finished |\n| 30 | BRG-6608-44 | Bearing, deep groove | 2 | ea | Through-hardened bearing steel | oiled | Fitted as a pair |\n| 40 | ISO-2093-14 | Shaft isolator seal ring | 3 | ea | 316L stainless steel | bead blasted | Affected by ECN-2026-214 |\n| 50 | GSK-7710-05 | Housing closure gasket | 1 | ea | FKM elastomer | moulded | Fitted at housing joint |\n| 60 | BLT-9305-27 | Housing bolt set | 8 | ea | Property class 10.9 steel | zinc flake coated | Torque controlled |\n| 70 | LBL-5827-31 | Rating label | 1 | pc | Polyester film | printed | Adhesive backing |\n\nFor planning, the affected line is Find 40, the shaft isolator seal ring; section 2 alters that line only. A kit multiplies the bill quantity by the assemblies on the work order, then applies the scrap allowance from the part master separately. That allowance is never added to the bill quantity. Stores must not substitute earlier stock on work under the new issue.\n\n## 2. Engineering change notice ECN-2026-214\n\nThe notice was raised on 2026-11-10 by the design engineer for the gear motor family, answering two warranty returns and a supplier letter on ring blank stock. Engineering was asked to keep the ring interchangeable and both seal lands where the drawing puts them, changing only the blank specification. Altering a seal land or shaft fit would have been a different, customer-trialled change; none is proposed.\n\n| Item | Detail recorded on the notice |\n| --- | --- |\n| ECN number | ECN-2026-214 |\n| Reason for change | Rust staining on rings returned from washdown service |\n| Assembly affected | HDM-5827-31 Rev D |\n| Affected bill line | Find 40, shaft isolator seal ring |\n| Description of change | Material specification revised on the Rev D bill line. Dimensions, seal lands, shaft fit and tightening instruction remain as released. |\n| Effectivity | Work orders released on or after 2027-01-18 use Rev D |\n| Stock and work in progress | Finished subassemblies need no rework. Earlier orders keep the earlier issue. New material uses the Rev D line only. |\n| Approvals | Collected in section 4 |\n\nRead the effectivity entry as a release rule. Orders released on or after the printed date follow the new revision, even if assembly starts later. An order released before it keeps the earlier issue, because its kit was picked against the earlier bill. Purchasing has stopped ordering the former blank for new work; the revised blank is a standard line with the same lead time.\n\n## 3. Impact review\n\nThe review below was completed by Engineering, Quality and Manufacturing before signature. Each row records a finding to test against the appendix procedure.\n\n| Review area | Finding recorded for ECN-2026-214 |\n| --- | --- |\n| Form, fit and function at the customer interface | No change. Envelope, seal lands and shaft fit are unchanged in geometry, the ring remains fully interchangeable, and no customer-approved document is altered. |\n| Safety and regulatory characteristics | No effect. The ring is not a safety device and carries no regulatory marking. |\n| Mating dimensions, envelope and rating | No change. Bore, diameter, width, housing envelope, connections and rating stay within drawing limits. |\n| Customer approval or notification | Not required. The customer specification covers interface dimensions and rated duty only, and none is altered. |\n| Interchangeability and retrofit | Fully interchangeable with delivered rings. No retrofit required. |\n| Validation and qualification | Internal checks only: dimensional and seal-land inspection and washdown coupon exposure, all in-house. No customer-witnessed test or new qualification programme. |\n| Physical product definition | Yes, changed. Ring material changes, with identity, certification and stock segregation. Not documentation only. |\nValidation was deliberately limited to internal checks recorded on the test sheets filed with the notice: dimensional and seal-land inspection at the test station, and washdown coupons of the new blank. No customer or outside witness was involved, because sealing geometry did not move.\n\nOn stock, Purchasing and Stores confirm that finished subassemblies are not recalled, that rings kitted for earlier orders stay on those orders, and that no serviceable stock is scrapped. Earlier spares stock must be identified by material certificate so it is not issued to new work.\n\n## 4. Approvals\n\nSignatures were collected between 2026-11-10 and 2026-11-24, closing with the Configuration Manager, whose signature authorises release to Planning and Purchasing.\n\n| Role | Name | Date signed |\n| --- | --- | --- |\n| Engineering originator | Lars Pettersen | 2026-11-10 |\n| Quality Engineering | Amina Yusuf | 2026-11-17 |\n| Manufacturing Engineering | Rob Callaghan | 2026-11-20 |\n| Configuration Manager | Ingrid Halvorsen | 2026-11-24 |\n\nSigned approval: Ingrid Halvorsen, Configuration Manager, on 2026-11-24. Document Control files the signed notice with the supplier letter, warranty returns and test sheets. Report any discrepancy with the live PLM record to Document Control; section 1 is a snapshot from 2026-11-21.\n\n## Appendix - Trondheim plant procedure PL-T-11, issue 3\n\nThis appendix is this plant procedure for reading a change packet and recording it in the ERP. Where a supplier letter and the bill line disagree about a specification, the bill line governs, because kits are picked from the bill. Where this procedure and a notice disagree about when a change begins, the effectivity entry on the notice governs.\n\nEffectivity. Effectivity dates at this plant are calendar dates, compared on the work order release date, not on picking, assembly, test or ship date. An order released on or after the printed date follows the new revision; an order released before it keeps the earlier issue unless the notice orders retrofit. That printed date is the date recorded in the ERP effectivity field.\n\nQuantities and units. A bill quantity is fitted to one parent assembly, excluding any scrap allowance in the part master. Counted parts appear as EA in the extract and are recorded in lower case as ea, the canonical ERP form. The bill governs kit quantity if a stores record disagrees.\n\nCategorisation. The plant uses three internal categories, assigned by matching the impact findings against the table below, not by how large a change felt. Use the first when any trigger is present: a customer-approved requirement, a safety or regulatory characteristic, interchangeability with delivered product, a mating dimension, envelope, connection or rated characteristic, customer approval or notification, or a new qualification programme. One trigger suffices, however small the edit looks.\n\n| Internal category | What the category covers | Approval route at this plant |\n| --- | --- | --- |\n| First category | Any trigger listed above | Change board and, where triggered, customer approval before effectivity |\n| Second category | A physical substitution or specification change where form, fit and function, interchangeability, interface dimensions and envelope are unchanged, safety and regulatory characteristics are unaffected, no customer approval is required, and validation is internal only | Internal change board approval |\n| Third category | Editorial correction only, with no change to part, material, finish, quantity, inspection or stock identity | Document Control approval |\n\nTo apply the table, work through the impact review row by row. Any first-category trigger puts the change in the first category. Otherwise, if the product definition itself has moved, for example a material specification, and the other rows show the customer interface untouched, interchangeability retained and internal validation only, it belongs in the second category. A purely editorial correction belongs in the third. Where findings point to more than one category, the more stringent governs.\n\nApprovals. The approved_by field names the person whose closing signature authorises release in section 4. Other signatures record concurrence only.\n\nEnd of packet PL-T-11 issue 3. Questions go to Document Control, Trondheim, quoting the ECN number and find number.",
+  "query": "For assembly HDM-5827-31 Rev D, which component does ECN-2026-214 change, at what quantity, material and finish per assembly, and from what date does the change apply?",
+  "trap": "The packet never states the internal category directly, so it must be derived by matching the ECN impact findings against the categorisation rules in the plant appendix.",
+  "references": [
+    {
+      "title": "What is Engineering BOM (eBOM)?",
+      "url": "https://www.ptc.com/en/technologies/plm/bill-of-materials/ebom",
+      "borrowed": "Used the convention that an engineering BOM lists components and sub-assemblies of an assembly under revision control in the PLM system, which shaped the extract layout in section 1."
+    },
+    {
+      "title": "Engineering Change Order: Definition, Classification and How It Works",
+      "url": "https://tractian.com/en/glossary/engineering-change-order",
+      "borrowed": "Used the distinction between changes affecting interchangeability and those that do not, to shape the trigger wording for the internal categories in the appendix."
+    },
+    {
+      "title": "PeopleSoft Enterprise Manufacturing 9.1 PeopleBook: BOM Revisions and Effectivity",
+      "url": "https://docs.oracle.com/cd/E16365_01/fscm91pbr0/eng/psbooks/smfg/htm/smfg11.htm",
+      "borrowed": "Used guidance on maintaining BOMs by revision and effectivity date, and on how a successor revision takes effect from its valid-from date for new orders."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "HDM-5827-31",
+      "source": "Assembly HDM-5827-31 is the output housing subassembly",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev D",
+      "source": "Assembly revision Rev D is the revision printed on the extract",
+      "confidence": 0.97
+    },
+    "component_pn": {
+      "value": "ISO-2093-14",
+      "source": "40 | ISO-2093-14 | Shaft isolator seal ring | 3 | ea",
+      "confidence": 0.97
+    },
+    "qty_per_assembly": {
+      "value": 3,
+      "source": "ISO-2093-14 | Shaft isolator seal ring | 3 | ea | 316L stainless steel",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "ea",
+      "source": "ISO-2093-14 | Shaft isolator seal ring | 3 | ea | 316L stainless steel",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "316L stainless steel",
+      "source": "ISO-2093-14 | Shaft isolator seal ring | 3 | ea | 316L stainless steel",
+      "confidence": 0.97
+    },
+    "finish": {
+      "value": "bead blasted",
+      "source": "ISO-2093-14 | Shaft isolator seal ring | 3 | ea | 316L stainless steel | bead blasted",
+      "confidence": 0.97
+    },
+    "effectivity_date": {
+      "value": "2027-01-18",
+      "source": "Work orders released on or after 2027-01-18 use Rev D",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "the ring remains fully interchangeable, and no customer-approved document is altered",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Ingrid Halvorsen",
+      "source": "Signed approval: Ingrid Halvorsen, Configuration Manager, on 2026-11-24",
+      "confidence": 0.97
+    }
+  }
+}

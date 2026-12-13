@@ -1,0 +1,78 @@
+{
+  "id": "bom-0010",
+  "queue": "bom",
+  "scenario_class": "controlled",
+  "scenario_tag": "ambiguous_unit",
+  "document": "# Bill of Materials Extract and Engineering Change Notice\n\n| Document control | Detail |\n|---|---|\n| Document number | BOM-EXT-2026-1842 |\n| Assembly part number | CSF-2200-14 |\n| Assembly description | Cooling skid frame assembly |\n| Revision | Rev D |\n| Issue date | 2026-10-14 |\n| Page | Page 1 of 4 |\n| Plant | Plant 2, fabrication and assembly |\n| Owning function | Manufacturing Engineering |\n| Source system | PLM extract, manufacturing BOM view |\n\n## 1. Purpose and scope\n\nThis packet is the manufacturing BOM extract for assembly CSF-2200-14, cooling skid frame, at Rev D. It accompanies engineering change notice ECN-2026-0317, which changes one BOM line and gives the planning notes needed to enter that line in the ERP. The other lines are shown so planners can see the changed line in context and can confirm that unrelated quantities, materials and finishes are unchanged.\n\nThis is a single-level view. Quantities are net per one parent assembly, before scrap, offcut loss, test pieces or safety stock added by MRP. Only Find 10 is flagged CHG; no other find number is affected by this ECN. Several lines carry the same quantity in a supplier spelling and a plant spelling. Section 4 and Appendix A state which print governs the ERP entry for this packet.\n\n## 2. Manufacturing BOM extract, Rev D\n\n| Find | Component part number | Description | Supplier print, qty per assembly | Plant qty per assembly | Plant UoM | Material grade | Finish | Type |\n|---|---|---|---|---|---|---|---|---|\n| 10 | ALX-4040-61 | Aluminium extrusion profile, 40 mm by 40 mm rail, cut to length | 47.24 in | 1200 | mm | 6061-T6 | silver anodized | Buy - CHG |\n| 20 | ALX-4040-22 | Aluminium extrusion profile, 40 mm by 40 mm cross rail, cut to length | 37.80 in | 960 | mm | 6061-T6 | silver anodized | Buy |\n| 30 | FT-0912-08 | Levelling foot pad, M12 stem | 4 | 4 | ea | AISI 304 | passivated | Buy |\n| 40 | GSK-1180-05 | Nitrile gasket strip for side panel seal | 94.49 in | 2400 | mm | Nitrile rubber, 65 Shore A | black | Buy |\n| 50 | SLE-0610-20 | Braided PET sleeving for harness run | 78.74 in | 2000 | mm | PET yarn | black | Buy |\n| 60 | GRSE-LX2-01 | Assembly grease, lithium complex, cartridge use | 0.44 lbs | 0.20 | kg | Lithium complex NLGI 2 | amber, no coating | Buy |\n| 70 | FST-M8X25-70 | Socket head screw, M8 by 25 mm | 24 | 24 | ea | A2 stainless steel | plain | Buy |\n| 80 | WSH-M8-70 | Flat washer, 8 mm bore | 24 | 24 | ea | A2 stainless steel | plain | Buy |\n| 90 | PLT-ID-1042 | Identification plate, frame rating | 1 | 1 | ea | Aluminium, 1050A | silver anodized | Buy |\n\nNotes: (1) CHG marks the one line changed by ECN-2026-0317. Find 20 uses the same profile family, but its source, length and approval state are unchanged. (2) Supplier print comes from the alternate supplier; plant columns are the ERP entry. (3) For linear stock, qty per assembly is the finished cut length consumed by one frame, not the purchased stock length and not a piece count.\n\n## 3. Engineering change ECN-2026-0317\n\n### 3.1 Reason for the change\n\nThe previous extrusion supplier withdrew the 40 mm by 40 mm profile in the finish and temper used for Find 10 and quoted a long lead time for a special run. Purchasing and Manufacturing Engineering therefore qualified an alternate supplier whose profile is made to the same plant specification. Its plant part number is ALX-4040-61. That supplier prints cut lengths in inches on its drawing forms, while stores, the saw centre and the ERP at this plant work in millimetres, so this packet carries both prints side by side.\n\n### 3.2 What has not changed\n\nThis is a source substitution only. Profile dimensions, alloy and temper specification, finish specification, drilling pattern, jig locations and frame envelope are unchanged. The 6061-T6 grade and silver anodized finish for Find 10 are the same specification as on the previous supplier line. Holes are drilled in this plant after cutting, on the existing jig, so no hole or interface feature moves at the supplier. Load rating, weld procedure and assembly sequence are unchanged: the rail sits in the same position, to the same nominal length, joined with the same fasteners.\n\nQualification was limited to standard incoming checks for profile stock and one first-piece frame build. Checks covered outer profile faces, wall thickness at the screw ports, cut length and finish appearance against the master sample. The first-piece frame passed the normal fit check on the existing jig with no rework to the drilling pattern. No extended performance programme and no change to a customer-approved drawing were required for this substitution.\n\n### 3.3 Effectivity and stock handling\n\nWork orders released on or after 2026-11-02 use Rev D for Find 10. Earlier released work orders may finish with profile stock already cut and labelled for those orders, if the pieces are from identified lots and pass normal pre-build inspection. Remaining uncut stock from the previous supplier may be used only against those earlier work orders. New purchase orders after ECN approval are to use ALX-4040-61 at the plant nominal length in section 2.\n\nStores keeps alternate-supplier lots separate from old stock until earlier work orders complete. Each cut bundle is labelled with component part number, millimetre cut length, supplier lot and saw date, and receiving records the supplier lot on the goods receipt. The alternate supplier sells 6000 mm stock lengths, giving five nominal 1200 mm rails per stock length before kerf and end facing. The BOM quantity stays the net finished length per frame; cutting losses belong in the cutting plan and MRP scrap parameters, not in the BOM quantity, so frame cost roll-up is not distorted.\n\n## 4. Dual-unit prints in this packet\n\nThe supplier qualification packet prints imperial units, while this plant stores linear stock in millimetres and bulk consumables in kilograms. The same quantity therefore appears twice on several lines. Table 2 collects those lines for audit.\n\n| Find | Item | Supplier print | Plant nominal, canonical | Conversion check |\n|---|---|---|---|---|\n| 10 | ALX-4040-61 extrusion rail | 47.24 in | 1200 mm | Inch print rounded to two decimal places; plant nominal governs |\n| 20 | ALX-4040-22 cross rail | 37.80 in | 960 mm | Inch print rounded to two decimal places; plant nominal governs |\n| 40 | GSK-1180-05 gasket strip | 94.49 in | 2400 mm | Inch print rounded to two decimal places; plant nominal governs |\n| 50 | SLE-0610-20 braided sleeving | 78.74 in | 2000 mm | 78.74 in times 25.4 mm per in gives 1999.996 mm, rounded to nominal |\n| 60 | GRSE-LX2-01 assembly grease | 0.44 lbs | 0.20 kg | 0.44 lbs times 0.45359237 kg per lb gives 0.1996 kg, rounded to nominal |\n\nConverting a rounded inch print will land a fraction away from the plant nominal on Finds 10, 20 and 40. That is expected print rounding, not a second quantity: the supplier rounded its reference dimension before this plant fixed the nominal cut length. The pound print for grease follows the same pattern, with the plant kilogram amount booked to a frame. Enter the plant nominal figure with the plant UoM; do not enter the supplier number with the plant UoM, and do not make a second BOM line for a quantity printed twice. If only a supplier unit is printed on a future line, use the conversion rule in Appendix A before booking.\n\n## 5. Saw centre, receiving and ERP entry\n\nReceiving inspection for ALX-4040-61 checks the temper and grade on the delivery paperwork, measures the outer profile faces, and compares finish with the master sample before stock is released to the saw centre. Accepted stock is labelled in millimetres at goods-in, even if outer packaging also prints inches. Nonconforming stock is quarantined and is not cut to length on a supplier print alone.\n\nThe saw centre cuts Find 10 to a nominal 1200 mm with a working tolerance of ±0.5 mm, deburrs the pieces and labels bundles in millimetres. The tolerance governs acceptance of individual pieces and does not change the nominal quantity per frame. For ERP entry, Find 10 is booked as 1200 mm per assembly. The 47.24 in supplier print is kept in the packet for audit of the qualification source, but it is not the stored unit and not a second quantity.\n\n## 6. Approval\n\n| Role | Name | Signature and date |\n|---|---|---|\n| Engineering approver | Jonah Patel | Signed, 2026-10-09 |\n| Configuration manager | Priya Nair | Signed, 2026-10-10 |\n| Quality engineer | Tom Becker | Signed, 2026-10-10 |\n| Manufacturing engineer | Elena Ruiz | Signed, 2026-10-13 |\n\nApproval signature line: Jonah Patel, Engineering Manager. The named engineering approver in this table approved ECN-2026-0317 for the changed line; preparer and checker names in the PLM record are document-control entries, not approval substitutes. Where a stamp impression is faint on a printed scan, the typed table above is the transcription to use. Finish words in section 2 are plant finish codes; the underlying process specifications are unchanged by this ECN.\n\n## Appendix A. Plant procedure for dual units and ECN categorisation\n\n### A.1 Canonical units in the plant ERP\n\nThis plant stores counted parts in ea, linear stock and cut lengths in mm, bulk mass in kg and volume in l. Those are the canonical stored units for BOM quantities. Supplier spellings such as in, lbs, ft and pieces may appear on supplier drawings and packing notes; they describe the same quantity in another spelling, but they are not the stored unit where a plant nominal quantity exists.\n\n### A.2 Which print governs\n\nWhere a supplier reference print and a plant nominal print appear together for the same BOM line, the plant nominal governs the ERP quantity, UoM field and cost roll-up. Keep the supplier print for audit, receiving comparison and supplier communication.\n\nWhere only a supplier unit is printed, convert before entry using 1 in = 25.4 mm, 1 lb = 0.45359237 kg and 1 ft = 304.8 mm. Round converted cut lengths to the nearest whole millimetre and bulk mass to two decimal places in kg, unless the responsible engineer documents another rounding step on the ECN. Do not round twice through an intermediate unit. A rounded print may not reconvert exactly to a plant nominal; that small movement is rounding, within normal saw and consumable tolerances for these items, and it does not create a second permitted quantity. If a converted figure differs from a nominal by more than rounding can explain, refer the line back to Manufacturing Engineering instead of choosing a figure at the terminal.\n\n### A.3 ECN categorisation at this plant\n\nUse the first category where form, fit or function changes, where an interface dimension or customer-approved requirement is altered, or where extended qualification is required before use. Use the second category where a physical substitution or alternate-source change leaves form, fit and function unchanged, interfaces unchanged and interchangeability complete, with qualification limited to standard incoming and first-piece checks. Use the third category where the change is editorial or clerical only, such as a note clarification or BOM correction, and no physical part is substituted.\n\nCategorisation follows the physical facts on the ECN, not commercial convenience, stock pressure or lead-time urgency. Each affected line is categorised on its own facts; this packet contains one affected line.\n\n### A.4 Effectivity, approver and tolerance\n\nEffectivity follows the work-order release rule on the ECN; stock receipt, saw date and build date do not move it alone. The approver is the named engineering approver signing the approval table, not the preparer, checker or stores handler. A manufacturing tolerance such as ±0.5 mm on Find 10 controls piece acceptance and does not alter the nominal BOM quantity.\n\n## Appendix B. Abbreviations and packet index\n\n| Abbreviation | Meaning in this packet |\n|---|---|\n| BOM | Bill of materials, the single-level manufacturing extract for the frame |\n| CHG | Flag marking the line affected by the engineering change notice |\n| ECN | Engineering change notice ECN-2026-0317, the Find 10 source substitution |\n| ERP | System holding the plant BOM quantity and UoM |\n| PLM | Product lifecycle management system issuing this extract |\n| UoM | Unit of measure stored in the ERP for a BOM line |\n\nPacket index: page 1, extract and approvals; page 2, change description and effectivity; page 3, supplier drawing excerpt with imperial reference prints; page 4, dual-unit conversion check sheet from alternate-source qualification. All four pages are present in the electronic record.\n",
+  "query": "What quantity per assembly, in the plant canonical unit, is listed for the changed extrusion on this BOM revision, with its material, finish, effectivity date and approver?",
+  "trap": "Supplier and plant columns print the same cut length in inches and millimetres, and only the appendix canonical-unit rule shows which figure belongs in the ERP quantity field.",
+  "references": [
+    {
+      "title": "NIST Handbook 44 Appendix C general tables of units",
+      "url": "https://nist.gov/document/2026-nist-handbook-44-appendix-c",
+      "borrowed": "Exact inch-to-millimetre and pound-to-kilogram conversion factors used for the dual-unit check figures and appendix conversion rule."
+    },
+    {
+      "title": "UN/CEFACT Recommendation 20 codes for units of measure",
+      "url": "https://unece.org/sites/default/files/2023-10/ECE-TRADE-C-CEFACT-2023-20E.pdf",
+      "borrowed": "Use of short standard unit codes such as mm and kg as the stored canonical units, distinct from supplier prose spellings in inches and lbs."
+    },
+    {
+      "title": "InvenTree bill of materials documentation",
+      "url": "https://docs.inventree.org/en/1.6.x/manufacturing/bom",
+      "borrowed": "BOM line structure in which a quantity per parent is recorded with a part-level unit of measure while alternate input spellings can be shown for the same line."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "CSF-2200-14",
+      "source": "Assembly part number | CSF-2200-14",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev D",
+      "source": "Revision | Rev D",
+      "confidence": 0.97
+    },
+    "component_pn": {
+      "value": "ALX-4040-61",
+      "source": "10 | ALX-4040-61 | Aluminium extrusion profile",
+      "confidence": 0.97
+    },
+    "qty_per_assembly": {
+      "value": 1200,
+      "source": "47.24 in | 1200 | mm | 6061-T6",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "mm",
+      "source": "47.24 in | 1200 | mm | 6061-T6",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "6061-T6",
+      "source": "1200 | mm | 6061-T6 | silver anodized",
+      "confidence": 0.97
+    },
+    "finish": {
+      "value": "silver anodized",
+      "source": "6061-T6 | silver anodized | Buy - CHG",
+      "confidence": 0.97
+    },
+    "effectivity_date": {
+      "value": "2026-11-02",
+      "source": "Work orders released on or after 2026-11-02 use Rev D",
+      "confidence": 0.97
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "Use the second category where a physical substitution or alternate-source change leaves form, fit and function unchanged",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Jonah Patel",
+      "source": "Engineering approver | Jonah Patel",
+      "confidence": 0.97
+    }
+  }
+}

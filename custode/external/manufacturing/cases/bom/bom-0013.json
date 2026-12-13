@@ -1,0 +1,78 @@
+{
+  "id": "bom-0013",
+  "queue": "bom",
+  "scenario_class": "compound",
+  "scenario_tag": "compound",
+  "document": "# Aldermoor Packaging Systems - engineering change packet\n\n| Item | Detail |\n|---|---|\n| Document number | ENG-PKG-2026-08441 |\n| Engineering change notice | ECN-2026-311 |\n| Assembly part number | PKF-3328-06 |\n| Assembly description | Carton former frame assembly, standard width |\n| Revision in PLM snapshot | Rev B |\n| Plant | Aldermoor Packaging Systems, Sheffield |\n| Packet pagination | Page 1 of 4 to Page 4 of 4 |\n| Packet issued | 2026-11-06 by Document Control |\n\n## Transmittal note and purpose\n\nDocument Control sends this packet so Planning can book the revised standard-width carton former. It contains a PLM bill extract, a signed engineering change notice, an impact review, two subsidiary notes, and the plant appendix. Two separate traps lie in it. The extract and the notice print the affected line differently. The transmittal memo also carries a wear-plate number that differs by one digit from the number on the bill line and signed notice.\n\nThe memo lists the affected component for PKF-3328-06 as WRP-6389-12. Section 4 gathers every identifier mention, and the appendix chooses between them.\n\nThe former shapes flat carton blanks into tray blanks. Two customer sites reported rust marks from plates stripped by recycled-board dust, worst on the downstream pair. The frame already has tapped upstream holes, so Engineering kept the carton path and holes, changed the stock, and fitted that pair.\n\n## 1. PLM bill extract before the change\n\nThe extract was printed from PLM on 2026-09-18, before ECN-2026-311 was raised. Quantities are per one complete assembly. A snapshot planning note gave a provisional implementation date of 2026-11-16.\n\n| Find | Component part number | Description | Qty per assembly | UOM | Material grade | Finish | Notes |\n|---|---|---|---|---|---|---|---|\n| 10 | FRM-3328-06 | Main former frame casting | 1 | ea | EN-GJL-250 cast iron | Painted, RAL 7035 grey | Machined in-house |\n| 20 | RLR-2210-04 | Infeed guide roller | 2 | ea | AISI 303 stainless steel | Ground | One each side |\n| 30 | BSH-0917-08 | Pivot shaft bush | 2 | ea | Leaded bronze | Machined | Press fit |\n| 40 | WRP-6384-12 | Carton guide wear plate | 2 | EA | S275JR structural steel | Zinc plated, bright | Affected by ECN-2026-311 |\n| 50 | SEN-5502-03 | Proximity sensor | 1 | pc | Supplier sealed unit | As supplier drawing | Station 3 |\n| 60 | BLT-3108-20 | Socket screw set for wear plates | 1 | set | Property class 8.8 steel | Zinc plated | Complete set |\n| 80 | LBL-3328-06 | Rating plate | 1 | pc | 1.4301 stainless sheet | Etched legend | Riveted to frame |\n\nIn the snapshot Find 40 is 2 EA per assembly in S275JR structural steel, zinc plated bright, at the downstream positions. The bill quantity excludes scrap allowance in the part master.\n\n## 2. Signed engineering change notice ECN-2026-311\n\nThe notice was raised on 2026-10-09 after the rust reports and a workshop trial of stainless plates. It covers PKF-3328-06 and Find 40 only, leaving plate thickness, edge radius, carton path, hole positions and the frame untouched.\n\n| Item | Detail recorded on the signed notice |\n|---|---|\n| ECN number | ECN-2026-311 |\n| Assembly affected | PKF-3328-06 |\n| Affected bill line | Find 40 - WRP-6384-12, carton guide wear plate |\n| Resulting assembly revision | Rev C |\n| Quantity for Find 40 | 4 ea per assembly |\n| Material grade for Find 40 | EN 1.4301 austenitic stainless steel |\n| Finish for Find 40 | No finish entry is printed on this notice |\n| Effectivity | Work orders released on or after 2026-12-01 use Rev C |\n| Stock instruction | Earlier assemblies need no retrofit. New kits from effectivity carry four plates. |\n\nThere is a direct conflict between section 1 and this notice. The snapshot prints Find 40 at 2 EA in S275JR structural steel at Rev B, with a provisional date of 2026-11-16. The signed notice lifts PKF-3328-06 from Rev B to Rev C. The notice records Find 40 quantity as 4 ea per assembly. The notice records the material grade for WRP-6384-12 as EN 1.4301 austenitic stainless steel. Work orders released on or after 2026-12-01 use Rev C. The quantity rises because the upstream pair is now fitted as well as the downstream pair, using holes already in the frame.\n\n## 3. Impact review\n\nEngineering, Manufacturing Engineering and Quality reviewed the notice before the closing signature. Their findings supply the evidence for the appendix classification table.\n\n| Review area | Finding recorded on ECN-2026-311 |\n|---|---|\n| Customer interface, envelope and mounting | No change to mounting holes, envelope, carton path or rated throughput. Plate positions use holes already in the frame casting. |\n| Form, fit and function | Carton size range, former width and station timing are unchanged. Plates keep the same thickness and edge radius. |\n| Safety and regulatory characteristics | No safety function and no regulated characteristic is altered. |\n| Interchangeability and delivered assemblies | Plates are interchangeable with earlier plates in both directions. Delivered formers need no retrofit. |\n| Customer approval | Not required. Customer-approved data covers former width, throughput and carton size range, none altered here. |\n| Validation | Internal only: recycled-board wear trial, humidity cabinet coupons and a removal trial with the standard screw set. |\n\nKits for orders released before 2026-12-01 stay at the earlier quantity. Cut S275JR plates for released orders are not scrapped; they remain usable for service exchange.\n\n## 4. Subsidiary notes: similar identifier and two finishes\n\n### 4.1 The one-digit identifier question\n\nTwo identifier strings differing in one digit appear in the packet. The transmittal memo and a stores enquiry for the neighbouring wide former use one string. The bill line, signed notice and drawing find list for this standard-width assembly use the other.\n\n| Mention in packet | Identifier printed | Assembly and description attached |\n|---|---|---|\n| Transmittal memo typed by packet clerk | WRP-6389-12 | PKF-3328-06 cover memo, called carton guide wear plate |\n| Stores enquiry, 2026-10-30 | WRP-6389-12 | PKF-3328-07 wide former, wide-hopper wear plate |\n| Bill line Find 40 in section 1 | WRP-6384-12 | PKF-3328-06, carton guide wear plate |\n| Affected line table on signed ECN | WRP-6384-12 | PKF-3328-06, Find 40 carton guide wear plate |\n| Drawing find list for stores bin | WRP-6384-12 | PKF-3328-06, Find 40 guide position |\n\nThe wide-former plate is longer and is not on the standard-width bill. Ordering the enquiry string would order a plate for assembly suffix 07.\n\n### 4.2 Two finish printings for the correct plate\n\nThe signed notice prints no finish for Find 40. Two subsidiary notes do, for WRP-6384-12 in the new stock, and they disagree. A manufacturing trial note dated 2026-10-17 describes the trial set as bead blasted, matte. A supplier acknowledgement dated 2026-10-24 states that WRP-6384-12 in EN 1.4301 will be supplied passivated, satin. The zinc plated, bright wording in section 1 belongs to the earlier S275JR snapshot line. Neither note says it replaces the other. Planning must raise the finish with Engineering before the first Rev C kit is picked.\n\n## 5. Approvals\n\nSignatures were collected between 2026-10-09 and 2026-10-28. The closing Configuration Manager signature authorised release to Planning, Stores and Purchasing.\n\n| Role | Name | Date signed |\n|---|---|---|\n| Engineering originator | Tomas Lindqvist | 2026-10-09 |\n| Quality Engineering | Sara Whitfield | 2026-10-15 |\n| Manufacturing Engineering | David Okafor | 2026-10-21 |\n| Configuration Manager | Elena Varga | 2026-10-28 |\n\nSigned approval: Elena Varga, Configuration Manager, on 2026-10-28. Document Control filed the signed notice with the trial note, supplier acknowledgement and customer reports.\n\nNotes. One, quantities are per one assembly unless a line says otherwise. Two, dates use year, month and day order. Three, find numbers refer to the drawing for PKF-3328-06.\n\n## Appendix - Aldermoor plant procedure PL-PKG-07, issue 2\n\nThis appendix is the plant procedure for reading a packet in which a snapshot, a signed notice and subsidiary notes do not all print the same thing.\n\nGoverning source when the packet disagrees. The PLM extract is an earlier snapshot printed before ECN-2026-311 was implemented. The signed notice is the controlling record for the find number it names, for the fields it prints differently: resulting revision, quantity per assembly, material grade and effectivity date. Where snapshot and signed notice differ on those fields for Find 40, record the signed notice version. For unnamed find numbers, transcribe the snapshot. This precedence covers only fields the signed notice prints; it does not rank subsidiary notes.\n\nAdjacent-digit identifiers. When two component identifiers differ in a single digit, copy each digit exactly. Record the identifier attached to the named find number on the bill line for this assembly and repeated on the signed notice affected-line table with the same description. An identifier appearing only in a transmittal memo, or only in an enquiry for a different assembly suffix, must not be transcribed for this assembly. Show both strings on the file copy.\n\nEffectivity dates. Compare the work order release date with the signed notice date. Released on or after the effectivity date follows the new revision; released before keeps the earlier issue unless the notice orders retrofit. Picking, assembly and test dates do not move an order across the boundary. A provisional snapshot date does not govern against the signed notice.\n\nQuantities and units. A bill quantity is fitted to one parent assembly, excluding scrap allowance in the part master. Counted components printed EA or ea are recorded in the ERP unit field in lower case as ea.\n\nFinish left blank when undecided. If the signed notice prints no finish for the affected find, and subsidiary notes for the same correct component number print different finishes with no rule ranking those note types, record no finish and query Engineering. Do not choose by later date, supplier familiarity, or the finish belonging to superseded snapshot stock.\n\nClassification of engineering changes. Apply the tiers by impact findings, escalating whenever a higher-tier criterion is present.\n\n| Plant tier | Cover of the tier | Approval route |\n|---|---|---|\n| Tier one | Customer-approved requirement, safety or regulatory characteristic or interchangeability altered, or customer approval needed before release | Customer and change board |\n| Tier two | Released internal bill line or material specification changed, customer interface unchanged, interchangeability retained, validation internal only | Internal change board |\n| Tier three | Editorial correction or renumbering with no product definition change | Document Control |\n\nApprovals. The recorded approver is the person whose closing signature authorises release, printed under that signature in section 5. Other signatures are concurrence evidence only.\n\nEnd of packet PL-PKG-07 issue 2. Questions go to Document Control, Sheffield, quoting ECN-2026-311 and Find 40.",
+  "query": "For carton former assembly PKF-3328-06 under ECN-2026-311, what are the new revision, affected component, quantity and unit, material grade, finish, effectivity date, classification tier and approver?",
+  "trap": "The PLM snapshot and signed ECN print Find 40 quantity, material, revision and effectivity differently, a transmittal memo carries a one-digit-different wear-plate number, and the signed notice is silent on finish where trial and supplier notes disagree.",
+  "references": [
+    {
+      "title": "Validity Period - SAP Help Portal",
+      "url": "https://help.sap.com/docs/SAP_ERP/43fa3cddb00348beb3ed12212a94448f/2b05c453f57eb44ce10000000a174cb4.html",
+      "borrowed": "Took the valid-from effectivity convention that a BOM change takes effect from a stated date and the earlier validity ends at that point."
+    },
+    {
+      "title": "ECNs - Deltek Costpoint Help",
+      "url": "https://help.deltek.com/product/costpoint/8.0/ga/INQPINV_ECNs.htm",
+      "borrowed": "Took the form, fit and function distinction used in ECN classes to shape the plant tier table in the appendix."
+    },
+    {
+      "title": "BOM (Bill of Materials) - BuyPLM Help Guide",
+      "url": "https://buyplm.com/help-guide/tab-part-bill-of-materials-bom",
+      "borrowed": "Took the BOM layout with component part number, quantity per parent assembly and unit of measure for the extract table."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "PKF-3328-06",
+      "source": "Assembly part number | PKF-3328-06",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "Rev C",
+      "source": "The signed notice lifts PKF-3328-06 from Rev B to Rev C",
+      "confidence": 0.85
+    },
+    "component_pn": {
+      "value": "WRP-6384-12",
+      "source": "40 | WRP-6384-12 | Carton guide wear plate",
+      "confidence": 0.75
+    },
+    "qty_per_assembly": {
+      "value": 4,
+      "source": "The notice records Find 40 quantity as 4 ea per assembly",
+      "confidence": 0.85
+    },
+    "uom": {
+      "value": "ea",
+      "source": "The notice records Find 40 quantity as 4 ea per assembly",
+      "confidence": 0.85
+    },
+    "material_grade": {
+      "value": "EN 1.4301 austenitic stainless steel",
+      "source": "material grade for WRP-6384-12 as EN 1.4301 austenitic stainless steel",
+      "confidence": 0.85
+    },
+    "finish": {
+      "value": null,
+      "source": "Two post-change finish printings for Find 40 differ, the signed ECN prints no finish, and the appendix gives no ranking between the trial note and supplier acknowledgement.",
+      "confidence": 0.05
+    },
+    "effectivity_date": {
+      "value": "2026-12-01",
+      "source": "Work orders released on or after 2026-12-01 use Rev C",
+      "confidence": 0.85
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "No change to mounting holes, envelope, carton path or rated throughput",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Elena Varga",
+      "source": "Signed approval: Elena Varga, Configuration Manager, on 2026-10-28",
+      "confidence": 0.97
+    }
+  }
+}

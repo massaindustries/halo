@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "frozen": "2026-12-12",
+  "note": "Six manufacturing document queues. Field names are the contract; every case's gold has exactly these keys, in this order. A nullable field may carry null, but only with a written reason. Enum fields are never null: abstention is an enum member so it stays measurable.",
+  "queues": {
+    "po": {
+      "title": "Customer purchase order / RFQ intake",
+      "anchor": "EDI 850 / customer PO form, RFQ packet",
+      "target_hint": "the ordered part, its revision and the commercial terms",
+      "fields": {
+        "po_number": {"type": "id", "nullable": true},
+        "revision": {"type": "text", "nullable": true},
+        "part_number": {"type": "id", "nullable": true},
+        "quantity": {"type": "number", "nullable": true},
+        "uom": {"type": "text", "nullable": true},
+        "unit_price": {"type": "number", "nullable": true},
+        "currency": {"type": "text", "nullable": true},
+        "incoterm": {"type": "enum", "nullable": false,
+          "values": ["EXW", "FCA", "CPT", "CIP", "DAP", "DPU", "DDP", "FAS", "FOB", "CFR", "CIF", "unknown"]},
+        "requested_date": {"type": "date", "nullable": true},
+        "customer": {"type": "text", "nullable": true},
+        "priority": {"type": "enum", "nullable": false,
+          "values": ["standard", "expedite", "hold", "unknown"]}
+      }
+    },
+    "bom": {
+      "title": "Bill of materials with an engineering change notice",
+      "anchor": "BOM extract from a PLM/ERP, ECN/ECO cover sheet",
+      "target_hint": "the affected component, its quantity and when the change takes effect",
+      "fields": {
+        "assembly_pn": {"type": "id", "nullable": true},
+        "revision": {"type": "text", "nullable": true},
+        "component_pn": {"type": "id", "nullable": true},
+        "qty_per_assembly": {"type": "number", "nullable": true},
+        "uom": {"type": "text", "nullable": true},
+        "material_grade": {"type": "text", "nullable": true},
+        "finish": {"type": "text", "nullable": true},
+        "effectivity_date": {"type": "date", "nullable": true},
+        "change_class": {"type": "enum", "nullable": false,
+          "values": ["class_1", "class_2", "class_3", "unknown"]},
+        "approved_by": {"type": "text", "nullable": true}
+      }
+    },
+    "routing": {
+      "title": "Work order and routing",
+      "anchor": "shop-floor work order with an operation routing",
+      "target_hint": "which operation on which work centre, and how long it takes",
+      "fields": {
+        "work_order": {"type": "id", "nullable": true},
+        "operation_no": {"type": "number", "nullable": true},
+        "work_center": {"type": "text", "nullable": true},
+        "setup_min": {"type": "number", "nullable": true},
+        "cycle_min": {"type": "number", "nullable": true},
+        "tool_id": {"type": "id", "nullable": true},
+        "tolerance_mm": {"type": "number", "nullable": true},
+        "inspector": {"type": "text", "nullable": true},
+        "status": {"type": "enum", "nullable": false,
+          "values": ["released", "in_progress", "complete", "on_hold", "unknown"]}
+      }
+    },
+    "quality": {
+      "title": "Inspection report, first article or non-conformance",
+      "anchor": "AS9102-style FAI, dimensional inspection sheet, 8D opening",
+      "target_hint": "the measured characteristic against its tolerance, and the disposition",
+      "fields": {
+        "report_id": {"type": "id", "nullable": true},
+        "characteristic": {"type": "text", "nullable": true},
+        "nominal": {"type": "number", "nullable": true},
+        "tol_plus": {"type": "number", "nullable": true},
+        "tol_minus": {"type": "number", "nullable": true},
+        "measured": {"type": "number", "nullable": true},
+        "unit": {"type": "text", "nullable": true},
+        "result": {"type": "enum", "nullable": false,
+          "values": ["pass", "fail", "conditional", "unknown"]},
+        "disposition": {"type": "enum", "nullable": false,
+          "values": ["accept", "rework", "scrap", "return_to_supplier", "use_as_is", "unknown"]},
+        "lot": {"type": "id", "nullable": true}
+      }
+    },
+    "trace": {
+      "title": "Lot genealogy and material certificate",
+      "anchor": "EN 10204-style mill certificate, heat/lot traceability record",
+      "target_hint": "which heat the lot came from and on what certificate",
+      "fields": {
+        "lot": {"type": "id", "nullable": true},
+        "heat_number": {"type": "id", "nullable": true},
+        "material_grade": {"type": "text", "nullable": true},
+        "certificate_type": {"type": "enum", "nullable": false,
+          "values": ["en10204_2_1", "en10204_2_2", "en10204_3_1", "en10204_3_2", "none", "unknown"]},
+        "supplier": {"type": "text", "nullable": true},
+        "received_date": {"type": "date", "nullable": true},
+        "qty_received": {"type": "number", "nullable": true},
+        "uom": {"type": "text", "nullable": true},
+        "parent_lot": {"type": "id", "nullable": true}
+      }
+    },
+    "ship": {
+      "title": "Packing list, commercial invoice and customs data",
+      "anchor": "packing list + invoice set that travels with a shipment",
+      "target_hint": "what is in the boxes, what it weighs and how it is declared",
+      "fields": {
+        "shipment_id": {"type": "id", "nullable": true},
+        "packages": {"type": "number", "nullable": true},
+        "gross_weight_kg": {"type": "number", "nullable": true},
+        "dimensions_cm": {"type": "text", "nullable": true},
+        "hs_code": {"type": "id", "nullable": true},
+        "country_of_origin": {"type": "text", "nullable": true},
+        "invoice_value": {"type": "number", "nullable": true},
+        "currency": {"type": "text", "nullable": true},
+        "incoterm": {"type": "enum", "nullable": false,
+          "values": ["EXW", "FCA", "CPT", "CIP", "DAP", "DPU", "DDP", "FAS", "FOB", "CFR", "CIF", "unknown"]},
+        "consignee": {"type": "text", "nullable": true}
+      }
+    }
+  }
+}

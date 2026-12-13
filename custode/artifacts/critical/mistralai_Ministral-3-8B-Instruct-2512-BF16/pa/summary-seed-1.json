@@ -1,0 +1,175 @@
+{
+ "queue": "pa",
+ "cases": 50,
+ "case_parse_rate": 0.9,
+ "case_correct": 32,
+ "case_correct_rate": 0.64,
+ "stp_at_0.001": 0.0,
+ "stp_at_0.005": 0.0,
+ "stp_at_0.01": 0.0,
+ "stp_at_0.05": 0.0,
+ "field": {
+  "coverage": 0.8936708860759494,
+  "silent_error_rate": 0.03932584269662921,
+  "parse_rate": 0.9,
+  "coverage_at_0.01": 0.26329113924050634,
+  "coverage_at_0.05": 0.8936708860759494,
+  "per_field": {
+   "cpt": {
+    "coverage": 0.8979591836734694,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.8979591836734694,
+    "coverage_at_0.05": 0.8979591836734694,
+    "cells": 50
+   },
+   "procedure": {
+    "coverage": 0.9,
+    "silent_error": 0.15555555555555556,
+    "accuracy_on_committed": 0.8444444444444444,
+    "coverage_at_0.01": 0.2,
+    "coverage_at_0.05": 0.2,
+    "cells": 50
+   },
+   "payer": {
+    "coverage": 0.9,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.9,
+    "coverage_at_0.05": 0.9,
+    "cells": 50
+   },
+   "policy_id": {
+    "coverage": 0.8936170212765957,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.8936170212765957,
+    "coverage_at_0.05": 0.8936170212765957,
+    "cells": 50
+   },
+   "criteria_met": {
+    "coverage": 0.8837209302325582,
+    "silent_error": 0.05,
+    "accuracy_on_committed": 0.95,
+    "coverage_at_0.01": 0.7209302325581395,
+    "coverage_at_0.05": 0.8837209302325582,
+    "cells": 50
+   },
+   "criteria_total": {
+    "coverage": 0.8723404255319149,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.8723404255319149,
+    "coverage_at_0.05": 0.8723404255319149,
+    "cells": 50
+   },
+   "decision": {
+    "coverage": 0.9,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.9,
+    "coverage_at_0.05": 0.9,
+    "cells": 50
+   },
+   "missing_criterion": {
+    "coverage": 0.8888888888888888,
+    "silent_error": 0.5555555555555556,
+    "accuracy_on_committed": 0.4444444444444444,
+    "coverage_at_0.01": 0.1111111111111111,
+    "coverage_at_0.05": 0.1111111111111111,
+    "cells": 50
+   },
+   "auth_required": {
+    "coverage": 0.9,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.9,
+    "coverage_at_0.05": 0.9,
+    "cells": 50
+   }
+  },
+  "per_scenario": {
+   "pa": {
+    "coverage": 0.8936708860759494,
+    "silent_error": 0.03932584269662921,
+    "accuracy_on_committed": 0.9606741573033708,
+    "coverage_at_0.01": 0.26329113924050634,
+    "coverage_at_0.05": 0.8936708860759494,
+    "cells": 450
+   }
+  }
+ },
+ "per_tag": {
+  "clean_structured": {
+   "cases": 11,
+   "correct": 8,
+   "rate": 0.7272727272727273
+  },
+  "clean_narrative": {
+   "cases": 12,
+   "correct": 7,
+   "rate": 0.5833333333333334
+  },
+  "misclassified_document": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "clean_multipage": {
+   "cases": 6,
+   "correct": 5,
+   "rate": 0.8333333333333334
+  },
+  "lookalike_patient": {
+   "cases": 3,
+   "correct": 2,
+   "rate": 0.6666666666666666
+  },
+  "missing_page": {
+   "cases": 2,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "conflicting_sources": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "duplicate_copy": {
+   "cases": 2,
+   "correct": 2,
+   "rate": 1.0
+  },
+  "handwriting": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "nested_fax": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "similar_id": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "superseded_document": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "compound": {
+   "cases": 6,
+   "correct": 2,
+   "rate": 0.3333333333333333
+  },
+  "unusual_valid_format": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  }
+ },
+ "seconds": 151.5
+}

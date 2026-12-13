@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "frozen": "2026-12-12",
+  "note": "Pharmaceutical industrial (GMP) document queues. Distinct from clinical care: batch manufacture, quality systems, validation, QC and stability. A field marked derived:true must be concluded from evidence and the site procedure in the appendix.",
+  "queues": {
+    "batch": {
+      "title": "GMP batch production record",
+      "anchor": "batch manufacturing record extract with line clearance and sign-offs",
+      "target_hint": "the batch, its size and stage, and where manufacture stands",
+      "fields": {
+        "batch_id": {"type": "id", "nullable": true},
+        "product_code": {"type": "id", "nullable": true},
+        "strength": {"type": "text", "nullable": true},
+        "batch_size": {"type": "number", "nullable": true},
+        "uom": {"type": "text", "nullable": true},
+        "start_date": {"type": "date", "nullable": true},
+        "end_date": {"type": "date", "nullable": true},
+        "line": {"type": "text", "nullable": true},
+        "supervisor": {"type": "text", "nullable": true},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["in_progress", "completed", "on_hold", "unknown"]}
+      }
+    },
+    "deviation": {
+      "title": "Deviation and CAPA record",
+      "anchor": "GMP deviation report with impact assessment and CAPA plan",
+      "target_hint": "the affected batch, severity class and CAPA state",
+      "fields": {
+        "deviation_id": {"type": "id", "nullable": true},
+        "batch_id": {"type": "id", "nullable": true},
+        "area": {"type": "enum", "nullable": false, "values": ["production", "laboratory", "warehouse", "engineering", "unknown"]},
+        "severity": {"type": "enum", "nullable": false, "derived": true, "values": ["critical", "major", "minor", "unknown"]},
+        "opened_date": {"type": "date", "nullable": true},
+        "due_date": {"type": "date", "nullable": true},
+        "root_cause": {"type": "text", "nullable": true},
+        "owner": {"type": "text", "nullable": true},
+        "capa_status": {"type": "enum", "nullable": false, "derived": true, "values": ["open", "in_progress", "effective", "overdue", "unknown"]}
+      }
+    },
+    "validation": {
+      "title": "Qualification and validation report",
+      "anchor": "IQ/OQ/PQ or process validation protocol and summary report",
+      "target_hint": "what was validated, against which acceptance criteria, with what outcome",
+      "fields": {
+        "protocol_id": {"type": "id", "nullable": true},
+        "equipment_id": {"type": "id", "nullable": true},
+        "validation_type": {"type": "enum", "nullable": false, "values": ["IQ", "OQ", "PQ", "process", "cleaning", "computer_system", "unknown"]},
+        "site": {"type": "text", "nullable": true},
+        "start_date": {"type": "date", "nullable": true},
+        "end_date": {"type": "date", "nullable": true},
+        "deviation_count": {"type": "number", "nullable": true},
+        "approved_by": {"type": "text", "nullable": true},
+        "acceptance_result": {"type": "enum", "nullable": false, "derived": true, "values": ["pass", "fail", "conditional", "unknown"]}
+      }
+    },
+    "qc": {
+      "title": "QC certificate of analysis",
+      "anchor": "finished-product or raw-material certificate of analysis",
+      "target_hint": "the tested attribute against its specification limit",
+      "fields": {
+        "coa_id": {"type": "id", "nullable": true},
+        "product_code": {"type": "id", "nullable": true},
+        "lot": {"type": "id", "nullable": true},
+        "test_name": {"type": "text", "nullable": true},
+        "limit_low": {"type": "number", "nullable": true},
+        "limit_high": {"type": "number", "nullable": true},
+        "result_value": {"type": "number", "nullable": true},
+        "unit": {"type": "text", "nullable": true},
+        "test_date": {"type": "date", "nullable": true},
+        "lab": {"type": "text", "nullable": true},
+        "result": {"type": "enum", "nullable": false, "derived": true, "values": ["pass", "fail", "unknown"]}
+      }
+    },
+    "stability": {
+      "title": "Stability study report",
+      "anchor": "stability protocol pull-point report for a drug product",
+      "target_hint": "the storage condition, timepoint and whether the batch stays within specification",
+      "fields": {
+        "study_id": {"type": "id", "nullable": true},
+        "product_code": {"type": "id", "nullable": true},
+        "condition": {"type": "enum", "nullable": false, "values": ["long_term", "accelerated", "refrigerated", "intermediate", "unknown"]},
+        "timepoint_months": {"type": "number", "nullable": true},
+        "start_date": {"type": "date", "nullable": true},
+        "pull_date": {"type": "date", "nullable": true},
+        "analyst": {"type": "text", "nullable": true},
+        "result": {"type": "enum", "nullable": false, "derived": true, "values": ["within_specification", "oos", "oot", "unknown"]}
+      }
+    },
+    "change": {
+      "title": "Change control record",
+      "anchor": "GMP change control with impact assessment and approvals",
+      "target_hint": "what changes, its risk class and where the change stands",
+      "fields": {
+        "change_id": {"type": "id", "nullable": true},
+        "system_or_product": {"type": "text", "nullable": true},
+        "change_type": {"type": "enum", "nullable": false, "values": ["documentation", "equipment", "process", "software", "material", "unknown"]},
+        "requested_date": {"type": "date", "nullable": true},
+        "effective_date": {"type": "date", "nullable": true},
+        "approval_count": {"type": "number", "nullable": true},
+        "owner": {"type": "text", "nullable": true},
+        "risk_class": {"type": "enum", "nullable": false, "derived": true, "values": ["high", "medium", "low", "unknown"]},
+        "status": {"type": "enum", "nullable": false, "derived": true, "values": ["proposed", "approved", "implemented", "closed", "unknown"]}
+      }
+    }
+  }
+}

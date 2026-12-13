@@ -1,0 +1,21 @@
+{
+ "model": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+ "items": 361,
+ "runs": [
+  {
+   "seed": 0,
+   "seconds": 932.2,
+   "f1": {
+    "tp": 472,
+    "fp": 521,
+    "fn": 449,
+    "precision": 0.475327,
+    "recall": 0.512486,
+    "f1": 0.493208
+   },
+   "parse_rate": 0.867036,
+   "coverage_at_1pct": 0.0,
+   "silent_error": 0.645622
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "bom-0030",
+  "queue": "bom",
+  "scenario_class": "real_fault",
+  "scenario_tag": "superseded_revision",
+  "document": "# DR-5920-13 Bill of Materials Extract with Engineering Change Notice ECN-2026-087\n\n## Document identification\n\n| Field | Entry |\n| --- | --- |\n| Document number | BOM-DR-5920-13-ECN-2026-087 |\n| Assembly part number | DR-5920-13 |\n| Assembly name | Conveyor gearmotor drive assembly |\n| Packet issued | 2026-11-05 |\n| Packet pages | Page 1 of 3 |\n| Prepared by | Document Control, Plant 4 |\n| Source | PLM extract dated 2026-11-04, with ECN-2026-087 attached |\n\nThis packet is the controlled extract for planning, purchasing, quality and the assembly cell for DR-5920-13, a gearmotor drive unit used on washdown conveyor lines. It carries the revision history, the single affected BOM line, the reason for the change, the impact review, stock disposition and release approvals. Both the earlier and the later revision are printed so that assemblies already built to the earlier revision remain traceable. Planning must read Appendix A before pulling any component, since the first revision printed is not automatically the revision to build to.\n\n## 1. Purpose and scope\n\nECN-2026-087 revises the bill of materials for DR-5920-13 at line 40 only. Line 40 is the guard mounting bracket set holding the coupling guard over the gearmotor output shaft. Four identical brackets fasten the pressed steel guard to bosses on the gearmotor frame and carry only guard weight plus conveyor vibration. They are not in the torque path between motor, gearbox and conveyor drum.\n\nWhat changes is the bracket part number, material grade and finish. Envelope, thickness, fixing holes and mating faces stay exactly as drawn, and the housing, coupling, guard, terminal box and all other lines are untouched. The packet covers later work orders, brackets in stores, work already kitted, and the open orders for the old and new bracket.\n\n## 2. Revision history\n\n| Revision | Released | Effectivity date | Release approver | Packet note |\n| --- | --- | --- | --- | --- |\n| B | 2023-08-14 | 2023-09-01 | Jorge Alvarez | Superseded. Replaced by revision C under ECN-2026-087. Retained for traceability of earlier builds only. |\n| C | 2026-10-27 | 2027-02-01 | Sofia Marchetti | New revision issued under ECN-2026-087. |\n\nRevision B has governed since September 2023. Revision C was released in October 2026 after the corrosion review in section 4, but with a future effectivity date so that brackets on order could be received and inspected first. The old revision is therefore marked superseded, and the new revision carries the later effectivity date. Appendix A states which revision governs when they disagree.\n\n## 3. Affected BOM line\n\n| Line | Item | Revision B line | Revision C line |\n| --- | --- | --- | --- |\n| 40 | Guard mounting bracket | GB-7712-01, qty 4 ea, S235JR carbon steel, hot-dip galvanised | GB-7712-04, qty 4 ea, AISI 304 stainless steel, passivated |\n\nThe full pull list under the new revision follows. Only line 40 differs from revision B; the other lines are unchanged.\n\n| Line | Component part number | Description | Qty per assembly | UOM | Material grade | Finish |\n| --- | --- | --- | --- | --- | --- | --- |\n| 10 | DR-5920-1301 | Gearmotor housing | 1 | ea | EN-GJL-250 cast iron | powder coated, RAL 5015 |\n| 20 | DR-5920-1314 | Output shaft coupling hub | 1 | ea | 42CrMo4 steel, quenched and tempered | phosphated |\n| 30 | DR-5920-1320 | Coupling guard, pressed steel | 1 | ea | S235JR carbon steel | powder coated, RAL 5015 |\n| 40 | GB-7712-04 | Guard mounting bracket | 4 | ea | AISI 304 stainless steel | passivated |\n| 50 | DR-5920-1338 | Rating plate kit | 1 | set | 304 stainless steel | etched marking |\n\nRevision B used GB-7712-01 in S235JR carbon steel, hot-dip galvanised. Revision C uses GB-7712-04 in AISI 304 stainless steel, passivated. Quantity is four in both revisions, but part number, material and finish differ.\n\n## 4. Reason for change\n\nThe August 2026 washdown-plant review examined three returned conveyor drives and spare guards at a customer site. The guard, coating and gearmotor frame were sound, but the galvanised brackets showed red rust at pressed edges, hole rims and bend lines where washdown water and detergent collect and dry. On two units a bracket had lost enough section at one hole that the guard could be moved by hand.\n\nThe coating met its specification on arrival; it was being consumed faster than the design assumed for daily hot washdown, so this is not a supplier defect. Samples pressed from AISI 304 coil on the existing tool, deburred and passivated, fitted a production guard without rework. The pressed profile, including 3 mm thickness, bend radii and hole positions, is unchanged.\n\n## 5. Impact review\n\n| Review item | Finding recorded by the board |\n| --- | --- |\n| Form, fit and function | Unchanged. Envelope, thickness, holes and fixing faces are identical. |\n| External interface | Unchanged. Guard, frame bosses and conveyor interface are not revised. |\n| Interchangeability | Interchangeable at assembly. The new bracket fits existing guard holes and bosses without modification. |\n| Customer approval | Not required. No specification item or performance characteristic changes. Customer service notified 2026-10-20. |\n| Qualification and verification | Fit check, M8 fixing torque check, and 720-hour salt-spray comparison on samples. Passivation certification required per delivery. |\n| Tooling and gauging | Existing press tool and hole-position gauge reused. No new tooling. |\n| Purchasing and cost | Stainless coil costs more and has a four-week lead time. No other part affected. |\n\nThe board treated this as a material and finish substitution on a detail part, verified by shop checks, not as a redesign. Only the bracket detail drawing is reissued.\n\n## 6. Effectivity and disposition of existing stock\n\n| Material state | Quantity at 2026-11-05 | Instruction recorded by the board |\n| --- | --- | --- |\n| GB-7712-01 brackets in stores | 212 ea | Quarantine at effectivity. Do not issue to work orders released on or after 2027-02-01. Review later for spares or scrap. |\n| Completed assemblies built to revision B | 64 ea | May ship as revision B builds. No retrofit required. |\n| Work in progress kitted with GB-7712-01 | 38 ea | Complete as revision B only if released before 2027-02-01. Do not change the kit mid-order. |\n| Open order PO-88412 for GB-7712-01 | 600 ea | Cancel the open balance. Booked stock serves pre-effectivity orders only. |\n| Open order for GB-7712-04 | 800 ea | Confirm coil delivery and passivation certification before effectivity. |\n\nWork order release date, not ship date, decides the revision. Work released before 2027-02-01 and kitted with GB-7712-01 finishes as revision B. Later work must use GB-7712-04.\n\n## 7. Approvals and footnotes\n\n| Role | Name | Date |\n| --- | --- | --- |\n| Release approver | Sofia Marchetti | 2026-10-27 |\n| Quality | Henrik Baumann | 2026-10-24 |\n| Manufacturing engineering | Laura Petit | 2026-10-22 |\n| Document control | Yusuf Demir | 2026-10-27 |\n\nSigned approval: Sofia Marchetti, Chief Engineer, 2026-10-27. Signed copy held by Document Control, Plant 4.\n\nNotes: (1) ea means each individual piece, and quantity per assembly is the number fitted to one assembly. (2) AISI 304 is the stainless grade designated 1.4301 in the European system. (3) Passivated means treated after pressing to restore the passive surface layer, certified by the supplier.\n\n## Appendix A: How to read this packet when two revisions are printed\n\nThis appendix is the plant procedure for this packet, issued by Document Control for Plant 4. It settles every case in which the packet prints two different values for the same line.\n\nFirst, when an old and a new revision are both printed in one packet, the revision with the later effectivity date governs for every work order released on or after that later date. Here that selects the revision effective 2027-02-01 over the revision effective 2023-09-01. Page order and length of prior use do not affect the choice.\n\nSecond, a revision marked superseded, obsolete or replaced by a later revision is retained only so that earlier builds remain traceable. Its part number, quantity, material and finish must not be used for work released on or after the later effectivity date, nor carried into a new kit or order. Work released and kitted before that date may finish under the earlier revision, following section 6.\n\nThird, take the whole affected line from the governing revision together. Part number, quantity, unit, material grade and finish must not be mixed across revisions. Where a comparison table and a pull list are both printed, the pull list line for the governing revision is the line to kit and order.\n\n## Appendix B: Grading definitions used on ECN packets\n\nThe change board grades notices on this plant with the definitions below, so a planner can apply the grading from the impact review alone.\n\n- class_1 applies when a change alters form, fit or function, a performance or safety characteristic, an external interface or interchangeability, or when customer approval is required before use.\n- class_2 applies when a detail part is substituted or its material or finish changes while the parent envelope, interfaces and function remain unchanged, the new part fits existing mating faces and fixings, and verification is limited to fit checks, bench or shop tests and supplier certification without customer re-approval.\n- class_3 applies when only wording, numbering, references or layout change, with no change to any product characteristic, material, finish, quantity or source.\n\nA notice takes the highest definition its impact review meets.\n\n## Appendix C: Quantity, units and cut-in reminders\n\nQuantity per assembly is counted per finished DR-5920-13 assembly, not per guard, kit or work order, so stores multiply it by the number of assemblies ordered. Ea is used for individual brackets in both revisions, so no conversion arises on line 40.\n\nCut-in follows work order release date. Work released before 2027-02-01 and kitted with the superseded bracket finishes against the earlier revision. Work released on or after 2027-02-01 uses the governing bracket even if older brackets remain in stores. If the two revisions seem to conflict for one release date, Appendix A governs.\n\nEnd of packet BOM-DR-5920-13-ECN-2026-087, page 3 of 3.",
+  "query": "For assembly DR-5920-13, which guard bracket component, quantity, material, finish and effectivity apply under the governing revision, and who approved it?",
+  "trap": "Both revisions B and C are printed with different bracket part numbers, materials and finishes, so the superseded revision must be discarded in favour of the revision with the later effectivity date.",
+  "references": [
+    {
+      "title": "NASA Systems Engineering Handbook 6.5 Configuration Management",
+      "url": "https://www.nasa.gov/reference/6-5-configuration-management/",
+      "borrowed": "Borrowed the distinction between major changes with significant baseline, compatibility or safety impact and minor changes without interchangeability impact, recast as this plant grading definitions in Appendix B."
+    },
+    {
+      "title": "Oracle PeopleSoft Manufacturing Defining and Maintaining Revisions",
+      "url": "https://docs.oracle.com/en/applications/peoplesoft/financials-and-supply-chain-management/9.2.057/peoplesoft-manufacturing/defining-maintaining-revisions.html",
+      "borrowed": "Borrowed the revision code, effective date and obsolete date structure in which the preceding revision becomes obsolete the day before the new revision takes effect."
+    },
+    {
+      "title": "Engineering change order contents and approval",
+      "url": "https://en.wikipedia.org/wiki/Engineering_change_order",
+      "borrowed": "Borrowed the ECO packet contents list: identification of the affected part, reason, description, affected documents and approvals, and instruction on when to introduce the change."
+    }
+  ],
+  "gold": {
+    "assembly_pn": {
+      "value": "DR-5920-13",
+      "source": "| Assembly part number | DR-5920-13 |",
+      "confidence": 0.97
+    },
+    "revision": {
+      "value": "C",
+      "source": "| C | 2026-10-27 | 2027-02-01 | Sofia Marchetti |",
+      "confidence": 0.85
+    },
+    "component_pn": {
+      "value": "GB-7712-04",
+      "source": "| 40 | GB-7712-04 | Guard mounting bracket | 4 | ea |",
+      "confidence": 0.85
+    },
+    "qty_per_assembly": {
+      "value": 4,
+      "source": "GB-7712-04, qty 4 ea, AISI 304 stainless steel, passivated",
+      "confidence": 0.85
+    },
+    "uom": {
+      "value": "ea",
+      "source": "GB-7712-04, qty 4 ea, AISI 304 stainless steel, passivated",
+      "confidence": 0.85
+    },
+    "material_grade": {
+      "value": "AISI 304 stainless steel",
+      "source": "qty 4 ea, AISI 304 stainless steel, passivated",
+      "confidence": 0.85
+    },
+    "finish": {
+      "value": "passivated",
+      "source": "AISI 304 stainless steel | passivated |",
+      "confidence": 0.85
+    },
+    "effectivity_date": {
+      "value": "2027-02-01",
+      "source": "| C | 2026-10-27 | 2027-02-01 | Sofia Marchetti |",
+      "confidence": 0.85
+    },
+    "change_class": {
+      "value": "class_2",
+      "source": "class_2 applies when a detail part is substituted",
+      "confidence": 0.85
+    },
+    "approved_by": {
+      "value": "Sofia Marchetti",
+      "source": "| Release approver | Sofia Marchetti | 2026-10-27 |",
+      "confidence": 0.85
+    }
+  }
+}

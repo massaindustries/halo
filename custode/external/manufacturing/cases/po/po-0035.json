@@ -1,0 +1,78 @@
+{
+  "id": "po-0035",
+  "queue": "po",
+  "scenario_class": "controlled",
+  "scenario_tag": "adjacent_digit",
+  "document": "# Customer purchase order packet - Halden Precision Components Ltd\n\n| Document control | Detail |\n| --- | --- |\n| Packet reference | HPC-PO-2026-1104 |\n| Packet pages | Page 1 of 4 to Page 4 of 4 |\n| Received at Halden | 2026-10-30 |\n| Contents | Customer transmittal cover, EDI 850 printout, Halden routing slip |\n\n## 1. Packet contents and provenance\n\nThis packet reached Halden on 2026-10-30 with the envelope label attached. Sheet 1 is a customer transmittal cover sent by email. Sheets 2 and 3 are the translator printout of an inbound EDI 850 purchase order. Sheet 4 is a Halden routing slip made when the envelope was opened. Pagination is Halden packet pagination, although translator footers remain on the EDI sheets.\n\nThe line, quantity, price and commercial terms are on the EDI printout. The cover has no price table and was typed separately. The routing slip was made at the intake desk before the EDI sheets were separated from the cover. Cover and slip therefore agree with each other, but the EDI heading block gives a different reference. The two references are the same length and differ in only one digit. They do not describe two orders: the packet has one line, one quantity and one requested date.\n\nThe appendix is the Halden intake procedure supplied with the packet. It states how conflicting renderings of an order reference are resolved, how line data are taken, and how handling class is worked out from the order dates.\n\n## 2. Transmittal cover from the customer\n\nThe cover is an email on Nordwind headed paper, dated 2026-10-30 and signed by Petra Lindner, purchasing administration. Its subject line reads: Our order 4500923278 - splined hubs for input shaft assemblies. The body says the attached order dated 2026-10-29 is for splined hubs for Hamburg, delivery to the Hamburg warehouse, requested date as shown on the order. It asks Halden to quote order reference 4500923278 on the acknowledgement, labels and invoice.\n\nThat reference appears twice in the body and once in the subject line. The cover states no quantity and no price and was typed in the customer mail system, not generated as part of the order heading. Nothing on it explains the one-digit difference from the EDI heading block or describes it as a correction.\n\n## 3. EDI 850 heading block\n\nSheets 2 and 3 are the translator printout of the inbound EDI 850. Its heading block is the system-generated summary filled when the order was created in the customer ERP.\n\n| Heading field | Entry |\n| --- | --- |\n| Purchase Order Number | 4500923178 |\n| Order date | 2026-10-29 |\n| Customer | Nordwind Antriebstechnik GmbH |\n| Customer buyer | Anke Brandt |\n| Ship to | Nordwind Hamburg warehouse, Am Sandtorkai 42, 20457 Hamburg |\n| Currency | EUR |\n| Delivery term | DAP Hamburg |\n| Payment terms | Net 30 days from invoice date |\n\nThe translator summary line repeats the heading in running text: Purchase Order Number: 4500923178. Customer: Nordwind Antriebstechnik GmbH. Currency: EUR. Delivery term: DAP Hamburg, Incoterms 2020. Order date: 2026-10-29.\n\nThe footer on the second EDI sheet reads PO 4500923178 - translator page 2 of 3, agreeing with the heading block. The buyer is Anke Brandt; the price basis is in the line detail.\n\n## 4. Line detail\n\nThe EDI printout contains one line only. There is no second line for spares, samples or a separate delivery.\n\n| Line | Part number | Description | Part revision | Quantity | Unit | Unit price EUR | Extended EUR |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | SPL-4820-17 | Splined hub, 17-tooth external spline, case-hardened steel | Rev C | 480 | ea | 18.75 | 9,000.00 |\n\nIn planner shorthand, the line reads: Part number SPL-4820-17. The line is ordered to part revision Rev C. Quantity: 480 ea. Unit price: EUR 18.75 per ea.\n\nThe extended amount is quantity multiplied by unit price, shown for checking only. The part is a machined splined hub for a gearbox input shaft, seventeen teeth, case-hardened steel to drawing SPL-4820-17 Rev C, which governs bore, spline and finish. No alternative is mentioned, and the cover phrase splined hubs describes this same line.\n\nCartons are labelled with the Halden part number and the transcribed Nordwind order reference. A certificate of conformance to drawing SPL-4820-17 Rev C accompanies the shipment.\n\n## 5. Delivery and commercial notes\n\nDelivery is required at the named Hamburg place by the date in the EDI delivery schedule: Requested delivery date: 2026-11-09. Hamburg goods receiving accepts booked weekday-morning deliveries. The delivery note and certificate travel with the goods, identifying the line by part number and quantity.\n\nThe unit price is firm in the currency stated in the heading block and excludes value added tax. Freight to the named Hamburg place is for Halden account under the stated delivery term; Nordwind unloads on arrival. Invoice after despatch quotes the transcribed order reference and part number; payment is thirty days from invoice date.\n\nThe packet contains no production-slot promise and no acceptance of the requested date; that belongs to the acknowledgement, not yet prepared. The planner records the order as requested, works out handling class under the appendix, and raises any cover-reference query with Nordwind afterwards instead of creating a second order.\n\n## 6. Intake stamp and routing slip\n\nSheet 4 is the Halden routing slip filled in when the packet was opened. Its rectangular stamp, applied at 09:14 on 2026-10-30, reads in transcription: Received 2026-10-30 - Halden Order Intake - PO 4500923278 - logged by M. Osei. The routing slip repeats that reference, notes that an ERP order shell was opened from the cover, that EDI line verification was still outstanding, and that no acknowledgement had been sent.\n\nStamp and slip were copied from the cover at the intake desk, before the EDI sheets were read, as the slip itself records. The envelope label carries the same cover reference. Stamp time and initials are genuine intake details, not an independent check of the order heading.\n\n## 7. Footnotes and signatures\n\nFootnote 1: Amounts are in EUR and exclude value added tax. The extended amount is an arithmetic check only.\n\nFootnote 2: Page numbers are Halden packet pages. Translator footers refer to translator pagination of the inbound message.\n\nFootnote 3: References on the cover, envelope label, stamp and routing slip may share a single transcription lineage. The appendix explains how such repetitions are counted.\n\nFor Nordwind Antriebstechnik GmbH: signed, Anke Brandt, buyer, 2026-10-29.\n\nAcknowledged for Halden Precision Components Ltd: signature ____________________ date ____________________\n\n## Appendix - Halden order intake procedure HPC-QP-07\n\nThis appendix is the relevant part of the Halden order intake procedure, written for Halden planners. Where sheets in a packet disagree, the planner follows this appendix rather than choosing the most frequently repeated rendering.\n\n### A.1 Order of sources for an order reference\n\n| Rank | Source in packet | Weight for the order reference |\n| --- | --- | --- |\n| 1 | System-generated EDI heading block, with translator summary and footer | Governs the transcribed order reference |\n| 2 | EDI line detail | Governs part, revision, quantity and price |\n| 3 | Customer transmittal cover or email | Background and contact information only |\n| 4 | Stamp, routing slip, envelope label or handwriting copied at intake | No independent weight |\n\n### A.2 One-digit conflicts\n\nWhere two plausible order references are the same length and differ in exactly one digit, treat them as one transcription conflict, not two orders. Do not decide by counting occurrences, stamp time or order seen. Repetitions copied from one another, including a stamp and slip copied from a cover, count as one lineage, not independent corroboration. Transcribe the reference from the rank 1 heading block, note where the rejected variant appears, and raise the difference with the customer administrator afterwards. Do not open a second order, merge the references, or transpose digits. If no rank 1 block is present or it is illegible, stop and escalate.\n\n### A.3 Line data and commercial terms\n\nPart number, part revision, quantity, unit and unit price are transcribed from the EDI line detail, which outranks any general description on a cover sheet. Currency is transcribed as the three-letter code printed in the heading block. The delivery term is transcribed as the three-letter term printed in the heading block, together with its named place. The requested delivery date is transcribed from the heading and delivery schedule as an ISO calendar date. Extended amounts are checked arithmetically and are not transcribed as quantities or prices.\n\n### A.4 Handling class from dates\n\nHandling class is worked out from the order date in the rank 1 heading block and the requested delivery date. Elapsed days are the requested delivery date minus the order date. Where elapsed days are within 14 calendar days, the order is given expedited handling. Where elapsed days are more than 14 calendar days, the order is given standard handling. Where either date is absent, handling is left undecided and the packet is escalated. A date on a transmittal cover or intake stamp is not a substitute for the heading block order date in this calculation.\n\n### A.5 File note and acknowledgement\n\nAfter transcription, the planner lists by sheet where each rendering appears and which was transcribed under A.2. The acknowledgement uses the transcribed reference, part number and revision from the line detail, and the recorded requested date. A query about a rejected cover reference is raised afterwards and does not alter quantity, price or dates.\n\nEnd of packet HPC-PO-2026-1104 - Page 4 of 4.",
+  "query": "Please confirm the correct PO number, part and revision, quantity and price, terms and requested date for this Nordwind order, and whether it needs expedited handling, after resolving the conflicting order references in the packet.",
+  "trap": "The packet repeats a one-digit transcription error in the cover, envelope, stamp and routing slip, so the correct order number can only be settled by the heading-block precedence rule in the appendix, while handling class must be derived from the order-to-requested-date interval.",
+  "references": [
+    {
+      "title": "ISO 4217 currency codes - ISO",
+      "url": "https://www.iso.org/iso-4217-currency-codes.html",
+      "borrowed": "Used the three-letter alphabetic code convention, for example EUR for euros, when setting the currency field and the heading block."
+    },
+    {
+      "title": "Incoterms rules - ICC",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/",
+      "borrowed": "Used the ICC list of the eleven three-letter Incoterms 2020 rules and the DAP delivered at place summary to set the delivery term and the freight note."
+    }
+  ],
+  "gold": {
+    "po_number": {
+      "value": "4500923178",
+      "source": "Purchase Order Number: 4500923178",
+      "confidence": 0.75
+    },
+    "revision": {
+      "value": "Rev C",
+      "source": "part revision Rev C",
+      "confidence": 0.97
+    },
+    "part_number": {
+      "value": "SPL-4820-17",
+      "source": "Part number SPL-4820-17",
+      "confidence": 0.97
+    },
+    "quantity": {
+      "value": 480,
+      "source": "Quantity: 480 ea",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "ea",
+      "source": "Quantity: 480 ea",
+      "confidence": 0.97
+    },
+    "unit_price": {
+      "value": 18.75,
+      "source": "Unit price: EUR 18.75 per ea",
+      "confidence": 0.97
+    },
+    "currency": {
+      "value": "EUR",
+      "source": "Currency: EUR",
+      "confidence": 0.97
+    },
+    "incoterm": {
+      "value": "DAP",
+      "source": "DAP Hamburg",
+      "confidence": 0.97
+    },
+    "requested_date": {
+      "value": "2026-11-09",
+      "source": "Requested delivery date: 2026-11-09",
+      "confidence": 0.97
+    },
+    "customer": {
+      "value": "Nordwind Antriebstechnik GmbH",
+      "source": "Customer: Nordwind Antriebstechnik GmbH",
+      "confidence": 0.97
+    },
+    "priority": {
+      "value": "expedite",
+      "source": "within 14 calendar days, the order is given expedited handling",
+      "confidence": 0.85
+    }
+  }
+}

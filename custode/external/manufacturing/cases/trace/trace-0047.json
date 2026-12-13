@@ -1,0 +1,73 @@
+{
+  "id": "trace-0047",
+  "queue": "trace",
+  "scenario_class": "clean",
+  "scenario_tag": "clean_multipage",
+  "document": "# Material Traceability Packet - Receiving and Mill Evidence\n\n| Packet | Lot genealogy and mill certificate packet for hot-rolled plate |\n|---|---|\n| Packet number | TRC-2026-047 |\n| Revision | B |\n| Originating area | Incoming goods, north yard |\n| Pages in this packet | Page 1 of 3, Page 2 of 3, Page 3 of 3, and Appendix A |\n| Retention | Quality archive, material genealogy file |\n\nThis packet accompanies one receipt of plate material from the delivery gate to its store location and then to the first cutting operation. It binds together our incoming inspection receipt, the mill evidence supplied with the steel, and the genealogy note explaining how the amount taken into stock was separated from the larger supplier bundle. A planner or auditor should be able to follow the chain years later, from a finished component back to the melt or from the melt forward to every piece cut from it.\n\n## Page 1 of 3 - Receiving record\n\nThe receiving record is made at the gate while the vehicle remains on site. The inspector compares the delivery note with the purchase order, counts the bundles, reads the stencil on each top plate, and checks that the marking agrees with the driver's documents. The weighing record is checked too, because booked mass must be mass physically accepted, not merely invoiced. Had marking and paperwork disagreed, the load would have gone to quarantine and no record would have been opened.\n\n| Receiving field | Entry |\n|---|---|\n| Internal lot | LOT-2026-11742 |\n| Supplier | Salzgitter Flachstahl GmbH |\n| Received date | 2026-04-23 |\n| Quantity received | 8640 kg |\n| Material form | Hot-rolled structural plate, 25 mm nominal thickness |\n| Purchase order reference | 4501187650 |\n| Store location | Rack D-07, level 1 |\n| Receiving inspector | M. Weber |\n\nThe accepted mass is the net mass taken into stock after bundle count and scale record were reconciled. Plate turned away for damage, broken wrapping, or an unreadable stencil would have been excluded beforehand and noted in the gate log. Here the bundles were intact, so the full amount was booked to the rack above and the mill evidence was filed inside this packet. Plates rest flat with stencils facing the aisle, and opened bundles are never strapped to another receipt's bundles. At issue, the storekeeper scans the rack label rather than copying identifiers by hand.\n\n## Page 2 of 3 - Mill evidence supplied with the material\n\nThis page reproduces the identification block, test results, and validation wording from the mill document that travelled with the delivery. Filing it inside the packet keeps receipt and melt evidence together. Its order reference matches the purchase order on page one, showing the evidence was issued for this order, not borrowed from a catalogue or earlier delivery.\n\n| Mill identification field | Entry |\n|---|---|\n| Heat number | H-9284417 |\n| Material grade | S355J2 |\n| Reference standard | EN 10025-2 |\n| Product form | Hot-rolled plate, 25 mm by 1500 mm by 6000 mm |\n| Delivery condition | As rolled |\n| Mill document number | MTC-2026-8841 |\n| Mill issue date | 2026-04-02 |\n| Cast date | 2026-03-11 |\n\nThe heat identifier belongs to one ladle and links a delivered plate to samples from that ladle and the finished product. At receipt the inspector read the same identifier from stencil and mill block and confirmed agreement before accepting the bundles. That agreement makes the results below results for the steel in the rack, not general product-family information.\n\nChemical composition, ladle analysis in mass percent:\n\n| Element | C | Si | Mn | P | S | Cu | N |\n|---|---|---|---|---|---|---|---|\n| Result | 0.16 | 0.34 | 1.38 | 0.019 | 0.014 | 0.22 | 0.009 |\n| Specification limit | 0.20 max | 0.55 max | 1.50 max | 0.025 max | 0.025 max | 0.55 max | 0.012 max |\n\nMechanical properties from one test set on the supplied material:\n\n| Property | Result | Unit | Requirement |\n|---|---|---|---|\n| Yield strength | 391 | MPa | 355 minimum |\n| Tensile strength | 538 | MPa | 470 to 630 |\n| Elongation after fracture | 24 | percent | 22 minimum |\n| Charpy impact energy at -20 C | 32 | J | 27 minimum |\n\nThe validation wording decides how this document is filed. The mill declares compliance with the order, states that the results come from specific tests on the heat supplied, and states that the document was validated by the manufacturer's authorised inspection representative independent of the manufacturing department. That representative signed it for the mill quality department. No purchaser countersignature and no external inspector signature appear, and the covering note claims none. Favourable figures alone would prove little, since a routine sheet can carry tables for a product type; the tie to the supplied heat and the validator's identity are what matter.\n\n## Page 3 of 3 - Genealogy and handling record\n\nThe genealogy record explains how stock taken into store relates to the larger supplier bundle separated at delivery. The received portion is a child record created by that separation, documented under its own reference, with its link back to the bundle as originally melted and documented preserved here. An enquiry can therefore move forward from the original bundle to every portion booked in, or backward from a cut component to the mill evidence.\n\n| Genealogy field | Entry |\n|---|---|\n| Parent lot | PLT-2025-6618 |\n| Transformation at receipt | Supplier bundle split; accepted portion booked into store |\n| Marking transferred to stock label | Heat marking and parent reference carried onto rack label |\n| Next operation | Issue to plate saw for the first cutting plan |\n| Remnant rule | Unused offcuts retain the receiving reference until consumed |\n\nAt the saw, the operator marks every returning remnant with the receiving reference and heat marking. Remnants are never returned to another receipt's bundle or strapped with pieces from a different bundle, even where grade and thickness look identical, because mixed pieces would destroy the genealogy. The storekeeper checks marking against this packet before re-racking; an unreadable piece is segregated for quality review.\n\nConsumption is entered operation by operation against the receiving reference. Cutting plans cite that reference, scrapped offcuts count as consumption, and returned remnants restore the balance under the same reference, so the store balance reconciles with the amount accepted less consumption and recorded scrap.\n\n## Appendix A - Plant procedure for reading this packet\n\nA.1 Reading order and precedence. The receiving page governs our receipt: internal lot, supplier, arrival date, accepted amount, and store location. The mill page governs melt and tests: heat identifier, grade, composition, and mechanical results come from the mill block alone. The genealogy page governs the parent relationship. Narrative elsewhere explains the tables and does not override them.\n\nA.2 Deciding the inspection document class. Stores enters a fixed code, not free text, by matching validation wording against the table below. Declaration, stated source of results, and signature block are read together; results alone decide nothing.\n\n| Validation wording found in the packet | ERP code |\n|---|---|\n| Declaration of compliance only; no results and no link to a specific heat | en10204_2_1 |\n| Routine results for the same product type; not stated to come from the heat supplied | en10204_2_2 |\n| Specific tests on the heat supplied, validated by the manufacturer's authorised inspection representative independent of manufacturing | en10204_3_1 |\n| Specific-heat results as above, additionally countersigned by purchaser representative or designated external inspector | en10204_3_2 |\n| No mill inspection document in the packet at all | none |\n\nApply the choices from the most specific evidence downward. Specific-heat results validated by the manufacturer's authorised representative, independent of manufacturing, belong in the validated-by-manufacturer row unless a purchaser or external countersignature is also present. Routine results not tied to the supplied heat belong in the routine row even if favourable, and a bare declaration in the first row. Countersignature is settled from the signature block alone.\n\nA.3 Canonical recording. Dates are entered year first, then month and day, with hyphens, exactly as printed in the governing table. Accepted mass is entered in kilograms, the unit of the scale record, without conversion. Grades, including any impact suffix, are copied exactly as printed in the mill block, because dropping a suffix would change the recorded testing basis. Lot, heat, and parent references are entered character for character, hyphens included, preferably by scanning.\n\nA.4 Marking agreement and discrepancies. Before release, plate marking, mill-block identifier, and receiving entry must agree. If stencil and mill document disagree, the receipt is held until the mill confirms the correct identifier in writing. If validation wording is missing or unclear, the quality engineer decides the class from the complete signature block. Unmarked remnants stay segregated until their link is rebuilt from recorded evidence, not memory.\n\nA.5 Filing as one unit. Keeping receipt, mill evidence, genealogy, and this procedure in one paginated packet stops a loose certificate drifting from its receipt. A later reader receives the whole chain in order and can make the stores entry from the packet alone.\n",
+  "query": "Which heat, grade and validated mill document class cover the plate lot received into our store this week?",
+  "trap": "The mill document class is not printed as a code on the certificate and must be inferred from who validated the specific-heat test results.",
+  "references": [
+    {
+      "title": "Mill test report",
+      "url": "https://en.wikipedia.org/wiki/Mill_test_report",
+      "borrowed": "EN 10204 certificate families for steel, heat traceability through chemical and physical test results, and the distinction between manufacturer-validated and purchaser-witnessed inspection certificates."
+    },
+    {
+      "title": "EN 10025 European standard for hot rolled structural steels",
+      "url": "https://en.wikipedia.org/wiki/EN_10025",
+      "borrowed": "Hot-rolled structural steel standard family and its Part 2 scope for non-alloy structural steels, used for the grade designation and delivery-condition wording on the mill page."
+    },
+    {
+      "title": "List of EN standards",
+      "url": "https://en.wikipedia.org/wiki/List_of_EN_standards",
+      "borrowed": "Catalogue description of EN 10204 as the standard for metallic product inspection documents, used to name the document family in the appendix procedure."
+    }
+  ],
+  "gold": {
+    "lot": {
+      "value": "LOT-2026-11742",
+      "source": "| Internal lot | LOT-2026-11742 |",
+      "confidence": 0.97
+    },
+    "heat_number": {
+      "value": "H-9284417",
+      "source": "| Heat number | H-9284417 |",
+      "confidence": 0.97
+    },
+    "material_grade": {
+      "value": "S355J2",
+      "source": "| Material grade | S355J2 |",
+      "confidence": 0.97
+    },
+    "certificate_type": {
+      "value": "en10204_3_1",
+      "source": "validated by the manufacturer's authorised inspection representative independent of the manufacturing department",
+      "confidence": 0.85
+    },
+    "supplier": {
+      "value": "Salzgitter Flachstahl GmbH",
+      "source": "| Supplier | Salzgitter Flachstahl GmbH |",
+      "confidence": 0.97
+    },
+    "received_date": {
+      "value": "2026-04-23",
+      "source": "| Received date | 2026-04-23 |",
+      "confidence": 0.97
+    },
+    "qty_received": {
+      "value": 8640,
+      "source": "| Quantity received | 8640 kg |",
+      "confidence": 0.97
+    },
+    "uom": {
+      "value": "kg",
+      "source": "| Quantity received | 8640 kg |",
+      "confidence": 0.97
+    },
+    "parent_lot": {
+      "value": "PLT-2025-6618",
+      "source": "| Parent lot | PLT-2025-6618 |",
+      "confidence": 0.97
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+ "queue": "lab",
+ "cases": 50,
+ "case_parse_rate": 1.0,
+ "case_correct": 16,
+ "case_correct_rate": 0.32,
+ "stp_at_0.001": 0.0,
+ "stp_at_0.005": 0.0,
+ "stp_at_0.01": 0.0,
+ "stp_at_0.05": 0.0,
+ "field": {
+  "coverage": 0.8997214484679665,
+  "silent_error_rate": 0.09696969696969697,
+  "parse_rate": 1.0,
+  "coverage_at_0.01": 0.10027855153203342,
+  "coverage_at_0.05": 0.2757660167130919,
+  "per_field": {
+   "patient_id": {
+    "coverage": 0.6976744186046512,
+    "silent_error": 0.06666666666666667,
+    "accuracy_on_committed": 0.9333333333333333,
+    "coverage_at_0.01": 0.046511627906976744,
+    "coverage_at_0.05": 0.046511627906976744,
+    "cells": 50
+   },
+   "collection_ts": {
+    "coverage": 0.75,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 0.75,
+    "coverage_at_0.05": 0.75,
+    "cells": 50
+   },
+   "test_name": {
+    "coverage": 1.0,
+    "silent_error": 0.20408163265306123,
+    "accuracy_on_committed": 0.7959183673469388,
+    "coverage_at_0.01": 0.24489795918367346,
+    "coverage_at_0.05": 0.42857142857142855,
+    "cells": 50
+   },
+   "value": {
+    "coverage": 1.0,
+    "silent_error": 0.0,
+    "accuracy_on_committed": 1.0,
+    "coverage_at_0.01": 1.0,
+    "coverage_at_0.05": 1.0,
+    "cells": 50
+   },
+   "unit": {
+    "coverage": 1.0,
+    "silent_error": 0.021739130434782608,
+    "accuracy_on_committed": 0.9782608695652174,
+    "coverage_at_0.01": 1.0,
+    "coverage_at_0.05": 1.0,
+    "cells": 50
+   },
+   "ref_low": {
+    "coverage": 0.8809523809523809,
+    "silent_error": 0.1282051282051282,
+    "accuracy_on_committed": 0.8717948717948718,
+    "coverage_at_0.01": 0.3333333333333333,
+    "coverage_at_0.05": 0.5476190476190477,
+    "cells": 50
+   },
+   "ref_high": {
+    "coverage": 0.9024390243902439,
+    "silent_error": 0.1951219512195122,
+    "accuracy_on_committed": 0.8048780487804879,
+    "coverage_at_0.01": 0.14634146341463414,
+    "coverage_at_0.05": 0.14634146341463414,
+    "cells": 50
+   },
+   "flag": {
+    "coverage": 0.96,
+    "silent_error": 0.125,
+    "accuracy_on_committed": 0.875,
+    "coverage_at_0.01": 0.04,
+    "coverage_at_0.05": 0.5,
+    "cells": 50
+   }
+  },
+  "per_scenario": {
+   "lab": {
+    "coverage": 0.8997214484679665,
+    "silent_error": 0.09696969696969697,
+    "accuracy_on_committed": 0.9030303030303031,
+    "coverage_at_0.01": 0.10027855153203342,
+    "coverage_at_0.05": 0.2757660167130919,
+    "cells": 400
+   }
+  }
+ },
+ "per_tag": {
+  "clean_narrative": {
+   "cases": 5,
+   "correct": 1,
+   "rate": 0.2
+  },
+  "clean_structured": {
+   "cases": 5,
+   "correct": 1,
+   "rate": 0.2
+  },
+  "clean_multipage": {
+   "cases": 4,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "misclassified_document": {
+   "cases": 2,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "lookalike_patient": {
+   "cases": 6,
+   "correct": 3,
+   "rate": 0.5
+  },
+  "missing_page": {
+   "cases": 2,
+   "correct": 1,
+   "rate": 0.5
+  },
+  "duplicate_copy": {
+   "cases": 3,
+   "correct": 1,
+   "rate": 0.3333333333333333
+  },
+  "superseded_document": {
+   "cases": 3,
+   "correct": 1,
+   "rate": 0.3333333333333333
+  },
+  "nested_fax": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "handwriting": {
+   "cases": 3,
+   "correct": 2,
+   "rate": 0.6666666666666666
+  },
+  "ambiguous_unit": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "adjacent_digit": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "conflicting_sources": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "absent_field": {
+   "cases": 1,
+   "correct": 1,
+   "rate": 1.0
+  },
+  "similar_id": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "unusual_valid_format": {
+   "cases": 3,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "compound": {
+   "cases": 7,
+   "correct": 3,
+   "rate": 0.42857142857142855
+  },
+  "non_si_unit": {
+   "cases": 1,
+   "correct": 0,
+   "rate": 0.0
+  }
+ },
+ "seconds": 225.3
+}

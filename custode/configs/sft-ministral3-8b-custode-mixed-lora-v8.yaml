@@ -1,0 +1,64 @@
+# SFT v8 -- Ministral-3-8B LoRA, v6 supplier corpus + curated domain corpora.
+#
+# What changed from v7b and why: the corpus now carries the curated enterprise
+# document cases built for the new benchmarks, not only clinical rows:
+#   logistics  (quote / returns / coldchain)
+#   manufacturing (maintenance / downtime / supplierclaim / calibration)
+#   pharma (calibration / envmonitoring / complaint / supplieraudit)
+# plus the v6 supplier corpus, kept so the product task does not regress. Every
+# row is gate-validated and deduplicated; the prompt is the same system prompt and
+# schema block the benchmarks use, so training and deployment cannot drift.
+#
+# Launch on one H100:
+#   halo launch sft /configs/sft-ministral3-8b-custode-mixed-lora-v8.yaml \
+#       --nproc 1 -- --output_dir=/outputs/custode-mixed-lora-v8 --report_to=none
+
+# --- Model --- (dense mistral3 composite: Pixtral tower + ministral3 text tower)
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+
+# --- Dataset --- (private while working; one repo, the v6 schema)
+dataset:
+- massaindustries/archivist-sft-v8
+conversation_field: prompt
+images_field: images
+
+# --- LoRA (language-model projections only; the Pixtral tower stays frozen) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 1.0
+gradient_accumulation_steps: 2
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 20
+seed: 42
+
+# --- Sequence length & packing ---
+max_length: 8192
+packing: false
+
+# --- Output (the container disk is ephemeral: write under the mounted bucket) ---
+output_dir: /outputs/custode-mixed-lora-v8
+eval_strategy: "no"
+save_total_limit: 1
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 4
+remove_unused_columns: false
+
+# --- Chat template ---
+assistant_message_template: "[/INST]"
