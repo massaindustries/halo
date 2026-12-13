@@ -35,8 +35,8 @@ and scorer:
 - Archivist v8: **0.657760**
 
 Supporting points (base → adapter): coverage @ 0.5% / 2% / 5% 0.000330 → 0.635164 /
-0.789378 / 0.980868; coverage over all decidable cells 0.896586 → 0.980868;
-silent-error rate over commits 0.271561 → 0.046201; risk-coverage AUC 0.159445 →
+0.789378 / 0.980868; coverage over all decidable cells 0.890483 → 0.980868;
+silent-error rate over commits 0.268050 → 0.046201; risk-coverage AUC 0.159445 →
 0.009036. Per source at 1%: documents 0.000914 → 0.010059, logs 0.012225 → 0.995925,
 tables 0.895238 → 1.000000, entity 0.979798 → 1.000000, triage 0.013725 → 0.997059.
 
