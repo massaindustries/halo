@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: mistralai/Ministral-3-8B-Instruct-2512-BF16
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: none
+- Best-use tracks: Best use of Modal (platform track, `partner_tracks: ["modal"]`)
 - Team lead: @massaindustries
 - Branch of the public fork that holds the final code: work
 
@@ -60,7 +60,11 @@ writeup.
 python custode/eval_command.py --model massaindustries/archivist-ministral3-8b-v8
 ```
 
-One H100, 21 minutes on the adapter side of the 720-item eval.
+The harness ships with this submission; `--model` selects which model it scores. With
+no `--model`, the same command scores the base model from the same checkout, so the
+baseline and the adapter come from one command, one loader and one scorer.
+
+One H100, 19 minutes on the adapter side of the 720-item eval.
 
 ## What it builds on
 
@@ -71,8 +75,8 @@ training data is generated and curated for this submission.
 ## Limits
 
 Synthetic, bounded: five sources and seven document fields, one corruption model, one
-curated corpus. The documents leg remains the weak point (12.2% of committed document
-cells are wrong on the supplier eval). MedBench barely moves the base, 0.0611 against
+curated corpus. The documents leg remains the weakest source, coverage at 1% 0.010059.
+MedBench barely moves the base, 0.0611 against
 0.0578, because the clinical queues ask for counting and comparing, which a confidence
 tier cannot fix. On all three benchmarks a zero-shot frontier API model resolves more
 work at the same budget. Only the language tower's projections are adapted; the
